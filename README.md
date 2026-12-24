@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Collector recipient deployment package
 
 > **Package v3 — December 17, 2026:** Source 3bcb999, migrations through 0087, Scheduler administration, collection-window controls, guarded cancellation, Group Activity reporting and coordinated two-replica web/controller availability. Database edition remains recipient-v1. See [VALIDATION.md](VALIDATION.md). **Not deployed.**
@@ -64,3 +65,6 @@ For a future installation, follow [DEPLOYMENT.md](DEPLOYMENT.md). Review [IDENTI
 Read [OPTIMIZATIONS-AND-REPORTING.md](OPTIMIZATIONS-AND-REPORTING.md) for the versioned scheduler, gap-filling windows, bounded Endpoint cutover, identity proof retries, frozen Graph relationships and Group Activity evidence rules. Config schemaVersion 3 requires nodeCount (minimum 3); two replicas per web/controller role use strict node separation, rolling updates and disruption budgets. Gateway, OAuth and resolver remain single replicas; this is not end-to-end HA.
 
 The existing administration experience now has seven tabs including Scheduler, for twelve management tabs in total. Both deployment and saved scheduler switches must permit execution; the package keeps NIGHTLY_COLLECTION_ENABLED=false.
+=======
+# asset-intelligence
+>>>>>>> 8f86e44fe51690a8226008ca372c5c050a884b96a98972096c62040f814dfbfa
