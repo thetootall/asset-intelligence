@@ -1,0 +1,23 @@
+{
+  "groups": [
+    {
+      "key": "groupOwners",
+      "navigation": "owners",
+      "page_size": 100,
+      "empty_when": {
+        "OnPremisesSyncEnabled": null,
+        "SecurityEnabled": true,
+        "MailEnabled": false
+      },
+      "include_display_names": true
+    }
+  ],
+  "application_registrations": [
+    {
+      "key": "registrationOwners",
+      "navigation": "owners",
+      "page_size": 100,
+      "include_display_names": true
+    }
+  ]
+}

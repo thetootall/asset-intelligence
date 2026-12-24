@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/service/assets/object-details.js" defer></script>
+<script src="/service/assets/table-controls.js" defer></script><script src="/service/assets/tenant-context.js"></script>
+  <script src="/service/assets/shell.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#807b83">
+  <title>Insights · Asset Intelligence · Datasite</title>
+  <link rel="stylesheet" href="/service/assets/styles.css">
+  <link rel="stylesheet" href="/service/assets/sources.css">
+  <script src="/service/assets/portal-links.js" defer></script>
+  <script src="/service/assets/directory-picker.js" defer></script><script src="/service/assets/insights.js" defer></script>
+  <link rel="stylesheet" href="/service/assets/shell.css">
+</head>
+<body class="source-explorer-page insights-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Datasite Asset Intelligence home">datasite<span class="brand-dot">.</span></a>
+    <div class="product-name">Asset Intelligence</div>
+    <div class="header-actions"><span id="identity" class="identity">Connecting…</span><button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z"/></svg></button></div>
+  </header>
+  <div class="workspace">
+    <nav class="navigation" aria-label="Workspace">
+      <a class="nav-item" href="/">Portfolio workspace</a><a class="nav-item" href="/it">Entra ID</a><a class="nav-item" href="/service">Collection Service</a><a class="nav-item active" href="/insights" aria-current="page">Insights</a><span class="nav-end">CONNECTED EVIDENCE</span>
+    </nav>
+    <main id="main" tabindex="-1">
+      <nav class="insights-breadcrumbs" aria-label="Breadcrumb"><a href="/insights">Insights</a><span aria-hidden="true">/</span><span aria-current="page">Query</span></nav><nav class="insights-tabs" aria-label="Insights sections"><a href="/insights/dashboard" data-insights-permission="insights.read">Dashboard</a><a href="/insights/query" data-insights-permission="insights.read" aria-current="page">Query</a><a href="/insights/m365" data-insights-permission="insights.read">M365 comparison</a><a href="/insights/explorer" data-insights-permission="collection.read">Explorer</a></nav>
+      <section class="page-heading"><div><p class="eyebrow">REPORT WORKSPACE</p><h1>Insights</h1><p class="page-description">Compare applications and explore retained source evidence.</p></div><div class="heading-actions"><button id="insights-refresh" class="button button-quiet" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-2l2 3M4 16l2 3a7 7 0 0 0 12-2"/></svg>Refresh data</button></div></section>
+      <p id="insights-error" class="notice error-notice" role="alert" hidden></p>
+      <section class="card source-controls"><form id="report-form">
+        <div class="source-selectors"><label class="form-field">System report<select id="report-kind"><option value="daily">Daily application comparison</option><option value="daily-users">Daily application users</option><option value="portfolio-ownership">Portfolio ownership</option><option value="business-unit">Apps by Business Unit</option><option value="user-domain">Apps by user domain</option><option value="app-domain">Apps by application domain</option><option value="attribute">Apps by custom security attribute</option><option value="guest-access">Guest access · SDHC</option><option value="user-authority">User cloud authority</option><option value="migration-readiness">VALU8 → DSUS migration readiness</option><option value="upn-impact">Blueflame / Grata → Datasite UPN impact</option><option value="source">Source records</option></select></label><label class="form-field">Saved reports<select id="saved-report"><option value="">Choose a saved report</option></select></label></div>
+        <div id="daily-controls"><div id="app-pickers" class="source-selectors"></div><label class="form-field">Sign-in outcome<select id="report-outcome"><option value="success">Successful logins</option><option value="failure">Failed attempts</option><option value="all">All attempts</option></select></label><label><input id="compare-period" type="checkbox"> Compare with the previous period</label></div>
+        <div id="source-controls" class="source-selectors" hidden><label class="form-field">Source / collection<select id="report-source"></select></label><label class="form-field">Source time column<select id="report-time"><option value="">No date filter</option></select></label></div>
+        <div id="attribute-controls" class="source-selectors" hidden><label class="form-field">Collected custom security attribute<select id="report-attribute"></select></label><label class="form-field">Attribute value<select id="report-attribute-value"><option value="">All values</option></select></label></div>
+        <div id="report-dates" class="source-selectors"><label class="form-field">From (UTC)<input id="report-from" type="date" required></label><label class="form-field">Through (UTC)<input id="report-to" type="date" required></label></div>
+        <div class="heading-actions"><label class="form-field">Rows per batch<select id="report-size"><option value="25">25</option><option value="50" selected>50</option><option value="100">100</option><option value="200">200</option></select></label><button class="button button-primary" type="submit">Generate report</button><label class="form-field">New copy name<input id="report-name" placeholder="Original report name · UTC timestamp" maxlength="100" aria-describedby="report-copy-help"></label><button id="save-report" class="button button-quiet" type="button">Save as new report</button></div><p id="report-copy-help" class="small-label">Edits save as a new entry in Saved reports. The name starts with the original report name and a UTC timestamp. System reports and earlier saved reports stay unchanged.</p><p id="report-save-status" role="status" class="small-label"></p>
+        <div class="heading-actions"><button id="report-code-open" class="button button-quiet" type="button" aria-haspopup="dialog">Code view</button><button id="report-definition-validate" class="button button-quiet" type="button" disabled>Validate definition</button></div>
+        <p id="report-storage-status" class="small-label" role="status">Loading workspace saved reports…</p>
+        <button id="report-migrate" class="button button-quiet" type="button" hidden disabled>Copy browser reports to workspace</button>
+        <p id="report-definition-status" class="small-label" role="status"></p>
+        <fieldset class="report-copy-options"><legend>Optional reusable template settings</legend><label><input id="report-clear-apps" type="checkbox"> Clear application selections in saved copy</label><label><input id="report-clear-dates" type="checkbox"> Clear date selections in saved copy</label><p class="small-label">Unchecked keeps your selections. Columns and filters are always kept; the current builder stays unchanged.</p></fieldset>
+        <details id="report-schema" class="report-schema"><summary>Schema &amp; field picker</summary>
+          <p id="report-schema-context" class="small-label">Loading available fields…</p>
+          <label class="form-field">Find an output field<input id="report-schema-search" type="search" placeholder="Search field names" autocomplete="off"></label>
+          <div id="report-schema-fields" class="report-schema-fields" role="group" aria-label="Available output fields"></div>
+          <p id="report-schema-count" class="small-label" role="status"></p>
+          <div class="heading-actions"><button id="report-schema-apply" class="button button-primary" type="button" disabled>Apply output fields</button><button id="report-schema-reset" class="button button-quiet" type="button">Reset selection</button></div>
+          <p id="report-schema-status" class="small-label" role="status">Select fields, then apply them to the builder. Save report keeps the definition in this browser.</p>
+        </details>
+      </form></section>
+      <section class="card source-controls"><p id="report-status" role="status">Choose two applications and a date range. Daily counts use distinct interactive sign-in events and distinct directory users.</p><div id="report-attribute-toolbar" class="insights-row-toolbar" aria-label="Report columns and filters"><div id="report-filters"></div><div id="report-columns"></div><button id="attribute-set-open" class="button button-quiet" type="button" aria-haspopup="dialog" disabled>Save attributes</button><label class="insights-saved-attributes"><select id="attribute-set" aria-label="Saved attributes"><option value="">Saved attributes</option></select></label></div><p id="attribute-set-status" class="small-label" role="status"></p><div id="report-result"></div><div class="pagination"><button id="report-prev" class="button button-quiet" type="button" disabled>Previous</button><span id="report-page"></span><button id="report-next" class="button button-quiet" type="button" disabled>Next</button></div></section>
+    </main>
+  </div>
+
+  <dialog id="report-code-dialog" class="review-dialog report-code-dialog" aria-labelledby="report-code-title">
+    <div class="dialog-header"><div><h2 id="report-code-title">Report criteria · Code view</h2><p class="small-label">Save creates a new entry in Saved reports for this browser and workspace. The original stays unchanged.</p></div><button id="report-code-close" class="icon-button" type="button" aria-label="Close code view">×</button></div>
+    <div class="dialog-content">
+      <label class="form-field" for="report-code-json">Report definition (JSON)</label><textarea id="report-code-json" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="report-code-help report-code-status"></textarea>
+      <p id="report-code-help" class="small-label">Edit dates, application IDs, columns, sort order and query.filters. A filter uses column, type, op and a string value. Boolean values are "true" or "false"; empty matches unknown values. Source reports use sourceKey.source and sourceKey.collection.</p>
+      <details class="report-schema" id="code-schema"><summary>Schema &amp; field picker</summary><label class="form-field">Find a field in this schema<input id="code-schema-search" type="search" placeholder="Search all available field keys" autocomplete="off"></label><div id="code-schema-fields" class="report-schema-fields" role="group" aria-label="JSON output fields"></div><p id="code-schema-status" class="small-label" role="status"></p><button id="code-schema-apply" class="button button-quiet" type="button">Apply fields to JSON</button></details>
+      <fieldset class="report-copy-options"><legend>Optional reusable template settings</legend><label><input id="code-clear-apps" type="checkbox"> Clear application selections in saved copy</label><label><input id="code-clear-dates" type="checkbox"> Clear date selections in saved copy</label><p class="small-label">Unchecked keeps your selections. Columns and filters are always kept.</p></fieldset>
+      <p id="report-code-status" class="small-label" role="status" aria-live="polite"></p>
+      <div class="form-actions"><button id="report-code-format" class="button button-quiet" type="button">Format JSON</button><button id="report-code-validate" class="button button-quiet" type="button">Validate</button><button id="report-code-cancel" class="button button-quiet" type="button">Cancel</button><button id="report-code-save" class="button button-primary" type="button">Save as new report</button></div>
+    </div>
+  </dialog>
+  <dialog id="attribute-set-dialog" class="review-dialog" aria-labelledby="attribute-set-title">
+    <div class="dialog-header"><h2 id="attribute-set-title">Save attributes</h2><button id="attribute-set-close" class="icon-button" type="button" aria-label="Close save attributes">×</button></div>
+    <div class="dialog-content">
+      <p class="section-hint">Save these columns for this report and workspace in this browser.</p>
+      <label class="form-field">Name<input id="attribute-set-name" maxlength="100" placeholder="For example, Daily usage" autocomplete="off"></label>
+      <p id="attribute-dialog-status" class="small-label" role="status"></p>
+      <details id="attribute-set-manage" hidden><summary>Manage selected set</summary><div class="heading-actions"><button id="attribute-set-update" class="button button-quiet" type="button" disabled>Rename / update</button><button id="attribute-set-delete" class="button button-quiet" type="button" disabled>Delete set</button></div></details>
+      <div class="form-actions"><button id="attribute-set-cancel" class="button button-quiet" type="button">Cancel</button><button id="attribute-set-save" class="button button-primary" type="button" disabled>Save</button></div>
+    </div>
+  </dialog>
+</body>
+</html>

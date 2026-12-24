@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/service/assets/object-details.js" defer></script>
+<script src="/service/assets/table-controls.js" defer></script><script src="/service/assets/tenant-context.js"></script>
+  <script src="/service/assets/shell.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#807b83">
+  <title>IT &amp; Entra · Asset Intelligence · Datasite</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/it.css">
+  <script src="/portal-links.js" defer></script>
+  <script src="/it.js" defer></script>
+  <link rel="stylesheet" href="/service/assets/shell.css">
+</head>
+<body class="it-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Datasite Asset Intelligence home">datasite<span class="brand-dot">.</span></a>
+    <div class="product-name">Asset Intelligence</div>
+    <div class="header-actions"><span id="identity" class="identity">Connecting…</span><button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z"/></svg></button></div>
+  </header>
+  <div class="workspace">
+    <nav class="navigation" aria-label="Workspace">
+      <a class="nav-item" href="/">Portfolio workspace</a>
+      <a class="nav-item active" href="/it" aria-current="page">IT &amp; Entra</a>
+      <a id="admin-link" class="nav-item" href="/service" hidden>Collection Service</a>
+      <span class="nav-end">APPLICATION GOVERNANCE</span>
+    </nav>
+    <main id="main" tabindex="-1">
+      <div id="read-only-banner" class="notice demo-notice" hidden></div>
+      <div id="load-error" class="notice error-notice" role="alert" hidden></div>
+      <section class="page-heading" aria-labelledby="page-title">
+        <div><p class="eyebrow">TECHNICAL APPLICATION LANDSCAPE</p><h1 id="page-title">IT &amp; Entra workspace</h1><p class="page-description">Follow applications to their groups, people, access packages, and Entra records.</p></div>
+        <div class="heading-actions"><a class="button button-quiet" href="/objects?type=activity" target="_blank" rel="noopener noreferrer">Explore user activity ↗</a><button id="refresh" class="button button-quiet" type="button">Refresh workspace</button><a id="export" class="button button-primary" href="/api/it/report.csv">Export IT inventory</a></div>
+      </section>
+      <section id="it-metrics" class="metrics" aria-label="Technical application overview"><div class="loading-card">Loading IT application landscape…</div></section>
+      <div id="it-content" aria-busy="true" hidden>
+        <section class="card it-provenance" aria-labelledby="snapshot-title">
+          <div><p class="eyebrow">IMPORTED EVIDENCE</p><h2 id="snapshot-title">Application landscape snapshot</h2><p id="snapshot-summary" class="it-snapshot-summary"></p><p class="it-snapshot-hint">This workspace uses collected Entra evidence. Technical reviews are saved in this app; they do not change Entra configuration.</p><details class="it-provenance-details"><summary>Snapshot provenance</summary><dl id="snapshot-details" class="source-details"></dl></details></div>
+          <div id="it-coverage" class="it-coverage" aria-label="Evidence coverage"></div>
+        </section>
+        <form id="filters" class="filter-bar it-filter-bar" role="search" aria-label="Filter IT applications">
+          <label class="search-field"><span class="sr-only">Search applications</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Search name, application ID, publisher, or technical owner" autocomplete="off"></label>
+          <label class="filter-select"><span>Enabled</span><select id="enabled-filter" aria-label="Enabled status"><option value="all">All enabled states</option><option value="true">Enabled</option><option value="false">Disabled</option><option value="unknown">Unknown</option></select></label>
+          <label class="filter-select"><span>SSO</span><select id="sso-filter" aria-label="SSO mode"><option value="all">All SSO modes</option></select></label>
+          <label class="filter-select"><span>Review</span><select id="review-filter" aria-label="Review status"><option value="all">All review states</option><option>Unreviewed</option><option>In progress</option><option>Reviewed</option><option>Exception</option></select></label>
+          <label class="filter-select"><span>Attention</span><select id="attention-filter" aria-label="Attention needed"><option value="all">All applications</option><option value="no-owner">No recorded owners</option><option value="access-unknown">Access collection unknown</option><option value="certificate">Certificates due / expired</option><option value="warnings">Collection warnings</option><option value="unlinked">No portfolio link</option><option value="missing">Absent from latest source</option><option value="review-due">Review due</option></select></label>
+          <label class="integration-toggle"><input id="hide-microsoft" type="checkbox" checked> Hide Microsoft first-party apps</label>
+          <button id="reset-filters" class="text-button" type="button">Reset</button>
+        </form>
+        <section class="card" aria-labelledby="applications-title">
+          <div class="card-heading"><div><h2 id="applications-title">Technical applications</h2><p class="card-description">Application names open Entra in a new tab. Open Details to explore connected people and evidence.</p></div><span id="result-count" class="small-label" aria-live="polite"></span></div>
+          <div id="application-table-wrap" class="table-scroll" tabindex="0" role="region" aria-label="IT application inventory"><table data-table-manual class="it-table" aria-label="IT applications"><thead><tr>
+            <th scope="col" data-sort-column="name" aria-sort="ascending"><button class="sort-button" type="button" data-sort="name">Application <span class="sort-indicator" aria-hidden="true">↑</span></button></th>
+            <th scope="col">Publisher</th>
+            <th scope="col" data-sort-column="enabled" aria-sort="none"><button class="sort-button" type="button" data-sort="enabled">Enabled <span class="sort-indicator" aria-hidden="true"></span></button></th>
+            <th scope="col" data-sort-column="sso" aria-sort="none"><button class="sort-button" type="button" data-sort="sso">SSO <span class="sort-indicator" aria-hidden="true"></span></button></th>
+            <th scope="col" data-sort-column="owners" aria-sort="none"><button class="sort-button" type="button" data-sort="owners">Owners <span class="sort-indicator" aria-hidden="true"></span></button></th>
+            <th scope="col" data-sort-column="users" aria-sort="none"><button class="sort-button" type="button" data-sort="users">Workbook assigned users <span class="sort-indicator" aria-hidden="true"></span></button></th>
+            <th scope="col">Provisioning</th><th scope="col">Portfolio links</th>
+            <th scope="col" data-sort-column="review" aria-sort="none"><button class="sort-button" type="button" data-sort="review">Technical review <span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col">Attention</th>
+          </tr></thead><tbody id="application-rows"></tbody></table></div>
+          <div id="application-empty" class="empty-state" hidden><h2 id="empty-title">No applications match</h2><p id="empty-description">Change your search or filters to see more applications.</p></div>
+          <nav id="pagination" class="pagination" aria-label="IT application pagination"><span id="page-range" class="pagination-range"></span><div class="pagination-controls"><button id="previous-page" class="button button-quiet pagination-button" type="button">Previous</button><span id="page-status" class="page-status"></span><button id="next-page" class="button button-quiet pagination-button" type="button">Next</button></div></nav>
+        </section>
+      </div>
+      <footer class="workspace-footer"><span id="snapshot-footer">No snapshot loaded</span><span>Source evidence and technical review decisions are tracked separately.</span></footer>
+    </main>
+  </div>
+  <dialog id="application-dialog" class="detail-dialog it-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header"><div><p class="eyebrow">TECHNICAL APPLICATION RECORD</p><h2 id="dialog-title">Application details</h2></div><button id="close-dialog" class="icon-button" type="button" aria-label="Close application details">×</button></div>
+    <div id="dialog-content" class="dialog-content" aria-busy="false"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

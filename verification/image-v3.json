@@ -1,0 +1,8 @@
+{
+  "tag": "collector-recipient:recipient-v3",
+  "imageId": "sha256:cb6b54cafe6b82a6c9f7fb6ca5ef29c2b78c5db5ca84904606ec847f817da4c8",
+  "architecture": "amd64",
+  "os": "linux",
+  "user": "10001:10001",
+  "published": false
+}

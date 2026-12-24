@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "name": "Group Activity",
+  "description": "Compare Entra and on-premises group inventory, ownership, configured app assignments, app-wide sign-ins, and exact Defender directory references. No evidence observed does not mean unused.",
+  "source": "group-activity",
+  "options": {
+    "lookback_days": 30
+  },
+  "widgets": [
+    {
+      "id": "total",
+      "title": "Inventory groups",
+      "kind": "metric",
+      "width": "quarter",
+      "field": "groups"
+    },
+    {
+      "id": "configured",
+      "title": "Groups with configured access",
+      "kind": "metric",
+      "width": "quarter",
+      "field": "assigned_groups"
+    },
+    {
+      "id": "signin",
+      "title": "Groups with observed activity on an assigned app",
+      "kind": "metric",
+      "width": "quarter",
+      "field": "groups_with_app_activity"
+    },
+    {
+      "id": "queries",
+      "title": "Groups with exact directory references",
+      "kind": "metric",
+      "width": "quarter",
+      "field": "groups_with_query_evidence"
+    },
+    {
+      "id": "origin",
+      "title": "Where groups are registered",
+      "kind": "breakdown",
+      "width": "half",
+      "field": "origin",
+      "chart_type": "horizontal"
+    },
+    {
+      "id": "types",
+      "title": "Group types",
+      "kind": "breakdown",
+      "width": "half",
+      "field": "group_type",
+      "chart_type": "column"
+    },
+    {
+      "id": "groups",
+      "title": "Group evidence",
+      "kind": "group-records",
+      "width": "full",
+      "columns": [
+        "group_name",
+        "origin",
+        "group_type",
+        "entra_id",
+        "ad_id",
+        "owner_status",
+        "owner_names",
+        "owner_unreadable",
+        "last_observed_change_at",
+        "configured_apps",
+        "observed_apps",
+        "query_occurrences",
+        "query_evidence",
+        "ad_observed_at"
+      ],
+      "page_size": 25
+    },
+    {
+      "id": "unmatched-queries",
+      "title": "Unmatched or ambiguous directory reference occurrences",
+      "kind": "metric",
+      "width": "full",
+      "field": "unmatched_query_occurrences"
+    },
+    {
+      "id": "freshness",
+      "title": "Accepted source freshness and coverage",
+      "kind": "freshness",
+      "width": "full",
+      "columns": [
+        "name",
+        "status",
+        "collected_at"
+      ],
+      "page_size": 10
+    }
+  ]
+}

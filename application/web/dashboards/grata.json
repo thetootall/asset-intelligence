@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "name": "Grata application activity",
+  "description": "Application sign-ins and user activity for grata.com.",
+  "source": "domain-activity",
+  "options": {
+    "hide_microsoft": true,
+    "user_domain": "grata.com"
+  },
+  "widgets": [
+    {
+      "id": "successful-logins",
+      "kind": "metric",
+      "title": "Successful logins",
+      "width": "quarter",
+      "field": "successful_logins"
+    },
+    {
+      "id": "active-users",
+      "kind": "metric",
+      "title": "Unique active users",
+      "width": "quarter",
+      "field": "active_users"
+    },
+    {
+      "id": "active-apps",
+      "kind": "metric",
+      "title": "Active applications",
+      "width": "quarter",
+      "field": "active_apps"
+    },
+    {
+      "id": "failed-attempts",
+      "kind": "metric",
+      "title": "Failed attempts",
+      "width": "quarter",
+      "field": "failed_attempts"
+    },
+    {
+      "id": "daily",
+      "kind": "trend",
+      "title": "Daily activity",
+      "width": "full",
+      "field": "successful_logins"
+    },
+    {
+      "id": "applications",
+      "kind": "applications",
+      "title": "Application activity",
+      "width": "full",
+      "columns": [
+        "name",
+        "successful_logins",
+        "active_users",
+        "failed_attempts"
+      ],
+      "page_size": 25
+    },
+    {
+      "id": "freshness",
+      "kind": "freshness",
+      "title": "Evidence freshness",
+      "width": "full",
+      "columns": [
+        "name",
+        "status",
+        "collected_at"
+      ],
+      "page_size": 25
+    }
+  ]
+}

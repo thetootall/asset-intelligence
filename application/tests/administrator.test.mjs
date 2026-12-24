@@ -1,0 +1,153 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import vm from 'node:vm';
+const read=name=>fs.readFile(new URL(name,import.meta.url),'utf8');
+const shellTest=await read('./shell.test.mjs');
+const domSource=shellTest.slice(shellTest.indexOf('class Element'),shellTest.indexOf('async function setup'));
+const markup=await read('../web/administrator.html'), access=await read('../web/access.js'), tenants=await read('../web/tenants.js'), portalLinks=await read('../web/portal-links.js');
+const flush=()=>new Promise(setImmediate);
+async function setup(role='admin',permissions=['permissions.manage','access.read','contracts.read'],hash='#tenants',policyCatalog=null){
+ const context=vm.createContext({URL,URLSearchParams,console});vm.runInContext(domSource+';this.Element=Element;',context);const Element=context.Element;
+ Element.prototype.value='';
+ const baseMatches=Element.prototype.matches;Element.prototype.matches=function(s){if(s==='[data-capability]')return !!this.dataset.capability;if(s==='[data-capability]:checked')return !!this.dataset.capability&&this.checked;return baseMatches.call(this,s);};
+ Element.prototype.replaceChildren=function(...nodes){this.children=[];this.append(...nodes);};
+ Element.prototype.reset=function(){this.resets=(this.resets||0)+1;};
+ Element.prototype.showModal=function(){this.open=true;};Element.prototype.close=function(){this.open=false;};
+ const doc=new Element('document');doc.innerHTML=markup;doc.createElement=tag=>new Element(tag);doc.getElementById=id=>doc.querySelector('#'+id);doc.createTextNode=text=>{const n=new Element();n.textContent=text;return n;};
+ const calls=[],location=new URL('http://localhost/administrator'+hash);let fail=false,resolveSave=null,hold=false,tick,holdPreview=false,releasePreview;
+ const window={samTenant:'DSUS',SamScheduler:{refresh(){calls.push({path:'/api/scheduler',opts:{}});}},SamDatabase:{refresh(){calls.push({path:'/api/database',opts:{}});}},SamMcp:{refresh(){calls.push({path:'/api/mcp/admin',opts:{}});}}};
+ Object.assign(context,{document:doc,window,location,history:{replaceState(a,b,url){location.hash=url;}},setInterval(fn){tick=fn;},FormData:class{constructor(){return [['name','Acme'],['code','ACME'],['directory_id','11111111-1111-4111-8111-111111111111'],['client_id','22222222-2222-4222-8222-222222222222']];}},fetch:async(path,opts={})=>{
+  calls.push({path,opts});if(path==='/api/tenants'&&opts.method==='POST'){if(hold)await new Promise(r=>resolveSave=r);return {ok:!fail,json:async()=>fail?{error:'Tenant code already exists'}:{code:'ACME'}};}
+  if(path==='/api/permissions/preview'&&holdPreview)await new Promise(r=>releasePreview=r);
+  const data=path==='/api/session'?{user:{role},permissions}:path==='/api/tenants'?{tenants:[]}:path==='/api/contracts'?{contracts:[]}:path==='/api/permissions'?(policyCatalog||{scope:'Feature scope',effective:{permissions},capabilities:[],policies:[]}):path==='/api/permissions/preview'?{...JSON.parse(opts.body),effect:'Preview',scope:'Test scope'}:path==='/api/permissions/history'?{changes:[]}:{events:[],next:null};
+  return {ok:true,json:async()=>data};
+ }});
+ vm.runInContext(portalLinks,context);vm.runInContext(tenants,context);vm.runInContext(access,context);await flush();
+ return {doc,calls,location,holdPreview:()=>holdPreview=true,releasePreview:()=>releasePreview(),tick:()=>tick(),fail:value=>fail=value,hold:()=>hold=true,release:()=>resolveSave(),el:id=>doc.getElementById(id)};
+}
+const admin=await setup();
+assert.equal(admin.el('mcp-tab').hidden,false);
+assert.equal(admin.el('scheduler-tab').hidden,false);
+assert.equal(admin.el('tenants-tab').hidden,false);assert.equal(admin.el('tenants-panel').hidden,false);
+assert.equal(admin.calls.filter(c=>c.path==='/api/tenants').length,1);
+admin.el('tenant-add').onclick();assert.equal(admin.el('tenant-dialog').open,true);
+admin.el('tenant-cancel').onclick();assert.equal(admin.el('tenant-dialog').open,false);assert.ok(admin.el('tenant-add').focused);
+admin.el('tenant-add').onclick();admin.el('tenant-close').onclick();assert.equal(admin.el('tenant-dialog').open,false);
+admin.el('tenant-add').onclick();admin.el('tenant-dialog').fire('cancel',{preventDefault(){}});assert.equal(admin.el('tenant-dialog').open,false);
+assert.equal(admin.calls.filter(c=>c.opts.method==='POST').length,0,'Cancel must never create a tenant');
+admin.el('tenant-add').onclick();admin.fail(true);await admin.el('tenant-create').onsubmit({preventDefault(){}});assert.equal(admin.el('tenant-dialog').open,true);assert.equal(admin.el('tenant-create-error').textContent,'Tenant code already exists');assert.equal(admin.el('tenant-save').disabled,false);
+admin.fail(false);admin.hold();const pending=admin.el('tenant-create').onsubmit({preventDefault(){}});await flush();assert.equal(admin.el('tenant-save').disabled,true);admin.el('tenant-close').onclick();assert.equal(admin.el('tenant-dialog').open,true);admin.release();await pending;assert.equal(admin.el('tenant-dialog').open,false);assert.ok(admin.el('tenant-message').textContent.startsWith('Tenant created'));
+const save=admin.calls.find(c=>c.opts.method==='POST');assert.equal(save.opts.headers['x-requested-with'],'software-asset-manager');assert.equal(JSON.parse(save.opts.body).code,'ACME');
+admin.el('contracts-tab').fire('click');await flush();assert.equal(admin.location.hash,'#contracts');assert.equal(admin.el('contracts-panel').hidden,false);assert.equal(admin.el('tenants-panel').hidden,true);
+const tenantGets=admin.calls.filter(c=>c.path==='/api/tenants').length;admin.tick();await flush();assert.equal(admin.calls.filter(c=>c.path==='/api/tenants').length,tenantGets,'Inactive tab should not poll');
+admin.el('scheduler-tab').fire('click');assert.equal(admin.el('scheduler-panel').hidden,false);assert.equal(admin.location.hash,'#scheduler');assert.equal(admin.calls.filter(c=>c.path==='/api/scheduler').length,1);
+const delegated=await setup('member',['access.read']);assert.equal(delegated.el('tenants-tab').hidden,true);assert.equal(delegated.el('permissions-tab').hidden,true);assert.equal(delegated.el('activity-panel').hidden,false);delegated.tick();await flush();assert.equal(delegated.calls.filter(c=>c.path==='/api/tenants').length,0);
+const manager=await setup('member',['permissions.manage']);assert.equal(manager.el('permissions-panel').hidden,false);assert.equal(manager.el('contracts-tab').hidden,true);
+assert.equal(manager.el('scheduler-tab').hidden,true);
+assert.equal(manager.el('mcp-tab').hidden,true,'Delegated permission manager is not a platform MCP administrator');
+admin.el('mcp-tab').fire('click');assert.equal(admin.el('mcp-panel').hidden,false);assert.equal(admin.location.hash,'#mcp');assert.equal(admin.calls.filter(c=>c.path==='/api/mcp/admin').length,1);
+console.log('PASS Administrator tabs, delegated access, lazy tenant loading, Add/Cancel/X/Escape, failed-save retention, pending-save guard, successful create and scoped polling');
+
+const policyCatalog={scope:'Module grants',effective:{permissions:['permissions.manage']},capabilities:[{id:'collection.read',title:'View collection'},{id:'insights.read',title:'Read Insights'}],modules:[{title:'Collection Service',permissions:['collection.read']},{title:'Insights',permissions:['insights.read']}],contracts:[{permission:'collection.read',method:'GET',route:'/service/api/delta',title:'Collection status'}],templates:{viewer:['collection.read','insights.read']},role_groups:[{role:'viewer',subject:'asset-viewer'}],policies:[{subject_type:'group',subject:'asset-viewer',permissions:['collection.read'],version:7}]};
+const moduleUI=await setup('admin',['permissions.manage'],'#permissions',policyCatalog);
+const grant=id=>moduleUI.doc.querySelectorAll('[data-capability]').find(n=>n.dataset.capability===id);
+assert.equal(moduleUI.doc.querySelectorAll('.permission-module').length,2);
+assert.equal(moduleUI.el('permission-capabilities').querySelectorAll('li')[0].textContent,'GET /service/api/delta — Collection status');
+moduleUI.el('permission-role-groups').children[0].onclick();
+assert.equal(moduleUI.el('permission-subject').value,'asset-viewer');assert.equal(grant('collection.read').checked,true);assert.equal(grant('insights.read').checked,false,'Load the existing restriction, not the broader default');
+moduleUI.el('permission-template').value='viewer';moduleUI.el('permission-template').fire('change');assert.equal(grant('insights.read').checked,true);
+moduleUI.el('permission-subject').value='another-group';moduleUI.el('permission-subject').fire('change');assert.equal(grant('collection.read').checked,false,'Changing subjects must clear stale grants');assert.equal(moduleUI.el('permission-save').disabled,true);
+console.log('PASS module groups, exact API contracts, configured viewer shortcut, existing policy loading and additive role selection');
+
+assert.equal(moduleUI.el('permission-mode').value,'add','New group policies supplement base access');
+moduleUI.el('permission-role-groups').children[0].onclick();
+assert.equal(moduleUI.el('permission-mode').value,'add','Adding to an existing restriction does not replace its inheritance behavior');
+moduleUI.el('permission-subject').value='review-team';moduleUI.el('permission-subject').fire('change');
+moduleUI.el('permission-reason').value='Add selected actions';
+moduleUI.el('permission-form').fire('submit',{preventDefault(){}});await flush();
+const proposed=JSON.parse(moduleUI.calls.find(c=>c.path==='/api/permissions/preview').opts.body);
+assert.equal(proposed.additive,true);assert.equal(proposed.subject,'review-team');
+assert.equal(moduleUI.el('permission-save').disabled,false);
+moduleUI.el('permission-type').value='user';moduleUI.el('permission-type').fire('change');
+assert.equal(moduleUI.el('permission-mode').value,'add');assert.equal(moduleUI.el('permission-mode').disabled,false);
+assert.equal(moduleUI.el('permission-save').disabled,true,'Changing subject type invalidates preview');
+console.log('PASS additive person/group defaults, existing policy selection, preview payload and invalidation');
+
+const writesCatalog={...policyCatalog,capabilities:[...policyCatalog.capabilities,...['portfolio.read','portfolio.write','evidence.read','reviews.write','integration.read','integration.manage','insights.manage'].map(id=>({id,title:id}))],modules:[...policyCatalog.modules,{title:'Portfolio and reviews',permissions:['portfolio.read','portfolio.write','reviews.write','evidence.read']},{title:'Integration',permissions:['integration.read','integration.manage']},{title:'Authoring',permissions:['insights.manage']}],contracts:[{permission:'portfolio.write',method:'PUT',route:'/api/shadow-ai/links',title:'Review Shadow AI to SVR links'},{permission:'integration.manage',method:'POST',route:'/api/integration/mappings',title:'Review user mapping'}]};
+const writerUI=await setup('admin',['permissions.manage'],'#permissions',writesCatalog);
+writerUI.el('permission-role-groups').children[0].onclick();
+const writeGrant=id=>writerUI.doc.querySelectorAll('[data-capability]').find(n=>n.dataset.capability===id);
+for(const id of ['portfolio.write','reviews.write','integration.manage','insights.manage']){writeGrant(id).checked=true;writeGrant(id).onchange();}
+for(const id of ['portfolio.read','evidence.read','integration.read','insights.read'])assert.equal(writeGrant(id).checked,true,'Selecting writes includes visible read dependencies');
+assert.ok(writerUI.el('permission-capabilities').querySelectorAll('li').some(n=>n.textContent.includes('PUT /api/shadow-ai/links')));
+writerUI.el('permission-reason').value='Delegate reviewed API writes to viewers';
+writerUI.el('permission-form').fire('submit',{preventDefault(){}});await flush();
+writerUI.el('permission-save').fire('click');await flush();
+const viewerPolicy=JSON.parse(writerUI.calls.find(c=>c.path==='/api/permissions'&&c.opts.method==='PUT').opts.body);
+assert.equal(viewerPolicy.subject,'asset-viewer');assert.equal(viewerPolicy.subject_type,'group');assert.equal(viewerPolicy.version,7);
+for(const id of ['portfolio.write','reviews.write','integration.manage','insights.manage'])assert.ok(viewerPolicy.permissions.includes(id));
+assert.equal(viewerPolicy.role,undefined,'Delegating capabilities does not promote the base role');
+console.log('PASS administrator preview/save grants write API contracts to viewer group with read dependencies');
+
+const databaseAdmin=await setup('admin',['permissions.manage'],'#database');
+assert.equal(databaseAdmin.el('database-panel').hidden,false);
+assert.equal(databaseAdmin.calls.filter(c=>c.path==='/api/database').length,1);
+const databaseViewer=await setup('viewer',['permissions.manage'],'#database');
+assert.equal(databaseViewer.el('database-tab').hidden,true);
+assert.equal(databaseViewer.calls.filter(c=>c.path==='/api/database').length,0);
+console.log('PASS Database tab is lazy, deep-linkable and restricted to administrators');
+
+const sourceCatalog={...policyCatalog,capabilities:[...policyCatalog.capabilities,{id:'collection.sources.edit',title:'Collector Editor'}],modules:[{title:'Collection Service',permissions:['collection.read','collection.sources.edit']}],templates:{admin:['collection.read'],collector_editor:['collection.read','collection.sources.edit']}};
+const editorUI=await setup('admin',['permissions.manage'],'#permissions',sourceCatalog);
+const sourceGrant=id=>editorUI.doc.querySelectorAll('[data-capability]').find(n=>n.dataset.capability===id);
+editorUI.el('permission-template').value='admin';editorUI.el('permission-template').fire('change');assert.equal(sourceGrant('collection.sources.edit').checked,false);
+editorUI.el('permission-template').value='collector_editor';editorUI.el('permission-template').fire('change');assert.equal(sourceGrant('collection.sources.edit').checked,true);assert.equal(sourceGrant('collection.read').checked,true);
+sourceGrant('collection.read').checked=false;sourceGrant('collection.read').onchange();assert.equal(sourceGrant('collection.sources.edit').checked,false);
+sourceGrant('collection.sources.edit').checked=true;sourceGrant('collection.sources.edit').onchange();assert.equal(sourceGrant('collection.read').checked,true);
+console.log('PASS Collector Editor template is explicit and maintains its read dependency');
+
+// Adding a role never clears selected grants, including explicit restrictions.
+const selfCatalog={...sourceCatalog,effective:{user:{name:'admin@example.invalid',role:'admin'},permissions:['collection.read','insights.read','permissions.manage']},modules:[...sourceCatalog.modules,{title:'Insights',permissions:['insights.read']}],policies:[{subject_type:'user',subject:'admin@example.invalid',permissions:['insights.read'],additive:false,version:3}]};
+const selfUI=await setup('admin',['permissions.manage'],'#permissions',selfCatalog);
+selfUI.el('permission-myself').fire('click');
+assert.equal(selfUI.el('permission-subject').value,'admin@example.invalid');
+assert.ok(selfUI.el('permission-existing').textContent.includes('Your effective access:'));
+const selfGrant=id=>selfUI.doc.querySelectorAll('[data-capability]').find(n=>n.dataset.capability===id);
+assert.equal(selfGrant('insights.read').checked,true);assert.equal(selfGrant('insights.read').disabled,true);
+selfUI.el('permission-template').value='collector_editor';selfUI.el('permission-template').fire('change');
+assert.equal(selfGrant('insights.read').checked,true,'Role selection preserves existing grants');
+selfUI.el('permission-reason').value='Explicit Collector Editor assignment';
+selfUI.el('permission-form').fire('submit',{preventDefault(){}});await flush();
+const addition=JSON.parse(selfUI.calls.find(c=>c.path==='/api/permissions/preview').opts.body);
+assert.equal(addition.action,'grant_role');assert.equal(addition.version,3);
+assert.equal(addition.role,'collector_editor');
+assert.deepEqual(addition.permissions,[]);
+await flush();assert.ok(selfUI.calls.some(c=>c.path==='/api/permissions'&&c.opts.method==='PUT'));
+selfUI.el('permission-mode').value='replace';selfUI.el('permission-mode').fire('change');
+assert.equal(selfUI.el('permission-save').disabled,true);
+assert.equal(selfGrant('insights.read').disabled,false);
+assert.ok(selfUI.el('permission-mode-help').textContent.includes('may be lost'));
+selfUI.el('permission-mode').value='restore';selfUI.el('permission-mode').fire('change');
+assert.equal(selfGrant('insights.read').disabled,true);
+console.log('PASS self selection, additive user default, preserved grants, explicit replacement warning and preview invalidation');
+
+const staleUI=await setup('admin',['permissions.manage'],'#permissions',selfCatalog);
+staleUI.el('permission-myself').fire('click');staleUI.holdPreview();
+staleUI.el('permission-form').fire('submit',{preventDefault(){}});await flush();
+staleUI.el('permission-template').value='collector_editor';staleUI.el('permission-template').fire('change');
+staleUI.releasePreview();await flush();
+assert.equal(staleUI.el('permission-save').disabled,true,'A stale preview must not enable saving a changed form');
+assert.equal(staleUI.el('permission-preview').hidden,true);
+console.log('PASS late preview responses cannot authorize stale drafts');
+
+const groupId='11111111-1111-4111-8111-111111111111',directoryId='22222222-2222-4222-8222-222222222222';
+const groupUI=await setup('admin',['permissions.manage'],'#permissions',{...policyCatalog,role_groups:[{role:'admin',subject:'configured-admins',name:'Configured Admins',object_id:groupId,directory_id:directoryId},{role:'viewer',subject:'unresolved-viewers',name:'Unresolved viewers'}]});
+const groupCards=groupUI.el('permission-entra-groups').children;
+assert.equal(groupCards.length,2);
+assert.equal(groupCards[0].href,`https://entra.microsoft.com/?tenantId=${directoryId}#view/Microsoft_AAD_IAM/GroupDetailsMenuBlade/~/Overview/groupId/${groupId}`);
+assert.equal(groupCards[0].target,'_blank');assert.equal(groupCards[0].rel,'noopener noreferrer');
+assert.equal(groupCards[0].dataset.platformWindow,'true');
+assert.equal(groupCards[0].children[0].children[0].src,'/service/assets/entra-icon.svg');
+assert.equal(groupCards[0].children[0].children[1].textContent,'Administrator group');assert.equal(groupCards[0].children[1].textContent,'Configured Admins');
+assert.equal(groupCards[1].disabled,true);assert.equal(groupCards[1].type,'button');
+console.log('PASS Entra role cards use exact directory/object IDs, readable names, safe new tabs and no invented unresolved links');

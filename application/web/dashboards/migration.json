@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "name": "VALU8 to DSUS migration readiness",
+  "description": "Identity matching, access gaps and migration decisions from retained tenant evidence.",
+  "source": "migration-readiness",
+  "options": {
+    "lookback_days": 30
+  },
+  "widgets": [
+    {
+      "id": "source-users",
+      "kind": "metric",
+      "title": "VALU8 users",
+      "width": "quarter",
+      "field": "users"
+    },
+    {
+      "id": "connected",
+      "kind": "metric",
+      "title": "Connected identities",
+      "width": "quarter",
+      "field": "connected"
+    },
+    {
+      "id": "unmatched",
+      "kind": "metric",
+      "title": "Needs identity resolution",
+      "width": "quarter",
+      "field": "unmatched"
+    },
+    {
+      "id": "not-migrating",
+      "kind": "metric",
+      "title": "Not migrating",
+      "width": "quarter",
+      "field": "not_migrating"
+    },
+    {
+      "id": "readiness",
+      "kind": "breakdown",
+      "title": "Readiness assessment",
+      "width": "full",
+      "field": "readiness"
+    },
+    {
+      "id": "matches",
+      "kind": "breakdown",
+      "title": "Identity match status",
+      "width": "half",
+      "field": "match_status"
+    },
+    {
+      "id": "dispositions",
+      "kind": "breakdown",
+      "title": "Migration disposition",
+      "width": "half",
+      "field": "disposition"
+    },
+    {
+      "id": "freshness",
+      "kind": "freshness",
+      "title": "Evidence freshness",
+      "width": "full",
+      "columns": [
+        "name",
+        "status",
+        "collected_at"
+      ],
+      "page_size": 25
+    }
+  ]
+}

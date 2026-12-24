@@ -1,0 +1,796 @@
+{
+  "SchemaVersion": "1.0",
+  "Id": "software-vendor-inventory",
+  "Version": "1",
+  "HeaderSearchRows": 5,
+  "IdentityFields": [
+    "VendorName",
+    "BusinessUnit"
+  ],
+  "Fields": {
+    "VendorName": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Vendor Name"
+      ]
+    },
+    "BusinessUnit": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Business Unit"
+      ]
+    },
+    "BusinessOwner": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Business Owner"
+      ]
+    },
+    "Admin": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Admin"
+      ]
+    },
+    "OverallStatus": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Project Status",
+        "Overall Status"
+      ]
+    },
+    "BaselineRenewalDate": {
+      "Type": "date",
+      "Normalizer": "date",
+      "Required": true,
+      "Aliases": [
+        "Next Renewal Date"
+      ]
+    },
+    "BaselineAnnualCost": {
+      "Type": "number",
+      "Normalizer": "amount",
+      "Required": true,
+      "Aliases": [
+        "Est Annual Cost"
+      ]
+    },
+    "BaselineCurrency": {
+      "Type": "text",
+      "Normalizer": "currency",
+      "Required": true,
+      "Aliases": [
+        "Currency"
+      ]
+    },
+    "BaselineContractType": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Contract Type"
+      ]
+    },
+    "BaselineTerms": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Contract Notes/Terms"
+      ]
+    },
+    "ConsolidationProbability": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Probability of Consolidation"
+      ]
+    },
+    "ConsolidationRationale": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Consolidation Rationale"
+      ]
+    },
+    "ConsolidationNotes": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Probability of Consolidation Notes"
+      ]
+    },
+    "ReviewStatus": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Review Status"
+      ]
+    },
+    "StatusNotes": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Status Notes"
+      ]
+    },
+    "LastUpdatedDate": {
+      "Type": "date",
+      "Normalizer": "date",
+      "Required": true,
+      "Aliases": [
+        "Last Updated Date",
+        "Last Updated Date and Name"
+      ]
+    },
+    "CurrentAnnualCost": {
+      "Type": "number",
+      "Normalizer": "amount",
+      "Required": true,
+      "Aliases": [
+        "Est. Annual Cost",
+        "New Est. Annual Cost"
+      ]
+    },
+    "CurrentCurrency": {
+      "Type": "text",
+      "Normalizer": "currency",
+      "Required": true,
+      "Aliases": [
+        "Currency"
+      ]
+    },
+    "CurrentContractType": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Contract Type"
+      ]
+    },
+    "CurrentTerms": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Contract Notes/Terms"
+      ]
+    },
+    "CurrentRenewalDate": {
+      "Type": "date",
+      "Normalizer": "date",
+      "Required": true,
+      "Aliases": [
+        "Next Renewal Date"
+      ]
+    },
+    "DecisionDetails": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Decision Details"
+      ]
+    },
+    "DecisionOwner": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Decision Owner"
+      ]
+    },
+    "DecisionDate": {
+      "Type": "date",
+      "Normalizer": "date",
+      "Required": true,
+      "Aliases": [
+        "Decision Date"
+      ]
+    },
+    "Category": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Category (domain)"
+      ]
+    },
+    "Subcategory": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Subcategory"
+      ]
+    },
+    "UsageDescription": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Usage Description"
+      ]
+    },
+    "SecurityVendorReview": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Security Vendor Review"
+      ]
+    },
+    "Executive": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Executive Owner",
+        "C suite owner (Executive Sponsor)"
+      ]
+    },
+    "RenewalMaterial": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Renewal Material"
+      ]
+    },
+    "Reseller": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Reseller",
+        "Aquired From? [Direct from Publisher; Name the Reseller; Name the Marketplace]"
+      ]
+    },
+    "RequesterForReq": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Requester for REQ"
+      ]
+    },
+    "RequestNumber": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "REQ#"
+      ]
+    },
+    "CostCenter": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "Cost Center"
+      ]
+    },
+    "JanJul26CostCenterSpend": {
+      "Type": "number",
+      "Normalizer": "amount",
+      "Required": true,
+      "Aliases": [
+        "Jan - Jul 26 CC Spend"
+      ]
+    },
+    "SeatCount": {
+      "Type": "number",
+      "Normalizer": "integer",
+      "Required": true,
+      "Aliases": [
+        "Seat Count"
+      ]
+    },
+    "FY27SoftwareContractAmount": {
+      "Type": "number",
+      "Normalizer": "amount",
+      "Required": true,
+      "Aliases": [
+        "FY27 Software Contract amount"
+      ]
+    },
+    "FY27UsageContractAmount": {
+      "Type": "number",
+      "Normalizer": "amount",
+      "Required": true,
+      "Aliases": [
+        "F27 Usage Contract amount"
+      ]
+    },
+    "PurchaseOrderNumber": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": true,
+      "Aliases": [
+        "New PO#"
+      ]
+    },
+    "ContractStartDate": {
+      "Type": "date",
+      "Normalizer": "date",
+      "Required": false,
+      "Aliases": [
+        "Start Date"
+      ]
+    },
+    "ContractEndDate": {
+      "Type": "date",
+      "Normalizer": "date",
+      "Required": false,
+      "Aliases": [
+        "End Date"
+      ]
+    },
+    "FinalSpend": {
+      "Type": "number",
+      "Normalizer": "amount",
+      "Required": false,
+      "Aliases": [
+        "Final Spend"
+      ]
+    },
+    "AutoRenew": {
+      "Type": "boolean",
+      "Normalizer": "boolean",
+      "Required": false,
+      "Aliases": [
+        "Auto Renew"
+      ]
+    },
+    "VendorStatus": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": false,
+      "Aliases": [
+        "Vendor Status"
+      ]
+    },
+    "SourcingOwner": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": false,
+      "Aliases": [
+        "Sourcing Owner"
+      ]
+    },
+    "BaselinePurchaseOrderNumber": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": false,
+      "Aliases": [
+        "PO Number"
+      ]
+    },
+    "SimilarTools": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": false,
+      "Aliases": [
+        "Similar Tools"
+      ]
+    },
+    "BudgetImpact": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": false,
+      "Aliases": [
+        "Budget Impact"
+      ]
+    },
+    "ReviewCostCenter": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": false,
+      "Aliases": [
+        "Cost Center",
+        "Review Cost Center"
+      ]
+    },
+    "VendorCategory": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": false,
+      "Aliases": [
+        "Category"
+      ]
+    },
+    "BaselineWssContractId": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": false,
+      "Aliases": [
+        "WSS Contract ID"
+      ]
+    },
+    "ReviewWssContractId": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": false,
+      "Aliases": [
+        "New WSS Contract ID"
+      ]
+    },
+    "ReviewContractStartDate": {
+      "Type": "date",
+      "Normalizer": "date",
+      "Required": false,
+      "Aliases": [
+        "New Start Date"
+      ]
+    },
+    "ReviewContractEndDate": {
+      "Type": "date",
+      "Normalizer": "date",
+      "Required": false,
+      "Aliases": [
+        "New End Date"
+      ]
+    },
+    "ReviewFinalSpend": {
+      "Type": "number",
+      "Normalizer": "amount",
+      "Required": false,
+      "Aliases": [
+        "New Final Spend"
+      ]
+    },
+    "ReviewPurchaseOrderNumber": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": false,
+      "Aliases": [
+        "PO Number",
+        "Review PO Number"
+      ]
+    },
+    "FinancialImpact": {
+      "Type": "text",
+      "Normalizer": "text",
+      "Required": false,
+      "Aliases": [
+        "Financial Impact",
+        "Annual Financial Impact"
+      ]
+    }
+  },
+  "Layouts": [
+    {
+      "Id": "four-section",
+      "Sections": {
+        "contract": [
+          11,
+          22
+        ],
+        "review": [
+          24,
+          40
+        ]
+      },
+      "Anchors": [
+        {
+          "Column": 11,
+          "Aliases": [
+            "WSS Contract ID"
+          ]
+        },
+        {
+          "Column": 20,
+          "Aliases": [
+            "Auto Renew"
+          ]
+        },
+        {
+          "Column": 21,
+          "Aliases": [
+            "Cost Center"
+          ]
+        },
+        {
+          "Column": 24,
+          "Aliases": [
+            "Review Status"
+          ]
+        },
+        {
+          "Column": 27,
+          "Aliases": [
+            "New WSS Contract ID"
+          ]
+        },
+        {
+          "Column": 28,
+          "Aliases": [
+            "New Start Date"
+          ]
+        },
+        {
+          "Column": 29,
+          "Aliases": [
+            "New End Date"
+          ]
+        },
+        {
+          "Column": 30,
+          "Aliases": [
+            "New Est. Annual Cost"
+          ]
+        },
+        {
+          "Column": 31,
+          "Aliases": [
+            "New Final Spend"
+          ]
+        },
+        {
+          "Column": 35,
+          "Aliases": [
+            "PO Number"
+          ]
+        },
+        {
+          "Column": 36,
+          "Aliases": [
+            "Cost Center"
+          ]
+        },
+        {
+          "Column": 37,
+          "Aliases": [
+            "Decision Details"
+          ]
+        },
+        {
+          "Column": 40,
+          "Aliases": [
+            "Financial Impact",
+            "Annual Financial Impact"
+          ]
+        },
+        {
+          "Column": 42,
+          "Aliases": [
+            "Category (domain)"
+          ]
+        }
+      ],
+      "Mappings": {
+        "BaselineCurrency": {
+          "Section": "contract"
+        },
+        "BaselineContractType": {
+          "Section": "contract"
+        },
+        "BaselineTerms": {
+          "Section": "contract"
+        },
+        "BaselineRenewalDate": {
+          "Absent": true
+        },
+        "CurrentCurrency": {
+          "Section": "review"
+        },
+        "CurrentContractType": {
+          "Section": "review"
+        },
+        "CurrentTerms": {
+          "Section": "review"
+        },
+        "CurrentRenewalDate": {
+          "Absent": true
+        },
+        "CostCenter": {
+          "Section": "contract"
+        },
+        "ReviewCostCenter": {
+          "Section": "review"
+        },
+        "BaselinePurchaseOrderNumber": {
+          "Section": "contract"
+        },
+        "ReviewPurchaseOrderNumber": {
+          "Section": "review"
+        }
+      },
+      "OrderedFields": [
+        [
+          "BaselineAnnualCost",
+          "BaselineCurrency",
+          "BaselineContractType",
+          "BaselineTerms"
+        ],
+        [
+          "CurrentAnnualCost",
+          "CurrentCurrency",
+          "CurrentContractType",
+          "CurrentTerms"
+        ]
+      ]
+    },
+    {
+      "Id": "modern",
+      "Sections": {
+        "contract": [
+          11,
+          22
+        ],
+        "review": [
+          24,
+          35
+        ]
+      },
+      "Anchors": [
+        {
+          "Column": 12,
+          "Aliases": [
+            "Start Date"
+          ]
+        },
+        {
+          "Column": 13,
+          "Aliases": [
+            "End Date"
+          ]
+        },
+        {
+          "Column": 27,
+          "Aliases": [
+            "Est. Annual Cost"
+          ]
+        },
+        {
+          "Column": 31,
+          "Aliases": [
+            "Next Renewal Date"
+          ]
+        }
+      ],
+      "Mappings": {
+        "BaselineCurrency": {
+          "Section": "contract"
+        },
+        "BaselineContractType": {
+          "Section": "contract"
+        },
+        "BaselineTerms": {
+          "Section": "contract"
+        },
+        "BaselineRenewalDate": {
+          "Absent": true
+        },
+        "CurrentCurrency": {
+          "Section": "review"
+        },
+        "CurrentContractType": {
+          "Section": "review"
+        },
+        "CurrentTerms": {
+          "Section": "review"
+        },
+        "CurrentRenewalDate": {
+          "Section": "review"
+        },
+        "ReviewCostCenter": {
+          "Aliases": [
+            "Review Cost Center"
+          ]
+        },
+        "ReviewPurchaseOrderNumber": {
+          "Aliases": [
+            "Review PO Number"
+          ]
+        }
+      },
+      "OrderedFields": [
+        [
+          "BaselineAnnualCost",
+          "BaselineCurrency",
+          "BaselineContractType",
+          "BaselineTerms"
+        ],
+        [
+          "CurrentAnnualCost",
+          "CurrentCurrency",
+          "CurrentContractType",
+          "CurrentTerms"
+        ]
+      ]
+    },
+    {
+      "Id": "legacy",
+      "Sections": {
+        "contract": [
+          7,
+          11
+        ],
+        "review": [
+          17,
+          27
+        ]
+      },
+      "Anchors": [
+        {
+          "Column": 7,
+          "Aliases": [
+            "Next Renewal Date"
+          ]
+        },
+        {
+          "Column": 24,
+          "Aliases": [
+            "Next Renewal Date"
+          ]
+        }
+      ],
+      "Mappings": {
+        "BaselineCurrency": {
+          "Section": "contract"
+        },
+        "BaselineContractType": {
+          "Section": "contract"
+        },
+        "BaselineTerms": {
+          "Section": "contract"
+        },
+        "BaselineRenewalDate": {
+          "Section": "contract"
+        },
+        "CurrentCurrency": {
+          "Section": "review"
+        },
+        "CurrentContractType": {
+          "Section": "review"
+        },
+        "CurrentTerms": {
+          "Section": "review"
+        },
+        "CurrentRenewalDate": {
+          "Section": "review"
+        },
+        "ReviewCostCenter": {
+          "Aliases": [
+            "Review Cost Center"
+          ]
+        },
+        "ReviewPurchaseOrderNumber": {
+          "Aliases": [
+            "Review PO Number"
+          ]
+        }
+      },
+      "OrderedFields": [
+        [
+          "BaselineAnnualCost",
+          "BaselineCurrency",
+          "BaselineContractType",
+          "BaselineTerms"
+        ],
+        [
+          "CurrentAnnualCost",
+          "CurrentCurrency",
+          "CurrentContractType",
+          "CurrentTerms"
+        ]
+      ]
+    }
+  ]
+}

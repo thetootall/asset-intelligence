@@ -1,0 +1,7 @@
+build/
+.rendered/
+*.local.json
+*.parameters.json
+secrets/
+__pycache__/
+

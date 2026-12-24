@@ -1,0 +1,22 @@
+.m365-adoption {display:block!important;max-width:1000px;margin-inline:auto;--m365-purple:var(--dashboard-accent,#611f69);--m365-green:var(--dashboard-series-2,#1b8f63);--m365-soft:#f0e6f2}
+.m365-adoption .m365-section {padding:26px 0;border-top:1px solid var(--border,#e9e4ee)}
+.m365-adoption h2 {font-size:20px;margin:0 0 18px}.m365-adoption h3 {font-size:13px;margin:0;font-weight:500}
+.m365-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px}
+.m365-card {border:1px solid var(--border,#e9e4ee);border-radius:14px;padding:18px;background:var(--surface,#fff);box-shadow:0 4px 16px #1d152608}
+.m365-card:first-child {border-color:var(--dashboard-value,var(--m365-purple))}.m365-value {font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;margin:10px 0;color:var(--dashboard-value,var(--m365-purple))}
+.m365-note {font-size:12px;line-height:1.5;opacity:.8;margin:8px 0}.m365-badges {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.m365-badges span {padding:4px 10px;border:1px solid var(--border,#e9e4ee);border-radius:999px;font-size:12px}
+.m365-bars {display:grid;gap:16px;padding:20px;border:1px solid var(--border,#e9e4ee);border-radius:14px}.m365-bar {display:grid;grid-template-columns:110px 1fr 90px;gap:12px;align-items:center}
+.m365-bar progress {width:100%;height:14px;accent-color:var(--dashboard-value,var(--m365-purple))}.m365-bar strong {text-align:right}
+.m365-chart {width:100%;height:auto;display:block;stroke:none;stroke-width:0}.m365-chart text {fill:currentColor;font-size:12px;stroke:none;stroke-width:0;font-weight:400}.m365-chart-grid {stroke:currentColor;stroke-width:1;opacity:.12}
+.m365-trend-controls {display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}.m365-trend-controls label {display:grid;gap:4px}
+.m365-legend {display:flex;flex-wrap:wrap;gap:20px;margin:12px 0}.m365-legend span {border-left:4px solid;padding-left:7px;font-weight:600}
+.m365-provenance {overflow:auto}.m365-provenance td {font-size:12px;overflow-wrap:anywhere}.m365-provenance table {width:100%}
+[data-theme=dark] .m365-adoption {--m365-purple:var(--dashboard-accent,#cf96d6);--m365-green:var(--dashboard-series-2,#45c88c);--m365-soft:#2b1f30}
+@media(max-width:500px){.m365-bar{grid-template-columns:85px 1fr 65px;gap:7px}.m365-value{font-size:25px}}
+@media print{.m365-section{break-inside:avoid}.m365-trend-controls,.m365-actions{display:none!important}.m365-adoption{max-width:none}.m365-card{box-shadow:none}.m365-chart{max-height:330px}}
+
+.m365-period-values{margin:16px 0 22px;grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}.m365-period-values .m365-card{border-top:4px solid}.m365-period-values .m365-value{font-size:26px}.m365-period-values .m365-note{overflow-wrap:anywhere}
+#m365-period-field{display:inline-flex;width:160px;max-width:100%;margin-bottom:1rem}#m365-period-field[hidden]{display:none}.m365-period-label{display:flex;align-items:center;gap:4px}.m365-period-label .sam-info-popup{overflow-wrap:anywhere}
+
+.m365-badges .m365-product-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;padding:4px;border:0;border-radius:0;box-sizing:border-box}.m365-product-badge img{display:block;width:32px;height:32px;object-fit:contain}.m365-badges .m365-period-badge{flex:0 0 auto;align-self:center;padding:6px 12px;line-height:1.4}.m365-selected-report{font-weight:600!important;margin:14px 0!important}

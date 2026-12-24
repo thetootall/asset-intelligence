@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "Asset Intelligence executive dashboard",
+  "description": "Portfolio coverage, reviewed ownership and application matches, and outstanding findings.",
+  "source": "portfolio-executive",
+  "options": {},
+  "widgets": [
+    {"id":"assets","kind":"metric","field":"assets","title":"Software assets","width":"third"},
+    {"id":"active","kind":"metric","field":"active_assets","title":"Active assets","width":"third"},
+    {"id":"matches","kind":"metric","field":"accepted_matches","title":"Accepted application matches","width":"third"},
+    {"id":"owners","kind":"metric","field":"attested_owners","title":"Attested ownership","width":"third"},
+    {"id":"findings","kind":"metric","field":"open_findings","title":"Open findings","width":"third"},
+    {"id":"critical","kind":"metric","field":"critical_findings","title":"Critical open findings","width":"third"},
+    {"id":"freshness","kind":"freshness","title":"Portfolio freshness","width":"full","columns":["name","status","collected_at"],"page_size":10}
+  ]
+}

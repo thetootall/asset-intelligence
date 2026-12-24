@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 3,
+  "sourceCommit": "3bcb99904730ffc410b5954ddd6d01c308db07fc",
+  "edition": "recipient-v1",
+  "prefix": "collectorlab",
+  "location": "centralus",
+  "identityTenantId": "00000000-0000-0000-0000-000000000001",
+  "subscriptionId": "00000000-0000-0000-0000-000000000002",
+  "resourceGroup": "rg-collectorlab",
+  "hostname": "collector.example.com",
+  "rootDisplayName": "My organization",
+  "kubernetesVersion": "REPLACE_WITH_SUPPORTED_VERSION",
+  "operatorCidrs": [
+    "203.0.113.10/32"
+  ],
+  "aksAdminGroupObjectIds": [
+    "00000000-0000-0000-0000-000000000003"
+  ],
+  "ownerObjectIds": [
+    "00000000-0000-0000-0000-000000000004"
+  ],
+  "administratorObjectIds": [
+    "00000000-0000-0000-0000-000000000004"
+  ],
+  "viewerObjectIds": [],
+  "editorObjectIds": [],
+  "images": {
+    "nginx": "nginx:1.28.0-alpine",
+    "oauth2Proxy": "quay.io/oauth2-proxy/oauth2-proxy:v7.15.0",
+    "postgres": "postgres:16-alpine",
+    "python": "python:3.12-alpine"
+  },
+  "collectionConcurrency": 4,
+  "collectionProfiles": [
+    "entra",
+    "m365",
+    "devices"
+  ],
+  "mcpClients": [],
+  "runtime": {
+    "oidcIssuer": "https://issuer.example.com/",
+    "registry": "registry.example.com",
+    "publicIp": "203.0.113.20",
+    "publicIpName": "collectorlab-web-ip",
+    "databaseHost": "collectorlab-pg.postgres.database.azure.com",
+    "databaseSubnetCidr": "10.90.16.0/24",
+    "runtimeVaultName": "collectorlab-run-example",
+    "bootstrapVaultName": "collectorlab-boot-example",
+    "runtimeIdentityClientId": "00000000-0000-0000-0000-000000000005",
+    "bootstrapIdentityClientId": "00000000-0000-0000-0000-000000000006",
+    "aksName": "collectorlab-aks"
+  },
+  "identities": {
+    "browserClientId": "00000000-0000-0000-0000-000000000007",
+    "collectorClientId": "00000000-0000-0000-0000-000000000008",
+    "mcpClientId": "00000000-0000-0000-0000-000000000009",
+    "resolverClientId": "00000000-0000-0000-0000-000000000010",
+    "browserObjectId": "00000000-0000-0000-0000-000000000011",
+    "mcpAdminGroupId": "00000000-0000-0000-0000-000000000012",
+    "mcpEditorGroupId": "00000000-0000-0000-0000-000000000013",
+    "mcpViewerGroupId": "00000000-0000-0000-0000-000000000014"
+  },
+  "webImage": "registry.example.com/collector-recipient@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "collectorImage": "registry.example.com/collector-recipient@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "nodeCount": 3
+}

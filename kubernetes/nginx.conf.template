@@ -1,0 +1,80 @@
+worker_processes auto;
+pid /tmp/nginx.pid;
+events { worker_connections 1024; }
+http {
+  client_body_temp_path /tmp/client;
+  proxy_temp_path /tmp/proxy;
+  fastcgi_temp_path /tmp/fastcgi;
+  uwsgi_temp_path /tmp/uwsgi;
+  scgi_temp_path /tmp/scgi;
+  access_log /dev/stdout;
+  error_log /dev/stderr warn;
+  upstream web { server software-asset-manager:80; }
+  upstream controller { server software-asset-manager-service:80; }
+  upstream oauth { server collector-oauth:4180; }
+  upstream resolver { server collector-resolver:8081; }
+  proxy_buffer_size 64k;
+  proxy_buffers 4 64k;
+  server {
+    listen 8080;
+    server_name @@HOSTNAME@@;
+    location = /healthz { return 200 'ok'; }
+    location / { return 308 https://@@HOSTNAME@@$request_uri; }
+  }
+  server {
+    listen 8443 ssl;
+    server_name @@HOSTNAME@@;
+    ssl_certificate /tls/tls-certificate;
+    ssl_certificate_key /tls/tls-key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    client_max_body_size 100m;
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    location = /oauth2/auth {
+      internal;
+      proxy_pass http://resolver/auth;
+      proxy_pass_request_body off;
+      proxy_set_header Content-Length "";
+      proxy_set_header X-Auth-Request-Email "";
+      proxy_set_header X-Auth-Request-Groups "";
+      proxy_set_header X-Forwarded-Proto https;
+      proxy_set_header X-Forwarded-Host @@HOSTNAME@@;
+      proxy_set_header Host @@HOSTNAME@@;
+    }
+    location /oauth2/ {
+      proxy_pass http://oauth;
+      proxy_set_header X-Auth-Request-Email "";
+      proxy_set_header X-Auth-Request-Groups "";
+      proxy_set_header X-Forwarded-Proto https;
+      proxy_set_header X-Forwarded-Host @@HOSTNAME@@;
+      proxy_set_header Host @@HOSTNAME@@;
+      proxy_set_header X-Auth-Request-Redirect https://@@HOSTNAME@@/service;
+    }
+    location = /mcp {
+      proxy_pass http://web;
+      proxy_http_version 1.1;
+      proxy_buffering off;
+      proxy_read_timeout 300s;
+      proxy_set_header Host @@HOSTNAME@@;
+      proxy_set_header X-Forwarded-Proto https;
+      proxy_set_header X-Auth-Request-Email "";
+      proxy_set_header X-Auth-Request-Groups "";
+      proxy_set_header Authorization $http_authorization;
+    }
+    location = /.well-known/oauth-protected-resource/mcp {
+      proxy_pass http://web;
+      proxy_set_header Host @@HOSTNAME@@;
+      proxy_set_header X-Forwarded-Proto https;
+      proxy_set_header X-Auth-Request-Email "";
+      proxy_set_header X-Auth-Request-Groups "";
+    }
+    location ~ ^/(service(?:/|$)|api/tenants(?:/|$)) {
+      include /etc/nginx/browser-auth.conf;
+      proxy_pass http://controller;
+    }
+    location / {
+      include /etc/nginx/browser-auth.conf;
+      proxy_pass http://web;
+    }
+  }
+}
+

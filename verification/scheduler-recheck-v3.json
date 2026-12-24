@@ -1,0 +1,10 @@
+{
+  "fixtureCount": 1,
+  "database": "disposable tmpfs; mocked providers only",
+  "results": {
+    "scheduler_admin_migration_edit_pause_and_frozen_occurrences": {
+      "passed": 1,
+      "output": "\nrunning 1 test\ntest scheduler_admin::tests::scheduler_admin_migration_edit_pause_and_frozen_occurrences ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 347 filtered out; finished in 1.87s\n\n"
+    }
+  }
+}

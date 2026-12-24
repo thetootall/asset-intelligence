@@ -1,0 +1,7 @@
+pdfmake 0.3.15
+https://registry.npmjs.org/pdfmake/-/pdfmake-0.3.15.tgz
+sha512-szzvtHyDEf8N/ZSPKy2t41fCiGnZgwaFXdZqAl6MhBj3O5l36/MDEq4GJRjIojdvgC2ICb3lrSO5LDDhuf3njg==
+Vendored browser library and embedded Roboto fonts. Loaded locally; report data is never sent to a PDF service.
+
+Embedded Roboto version 3.016 (2026): SIL Open Font License 1.1; see Roboto-OFL.txt.
+Copyright/license verified from the embedded font name table.

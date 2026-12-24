@@ -1,0 +1,46 @@
+{
+  "fixtureCount": 11,
+  "database": "disposable tmpfs; mocked providers only",
+  "results": {
+    "collector_scope::tests::": {
+      "passed": 2,
+      "output": "\nrunning 2 tests\ntest collector_scope::tests::collector_scope_legacy_migration ... ok\ntest collector_scope::tests::collector_scope_lifecycle ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 346 filtered out; finished in 1.75s\n\n"
+    },
+    "scheduler_validation_and_job_backfill": {
+      "passed": 1,
+      "output": "\nrunning 1 test\ntest scheduler_admin::tests::scheduler_validation_and_job_backfill ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.81s\n\n"
+    },
+    "scheduler_policy_upgrade_and_operational_health": {
+      "passed": 1,
+      "output": "\nrunning 1 test\ntest scheduler_admin::tests::scheduler_policy_upgrade_and_operational_health ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.76s\n\n"
+    },
+    "cancellation_releases_only_safe_claims_and_never_restarts": {
+      "passed": 1,
+      "output": "\nrunning 1 test\ntest collector_cancel::tests::cancellation_releases_only_safe_claims_and_never_restarts ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.69s\n\n"
+    },
+    "replicas_share_dispatcher_ownership_and_release_after_failure": {
+      "passed": 1,
+      "output": "\nrunning 1 test\ntest tenants::dispatcher_tests::replicas_share_dispatcher_ownership_and_release_after_failure ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 347 filtered out; finished in 0.33s\n\n"
+    },
+    "endpoint_day_resumes_and_publishes_atomically": {
+      "passed": 1,
+      "output": "\nrunning 1 test\ntest delta::tests::endpoint_day_resumes_and_publishes_atomically ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 347 filtered out; finished in 1.92s\n\n"
+    },
+    "endpoint_window_resumes_after_an_interrupted_chunk": {
+      "passed": 1,
+      "output": "\nrunning 1 test\ntest delta::tests::endpoint_window_resumes_after_an_interrupted_chunk ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 347 filtered out; finished in 1.36s\n\n"
+    },
+    "nightly_restart_dependencies_and_windows": {
+      "passed": 1,
+      "output": "\nrunning 1 test\ntest nightly_collection::tests::nightly_restart_dependencies_and_windows ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 347 filtered out; finished in 1.83s\n\n"
+    },
+    "legacy_endpoint_recovery_does_not_block_next_core_chain": {
+      "passed": 1,
+      "output": "\nrunning 1 test\ntest nightly_collection::tests::legacy_endpoint_recovery_does_not_block_next_core_chain ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 347 filtered out; finished in 1.09s\n\n"
+    },
+    "actual_collector_delta_no_change_failure_resume_and_removal": {
+      "passed": 1,
+      "output": "\nrunning 1 test\ntest delta::incremental_tests::actual_collector_delta_no_change_failure_resume_and_removal ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 347 filtered out; finished in 4.79s\n\n"
+    }
+  }
+}

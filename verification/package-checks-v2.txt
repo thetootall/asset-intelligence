@@ -1,0 +1,25 @@
+test_changed_image_uses_new_migration_job (__main__.PackageTests.test_changed_image_uses_new_migration_job) ... ok
+test_each_application_pin_requires_digest (__main__.PackageTests.test_each_application_pin_requires_digest) ... ok
+test_entrypoint_defaults_to_local_build (__main__.PackageTests.test_entrypoint_defaults_to_local_build) ... ok
+test_example_cannot_be_deployed (__main__.PackageTests.test_example_cannot_be_deployed) ... ok
+test_existing_binary_roles_and_same_digest (__main__.PackageTests.test_existing_binary_roles_and_same_digest) ... ok
+test_group_failure_never_becomes_successful_empty (__main__.PackageTests.test_group_failure_never_becomes_successful_empty) ... ok
+test_group_page_cannot_escalate_role_or_exfiltrate_token (__main__.PackageTests.test_group_page_cannot_escalate_role_or_exfiltrate_token) ... ok
+test_independent_worker_pin_keeps_web_and_migration_stable (__main__.PackageTests.test_independent_worker_pin_keeps_web_and_migration_stable) ... ok
+test_mcp_groups_map_to_browser_roles_without_granting_source_editor (__main__.PackageTests.test_mcp_groups_map_to_browser_roles_without_granting_source_editor) ... ok
+test_mcp_route_is_separate (__main__.PackageTests.test_mcp_route_is_separate) ... ok
+test_migration_gate_and_distinct_bootstrap_identity (__main__.PackageTests.test_migration_gate_and_distinct_bootstrap_identity) ... ok
+test_no_implicit_collection_or_scheduling (__main__.PackageTests.test_no_implicit_collection_or_scheduling) ... ok
+test_old_single_image_config_requires_explicit_conversion (__main__.PackageTests.test_old_single_image_config_requires_explicit_conversion) ... ok
+test_permission_resolution_requires_enabled_application_roles (__main__.PackageTests.test_permission_resolution_requires_enabled_application_roles) ... ok
+test_permissions_fail_for_missing_base (__main__.PackageTests.test_permissions_fail_for_missing_base) ... ok
+test_redirect_cannot_impersonate_loopback (__main__.PackageTests.test_redirect_cannot_impersonate_loopback) ... ok
+test_resolver_trusts_only_oauth_response (__main__.PackageTests.test_resolver_trusts_only_oauth_response) ... ok
+test_source_build_excludes_seed_and_has_edition_guard (__main__.PackageTests.test_source_build_excludes_seed_and_has_edition_guard) ... ok
+test_worker_and_rbac_contract (__main__.PackageTests.test_worker_and_rbac_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.107s
+
+OK
+Local checks completed. Nothing deployed.

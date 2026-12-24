@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": "Shadow AI",
+  "description": "AI applications, SVR coverage and the shadow apps needing attention.",
+  "source": "shadow-ai",
+  "options": {},
+  "widgets": [
+    {
+      "id": "verified",
+      "kind": "ai-pane",
+      "field": "verified",
+      "title": "Verified AI apps",
+      "width": "third"
+    },
+    {
+      "id": "shadow",
+      "kind": "ai-pane",
+      "field": "shadow",
+      "title": "Shadow AI apps",
+      "width": "third"
+    },
+    {
+      "id": "high_risk",
+      "kind": "ai-pane",
+      "field": "high_risk",
+      "title": "High-risk shadow AI apps",
+      "width": "third"
+    },
+    {
+      "id": "freshness",
+      "kind": "freshness",
+      "title": "Evidence freshness",
+      "width": "full",
+      "columns": [
+        "name",
+        "status",
+        "collected_at"
+      ],
+      "page_size": 10
+    }
+  ]
+}

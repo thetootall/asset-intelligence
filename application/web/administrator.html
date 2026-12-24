@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head>
+<script src="/service/assets/object-details.js" defer></script>
+<script src="/service/assets/table-controls.js" defer></script><script src="/service/assets/tenant-context.js"></script>
+  <script src="/service/assets/portal-links.js" defer></script>
+  <script src="/service/assets/directory-picker.js" defer></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administrator · Asset Intelligence</title><link rel="stylesheet" href="/service/assets/styles.css"><link rel="stylesheet" href="/service/assets/shell.css"><script src="/service/assets/shell.js" defer></script><script src="/service/assets/tenants.js" defer></script><script src="/mcp-admin.js" defer></script><script src="/database-admin.js" defer></script><script src="/scheduler-admin.js" defer></script><script src="/service/assets/access.js" defer></script></head>
+<body class="access-page"><a class="skip-link" href="#main">Skip to content</a><header class="masthead"><a class="brand" href="/">Datasite</a><div class="product-name">Asset Intelligence · Administrator</div><div class="header-actions"><span class="identity" id="identity">Signed in: checking…</span><button type="button" class="icon-button" id="theme-toggle" aria-label="Choose appearance"></button></div></header>
+<div class="workspace"><main id="main" tabindex="-1"><section class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Administrator</h1><p class="page-description">Manage permissions, request activity, API contracts and tenant workspaces and MCP access.</p></div><button class="button button-quiet" id="access-refresh">Refresh</button></section>
+
+<div id="access-error" class="notice error-notice" role="alert" hidden></div>
+<div class="access-tabs" role="tablist" aria-label="Administrator sections"><button id="permissions-tab" role="tab" aria-selected="false" aria-controls="permissions-panel" tabindex="-1" class="button button-quiet" hidden>Permission Manager</button><button id="activity-tab" role="tab" aria-selected="true" aria-controls="activity-panel" class="button button-primary">Request Activity</button><button id="contracts-tab" role="tab" aria-selected="false" aria-controls="contracts-panel" tabindex="-1" class="button button-quiet">API Contracts</button><button id="tenants-tab" role="tab" aria-selected="false" aria-controls="tenants-panel" tabindex="-1" class="button button-quiet" hidden>Tenant Workspaces</button><button id="mcp-tab" role="tab" aria-selected="false" aria-controls="mcp-panel" tabindex="-1" class="button button-quiet" hidden>MCP Access</button><button id="database-tab" role="tab" aria-selected="false" aria-controls="database-panel" tabindex="-1" class="button button-quiet" hidden>Database</button><button id="scheduler-tab" role="tab" aria-selected="false" aria-controls="scheduler-panel" tabindex="-1" class="button button-quiet" hidden>Scheduler</button></div>
+<section id="scheduler-panel" role="tabpanel" aria-labelledby="scheduler-tab" hidden>
+<div class="page-heading"><div><h2>Scheduler</h2><p id="scheduler-status" role="status">Not refreshed</p></div><button type="button" id="scheduler-reload" class="button button-quiet">Reload saved JSON</button></div>
+<div id="scheduler-error" class="notice error-notice" role="alert" hidden></div>
+<p>Manage daily jobs, registered commands and schedules. Changes require preview and save. Existing reservations retain their JSON; disabled jobs pause unqueued reservations. Running collections continue.</p>
+<div id="scheduler-health" role="status" class="notice" style="white-space:pre-wrap"></div>
+<label><input id="scheduler-enabled" type="checkbox"> Enable scheduling</label>
+<div id="scheduler-jobs" class="table-scroll"></div>
+<label for="scheduler-json">Scheduler JSON</label><textarea id="scheduler-json" rows="24" spellcheck="false" style="width:100%;font-family:monospace" aria-describedby="scheduler-json-help"></textarea>
+<p id="scheduler-json-help">Daily times use IANA timezones. Delays are elapsed minutes after the local start time. Command arguments define collector sources and dependencies; credentials stay in connection settings.</p>
+<label for="scheduler-reason">Reason for change</label><textarea id="scheduler-reason" rows="2" maxlength="2000"></textarea>
+<div class="heading-actions"><button type="button" id="scheduler-preview" class="button button-quiet">Preview changes</button><button type="button" id="scheduler-save" class="button button-primary" disabled>Save changes</button></div>
+<pre id="scheduler-preview-result" role="status" style="white-space:pre-wrap"></pre>
+<details><summary>Recent configuration changes</summary><pre id="scheduler-history" style="white-space:pre-wrap"></pre></details>
+</section>
+<section id="database-panel" role="tabpanel" aria-labelledby="database-tab" hidden>
+<div class="page-heading"><div><h2>Database</h2><p id="database-status" role="status">Not refreshed</p></div><div class="heading-actions"><span id="database-help"></span><button type="button" id="database-refresh" class="icon-button" aria-label="Refresh database health" title="Refresh database health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.5 7a8 8 0 0 1 13-1L20 8M4 16l1.5 2a8 8 0 0 0 13-1"/></svg></button></div></div>
+<div id="database-error" class="notice error-notice" role="alert" hidden></div>
+<div id="database-metrics" class="database-metrics"></div>
+<h3>Tables</h3><div id="database-tables"></div>
+<h3>Current activity</h3><div id="database-activity"></div>
+<dialog id="database-schema" class="detail-dialog database-schema" aria-labelledby="database-schema-title"><div class="detail-dialog-heading"><h2 id="database-schema-title">Table schema</h2><button type="button" class="icon-button" id="database-schema-close" aria-label="Close table schema">×</button></div><div id="database-schema-body" class="dialog-content"></div></dialog>
+</section>
+<section id="permissions-panel" role="tabpanel" aria-labelledby="permissions-tab" hidden>
+<section class="permission-entra-section" aria-labelledby="permission-entra-title"><h2 id="permission-entra-title">Entra groups</h2><div id="permission-entra-groups" class="permission-entra-groups"></div></section>
+<div class="page-heading"><h2>Users</h2><button id="permission-add" type="button" class="button button-primary">+ Add access</button></div>
+<form id="permission-member-search" class="access-controls"><label>Search users<input id="permission-member-query" type="search" maxlength="320" placeholder="Name or username"></label><button class="button button-quiet" type="submit">Search</button></form>
+<p id="permission-members-status" role="status"></p><div class="table-scroll"><table id="permission-members-table" data-table-manual><thead><tr><th>Display name</th><th>Username</th><th>Role</th><th>Custom roles</th></tr></thead><tbody id="permission-members"></tbody></table></div>
+<div class="access-paging"><button id="permission-members-first" class="button button-quiet" type="button">First page</button><button id="permission-members-next" class="button button-quiet" type="button" disabled>Next 50</button></div>
+<p id="permission-saved" role="status"></p>
+<dialog id="permission-dialog" class="detail-dialog permission-dialog" aria-labelledby="permission-dialog-title"><div class="detail-dialog-heading"><h2 id="permission-dialog-title">Add access</h2><button id="permission-close" type="button" class="icon-button" aria-label="Close Add access">×</button></div><div class="dialog-content">
+<div id="permission-dialog-error" class="notice error-notice" role="alert" hidden></div>
+<form id="permission-form">
+<div id="permission-target-controls"><div class="access-controls"><label>Assign to<select id="permission-type"><option value="user">Person</option><option value="group">Entra group</option></select></label><button type="button" id="permission-myself" class="button button-quiet" disabled>Select myself</button></div>
+<div id="permission-directory"></div></div><h3 id="permission-person" hidden></h3><p id="permission-recipient" role="status"></p>
+<label for="permission-template">Custom role</label><select id="permission-template"><option value="">Choose a role</option><option value="collector_editor">Collector Editor</option><option value="viewer">Viewer</option><option value="editor">Editor</option><option value="admin">Administrator</option></select>
+<p id="permission-access-note" class="access-help">Existing access is kept.</p>
+<label>Reason (optional)<textarea id="permission-reason" maxlength="2000" rows="1"></textarea></label>
+<details id="permission-advanced" class="permission-customize"><summary>Advanced permissions</summary>
+<label>Email or exact SSO group claim<input id="permission-subject" maxlength="320"></label>
+<div id="permission-role-groups" class="heading-actions" aria-label="Configured role groups"></div>
+<div id="permission-existing" class="permission-access-summary"></div>
+<details><summary>Your current access</summary><p id="permission-current" class="access-help"></p></details>
+<label id="permission-mode-label">Action<select id="permission-mode"><option value="add">Add permissions — keep existing access</option><option value="edit">Edit explicit grants — keep inheritance behavior</option><option value="replace">Replace access — use only selected grants</option><option value="restore">Remove policy — restore inherited access</option></select></label>
+<p id="permission-mode-help" class="access-help"></p>
+<p id="permission-selection" class="permission-selection"></p><fieldset id="permission-capabilities"><legend>Module permissions</legend></fieldset>
+<details class="permission-help"><summary>How permissions work</summary><p id="permission-scope"></p><p>Collector Editor requires explicit assignment. Administrators can assign it to themselves.</p></details>
+</details>
+<input id="permission-remove" type="checkbox" hidden>
+<div id="permission-preview" class="permission-change-preview" role="status" hidden><p id="permission-preview-summary"></p><details><summary>View changes</summary><div id="permission-preview-detail"></div></details></div>
+<div class="heading-actions permission-actions"><button id="permission-cancel" type="button" class="button button-quiet">Cancel</button><button id="permission-submit" type="submit" class="button button-primary">Add access</button><button id="permission-save" type="button" class="button button-primary" disabled hidden>Save changes</button></div>
+</form></div></dialog>
+<dialog id="permission-remove-dialog" class="detail-dialog permission-dialog" aria-labelledby="permission-remove-title"><div class="detail-dialog-heading"><h2 id="permission-remove-title">Remove access</h2><button id="permission-remove-close" type="button" class="icon-button" aria-label="Close Remove access">×</button></div><div class="dialog-content"><h3 id="permission-remove-person"></h3><p id="permission-remove-upn"></p><div id="permission-remove-error" class="notice error-notice" role="alert" hidden></div><h4>Custom roles</h4><div id="permission-remove-list"></div><p id="permission-remove-base"></p><p id="permission-remove-status" role="status"></p><div class="heading-actions"><button id="permission-remove-reload" class="button button-quiet" type="button" hidden>Reload roles</button><button id="permission-remove-done" class="button button-primary" type="button">Done</button></div></div></dialog>
+<details class="permission-history-section"><summary>Saved policies</summary><div class="card table-scroll"><table><thead><tr><th>Subject</th><th>Permissions</th><th>Updated by / when</th><th></th></tr></thead><tbody id="permission-policies"></tbody></table></div></details><details class="permission-history-section"><summary>Change history</summary><p class="small-label">Latest 100 policy changes. Column controls apply to this retained history window.</p><div class="card table-scroll"><table><thead><tr><th>When</th><th>Changed by</th><th>Subject</th><th>Before → after</th><th>Reason</th></tr></thead><tbody id="permission-history"></tbody></table></div></details></section>
+<section id="activity-panel" role="tabpanel" aria-labelledby="activity-tab"><p class="access-help">Application requests after SSO are recorded in PostgreSQL, including access denials and API errors. Sign-ins rejected by the gateway or Entra before reaching this application are available in those systems, not this log. Static assets and health probes are excluded.</p><form id="access-filter" class="access-controls"><label>Signed-in user<input id="access-user" type="search" placeholder="Exact email address" maxlength="320"></label><label>HTTP result<select id="access-status"><option value="">All results</option><option>200</option><option>202</option><option>400</option><option>401</option><option>403</option><option>404</option><option>409</option><option>422</option><option>500</option><option>503</option></select></label><button class="button button-quiet" type="submit">Apply filters</button></form><p id="access-summary" class="access-help" role="status">Loading request activity…</p><div class="card table-scroll" tabindex="0" aria-label="Request activity"><table data-table-manual><thead><tr><th>When</th><th>User / role</th><th>Operation title</th><th>Method / API contract</th><th>Result</th><th>Duration</th><th>Request ID</th></tr></thead><tbody id="access-rows"></tbody></table></div><div class="access-paging"><button id="access-first" class="button button-quiet">Latest</button><button id="access-next" class="button button-quiet" disabled>Next 100</button></div></section>
+<section id="contracts-panel" role="tabpanel" aria-labelledby="contracts-tab" hidden><p class="access-help">Platform routes enforce the listed feature permission. Roles describe compatibility defaults when no explicit policy applies. Collection routes continue to enforce their existing Entra roles. These permissions do not grant Microsoft Graph or infrastructure access.</p><div class="card table-scroll" tabindex="0" aria-label="API role contracts"><table><thead><tr><th>Operation title</th><th>Method</th><th>Route</th><th>Permission</th><th>Legacy role defaults</th></tr></thead><tbody id="contract-rows"></tbody></table></div></section><section id="tenants-panel" role="tabpanel" aria-labelledby="tenants-tab" hidden>
+<div class="page-heading"><div><h2>Tenant Workspaces</h2><p>Manage tenant connections and membership.</p></div><button id="tenant-add" type="button" class="button button-primary">+ Add Tenant</button></div>
+<p id="tenant-message" role="status"></p><div id="tenant-list"></div>
+<dialog id="tenant-dialog" class="tenant-create-dialog" aria-labelledby="tenant-dialog-title">
+<div class="tenant-dialog-heading"><h2 id="tenant-dialog-title">Add Tenant</h2><button id="tenant-close" type="button" class="icon-button" aria-label="Close Add Tenant">×</button></div>
+<form id="tenant-create" class="tenant-form"><div class="tenant-form-grid">
+<label>Tenant name<input name="name" required maxlength="120" autocomplete="off"></label>
+<label>Code (4–6 letters/digits)<input name="code" required pattern="[A-Za-z0-9]{4,6}" maxlength="6" placeholder="VALU8" autocomplete="off"></label>
+<label>Entra directory ID<input name="directory_id" required pattern="[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}" placeholder="Directory UUID"></label>
+<label>Application (client) ID<input name="client_id" required pattern="[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}" placeholder="Application UUID"></label>
+</div><p>Use the app registration prepared for this tenant. Validate connectivity in Collection Service after creating the workspace.</p>
+<p id="tenant-create-error" role="alert" hidden></p><div class="tenant-dialog-actions"><button id="tenant-cancel" type="button" class="button button-quiet">Cancel</button><button id="tenant-save" type="submit" class="button button-primary">Add Tenant</button></div></form></dialog>
+</section>
+<section id="mcp-panel" role="tabpanel" aria-labelledby="mcp-tab" hidden>
+  <div class="page-heading mcp-heading"><div><h2>MCP Access</h2><p class="page-description">Manage who can connect an AI assistant to their permitted platform data.</p></div></div>
+  <p id="mcp-message" class="section-hint" role="status" aria-live="polite"></p>
+  <section class="card mcp-overview" aria-labelledby="mcp-connection-title">
+    <div class="card-heading"><div><p class="eyebrow">CONNECTION</p><h3 id="mcp-connection-title">MCP service</h3></div><span id="mcp-service-status" class="status-badge">Loading</span></div>
+    <div class="mcp-summary-grid"><div><span class="small-label">Connector endpoint</span><p id="mcp-resource" class="admin-code">Loading…</p></div><div><span class="small-label">Enabled users</span><p id="mcp-enabled-count" class="mcp-number">—</p></div><div><span class="small-label">Approved clients</span><p id="mcp-client-count" class="mcp-number">—</p></div></div>
+    <details class="mcp-settings"><summary>Service settings</summary>
+      <form id="mcp-service-form" class="mcp-form">
+        <div class="form-field"><span class="small-label" id="mcp-auth-label">Authentication application</span><div id="mcp-auth-application" class="directory-selections"></div><p id="mcp-configuration" class="small-label"></p></div>
+        <label class="admin-checkbox"><input id="mcp-service-enabled" type="checkbox" aria-describedby="mcp-enable-help">Enable MCP service</label>
+        <p id="mcp-enable-help" class="small-label">Disabling blocks access for every user. Each person signs in with their own account.</p>
+        <div class="field-grid">
+          <div id="mcp-clients"></div>
+          <label class="form-field">Maximum access-token lifetime (seconds)<input id="mcp-token-lifetime" type="number" min="300" max="5400" required aria-describedby="mcp-lifetime-help"><span id="mcp-lifetime-help">Use 5400 seconds (90 minutes) for standard Entra tokens. Shorter limits require a matching provider policy.</span></label>
+        </div>
+        <label class="form-field">Reason for change<textarea id="mcp-service-reason" required maxlength="2000" rows="2" placeholder="Explain this access change"></textarea></label>
+        <details class="mcp-token-controls"><summary>Existing access tokens</summary><label class="admin-checkbox"><input id="mcp-service-revoke" type="checkbox">Invalidate existing access tokens for all users on save</label><p class="small-label">Users can sign in again while access is enabled. Disable the service to block new requests too.</p></details>
+        <div class="form-actions"><span class="small-label">Changes are audited. OAuth provider configuration is managed through deployment.</span><button id="mcp-service-save" class="button button-primary" type="submit" disabled>Save service settings</button></div>
+      </form>
+    </details>
+  </section>
+  <section class="card mcp-users-card" aria-labelledby="mcp-users-title">
+    <div class="card-heading"><div><h3 id="mcp-users-title">User access</h3><p class="small-label">Enabled users retain their existing feature permissions and tenant membership.</p></div><button id="mcp-user-add" class="button button-primary" type="button" disabled>Add user</button></div>
+    <div class="table-scroll" tabindex="0" aria-label="MCP users"><table data-table-manual><thead><tr><th>User</th><th>Account</th><th>MCP access</th><th>Last authenticated request</th><th>Last OAuth client</th><th aria-label="Actions"></th></tr></thead><tbody id="mcp-users"></tbody></table></div>
+    <p id="mcp-users-empty" class="mcp-empty" hidden>No users have MCP access configured. Add a directory user to get started.</p><div id="mcp-users-paging" class="mcp-paging"></div>
+  </section>
+  <details class="card mcp-history-card"><summary>Change history <span class="small-label">Latest 100 changes</span></summary><p class="small-label mcp-history-note">Times use your browser timezone. Column filters apply to this history window. Request Activity lists individual MCP operations.</p><div class="table-scroll" tabindex="0" aria-label="MCP change history"><table data-table-manual><thead><tr><th>When</th><th>Administrator</th><th>Subject</th><th>Access</th><th>Tokens valid after</th><th>Reason</th></tr></thead><tbody id="mcp-history"></tbody></table></div><p id="mcp-history-empty" class="mcp-empty" hidden>No access changes recorded.</p><div id="mcp-history-paging" class="mcp-paging"></div></details>
+  <dialog id="mcp-user-dialog" class="tenant-create-dialog mcp-user-dialog" aria-labelledby="mcp-user-title">
+    <div class="tenant-dialog-heading"><div><h2 id="mcp-user-title">Manage user access</h2><p class="small-label">Choose a directory user and set their MCP access.</p></div><button id="mcp-user-close" type="button" class="icon-button" aria-label="Close user access">×</button></div>
+    <form id="mcp-user-form" class="mcp-form"><p id="mcp-user-message" class="notice error-notice" role="alert" hidden></p><div id="mcp-directory"></div><p id="mcp-selected-user" class="small-label">Select a user to manage access.</p>
+      <label class="admin-checkbox"><input id="mcp-user-enabled" type="checkbox">Enable this user for MCP</label>
+      <p class="small-label">Only users with enabled access can connect. This grants no additional data permissions.</p>
+      <label class="form-field">Reason for change<textarea id="mcp-user-reason" required maxlength="2000" rows="2" placeholder="Explain why access is changing"></textarea></label>
+      <details class="mcp-token-controls"><summary>Existing access tokens</summary><label class="admin-checkbox"><input id="mcp-user-revoke" type="checkbox">Invalidate this user's existing access tokens on save</label></details>
+      <div class="form-actions"><button id="mcp-user-cancel" type="button" class="button button-quiet">Cancel</button><button id="mcp-user-save" class="button button-primary" type="submit" disabled>Save user access</button></div>
+    </form>
+  </dialog>
+</section>
+</main></div></body></html>

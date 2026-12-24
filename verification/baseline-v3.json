@@ -1,0 +1,40 @@
+{
+  "reviewDate": "2026-12-17",
+  "repository": "datasite-it/app-catalog",
+  "sourceCommit": "3bcb99904730ffc410b5954ddd6d01c308db07fc",
+  "previousSourceCommit": "6f1fd5886714acfc8c6f4aa6b2ec5c432c9c4643",
+  "commitsAhead": 23,
+  "packageVersion": 3,
+  "databaseEdition": "recipient-v1",
+  "migrationsThrough": 87,
+  "preparedSourceFileCount": 388,
+  "packageTestsPassed": 21,
+  "rustDefault": {
+    "passed": 295,
+    "failed": 0,
+    "ignored": 53
+  },
+  "additionalDistinctDatabaseFixturesPassed": 12,
+  "remainingIgnoredTestsNotRun": 41,
+  "uiTestFilesPassed": 3,
+  "managementTabs": 12,
+  "managementReadApis": 12,
+  "freshRelease": "passed",
+  "recipientV2Upgrade": "passed with synthetic policy preservation",
+  "groupActivityAuthorization": "administrator allowed; no ad.read denied",
+  "localImageId": "sha256:cb6b54cafe6b82a6c9f7fb6ca5ef29c2b78c5db5ca84904606ec847f817da4c8",
+  "published": false,
+  "deployed": false,
+  "sourceRepositoryChanged": false,
+  "slidesRegenerated": false,
+  "findings": [
+    "Initial Scheduler fixture returned 503; unchanged isolated rerun passed; root cause not conclusively established.",
+    "Prepared source adds missing Group Activity GET capability contract while preserving handler permissions.",
+    "Prepared Docker allowlist adds compiled graph-relationships.json."
+  ],
+  "collateralSha256": "6078ed53eb40f5084621fc54a0c033b0a47895926dbe55149d1df0203f54c8d3",
+  "earlierPackagesVerifiedUnchanged": [
+    1,
+    2
+  ]
+}

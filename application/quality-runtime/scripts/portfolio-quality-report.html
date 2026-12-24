@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio quality · Corrections and rules</title>
+<style>
+:root{color-scheme:light;--ink:#222420;--muted:#58666d;--line:#d8dddf;--paper:#f2f1ec;--green:#196a50;--orange:#ff7514}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 'Segoe UI',Arial,sans-serif}
+header{background:#151713;color:white;padding:20px 32px;border-bottom:4px solid var(--orange);display:flex;justify-content:space-between;align-items:center;gap:20px}
+header strong{font-size:20px}header span{color:#d9dedb;font-size:13px}main{max-width:1800px;margin:auto;padding:32px}h1{font-size:36px;line-height:1.15;letter-spacing:-1px;margin:10px 0 16px}h2{font-size:20px;margin:0 0 12px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700;color:var(--muted)}p{margin:8px 0 16px}.intro{max-width:1000px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}.card{background:white;border:1px solid var(--line);border-radius:10px;padding:20px}.card strong{display:block;font-size:32px;margin:4px 0}.card small{color:var(--muted)}.card.fixed{border-top:4px solid var(--green)}.card.blocked{border-top:4px solid #b73335}.card.warning{border-top:4px solid #9a6300}
+.panel{background:white;border:1px solid var(--line);border-radius:10px;margin:20px 0;overflow:hidden}.panel-heading{padding:20px 24px;border-bottom:1px solid var(--line)}.panel-heading p{margin:4px 0 0;color:var(--muted)}.toolbar{padding:16px 24px;display:flex;align-items:end;flex-wrap:wrap;gap:14px;border-bottom:1px solid var(--line)}label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}input,select,button{font:inherit;color:inherit}input,select{padding:10px;border:1px solid #aeb8bc;border-radius:6px;max-width:100%;background:white}input{min-width:260px}button,.link-button{border:1px solid #aeb8bc;background:white;padding:10px 14px;border-radius:6px;cursor:pointer;text-decoration:none;color:var(--ink)}button:hover,.link-button:hover{background:#edf2f4}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #087ba3;outline-offset:2px}
+.table-scroll{overflow:auto;max-height:68vh}table{border-collapse:collapse;width:100%}th,td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f5f7f7;position:sticky;top:0;z-index:1;font-size:12px;color:var(--muted)}th button{border:0;padding:0;background:none;text-align:left;font-weight:700;white-space:nowrap}td{font-size:14px;overflow-wrap:anywhere}#findings{min-width:1100px}#findings td:nth-child(2){min-width:170px}#findings td:nth-child(7){min-width:260px;max-width:360px}#findings td:nth-child(4){max-width:180px}#findings td:nth-child(5),#findings td:nth-child(6){min-width:130px;max-width:220px;white-space:pre-wrap}small{display:block;font-size:12px;color:var(--muted);margin-top:4px}.badge{display:inline-block;padding:4px 8px;border-radius:5px;font-size:12px;font-weight:650;white-space:nowrap}.corrected{background:#e6f4eb;color:var(--green)}.blocker{background:#ffeded;color:#9a2b32}.warning{background:#fff3d9;color:#815800}details{margin-top:8px}summary{cursor:pointer;color:#365c70}details p{font-size:13px;margin:10px 0}tr[hidden]{display:none}.footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px}.pagination{display:flex;gap:8px}.rule-summary{padding:20px 24px}.rule-summary>summary{font-size:18px;font-weight:650}.rule-summary table{margin-top:14px}.provenance{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.provenance a{color:#245e79}.empty{padding:24px;color:var(--muted)}
+@media(max-width:800px){main{padding:18px}header{padding:16px 18px}.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:28px}.toolbar{padding:16px}input{min-width:180px}.footer{flex-wrap:wrap}.card{padding:14px}}
+@media print{header{background:white;color:black}main{padding:0}.toolbar,.pagination,#print-button{display:none}.table-scroll{max-height:none;overflow:visible}#findings{min-width:0}th{position:static}td{font-size:10px;padding:7px}#findings td{min-width:0!important;max-width:none!important}.panel{overflow:visible}tr{break-inside:avoid}.cards{gap:8px}.card strong{font-size:24px}}
+</style>
+</head>
+<body>
+<header><strong>Portfolio quality</strong><span>Assessment &amp; reconciliation</span></header>
+<main>
+<div class="eyebrow">Correction audit</div>
+__CURRENCY_POLICY__
+__IMPORT_SELECTION__
+<h1>What was fixed, and which rule fixed it.</h1>
+<p role="status">__PROGRESS__</p>
+<p><a href="contract-groups.json">Contract groups, dates and overlap evidence</a></p>
+<p class="intro">Each correction below shows the application, workbook row, original value, corrected value and named rule. <strong>Fixed means applied to the separate review plan.</strong> The original workbook and production portfolio have not been changed. A corrected cell does not mean every issue on that row is resolved.</p>
+<div class="cards">
+<div class="card"><span>Portfolio rows assessed</span><strong>__TOTAL__</strong><small>Source workbook records</small></div>
+<div class="card fixed"><span>Corrections applied</span><strong>__FIXED__</strong><small>Individual fixes in the review plan</small></div>
+<div class="card blocked"><span>Blocking findings</span><strong>__BLOCKED__</strong><small>Unresolved; affected rows cannot be imported</small></div>
+<div class="card warning"><span>Review warnings</span><strong>__WARNINGS__</strong><small>Missing facts or retained evidence</small></div>
+</div>
+<section class="panel" aria-labelledby="findings-title">
+<div class="panel-heading"><h2 id="findings-title">Corrections &amp; outstanding findings</h2><p>Blocking findings are shown first when present. Change the view to inspect corrections, warnings or all findings. Counts represent findings, not unique applications.</p></div>
+<div class="toolbar">
+<label>View<select id="level"><option value="Corrected" selected>Fixed in review plan</option><option value="Blocker">Unresolved blockers</option><option value="Warning">Review warnings</option><option value="All">All findings</option></select></label>
+<label>Rule name<select id="rule"><option value="">All rules</option>__OPTIONS__</select></label>
+<label>Search<input id="search" type="search" placeholder="Application, row, field or value"></label>
+<button id="reset" type="button">Reset</button><button id="print-button" type="button" title="Print or save all filtered findings to PDF">Print / Save PDF</button>
+</div>
+<div class="table-scroll"><table id="findings"><thead><tr>
+<th scope="col"><button data-column="0">Outcome ↕</button></th><th scope="col"><button data-column="1">Application / business unit ↕</button></th><th scope="col"><button data-column="2">Row ↕</button></th><th scope="col"><button data-column="3">Field ↕</button></th><th scope="col"><button data-column="4">Original value ↕</button></th><th scope="col"><button data-column="5">Corrected value ↕</button></th><th scope="col"><button data-column="6">Rule name ↕</button></th>
+</tr></thead><tbody>__ROWS__</tbody></table><p class="empty" id="empty" hidden>No findings match these filters.</p></div>
+<div class="footer"><span id="count" role="status" aria-live="polite"></span><div class="pagination"><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></div></div>
+</section>
+<section class="panel"><details class="rule-summary"><summary>Rule-by-rule totals</summary><table><thead><tr><th>Rule name / ID</th><th>Fixed</th><th>Blocked</th><th>Warnings</th></tr></thead><tbody>__RULE_ROWS__</tbody></table></details></section>
+<div class="provenance"><p><strong>Assessment: __STATUS__</strong> · Generated __CREATED__<br>Workbook: __WORKBOOK__</p><p><a href="review-plan.json">Corrected review plan</a> · <a href="quality-rules.json">JSON rule catalog</a> · <a href="resolution-plan.json">Resolution worklist</a> · <a href="quality-report.json">All findings JSON</a></p><details><summary>Input &amp; rule fingerprints</summary><p>Workbook SHA-256: __HASH__<br>Rules SHA-256: __RULE_HASH__ __INPUT_SCHEMA__</p></details></div>
+<noscript><p>JavaScript is disabled. All findings are displayed below the controls; browser filtering and pagination require JavaScript.</p></noscript>
+</main>
+<script>
+const table=document.querySelector('#findings'),rows=Array.from(table.tBodies[0].rows),level=document.querySelector('#level'),rule=document.querySelector('#rule'),search=document.querySelector('#search');
+const defaultView='__DEFAULT_VIEW__';level.value=defaultView;
+let page=0,sortColumn=-1,sortDirection=1;const size=50;
+function matching(){const query=search.value.toLowerCase();return rows.filter(r=>(level.value==='All'||r.dataset.level===level.value)&&(!rule.value||r.dataset.rule===rule.value)&&r.textContent.toLowerCase().includes(query))}
+function render(printing=false){const found=matching(),pages=Math.max(1,Math.ceil(found.length/size));page=Math.min(page,pages-1);rows.forEach(r=>r.hidden=true);(printing?found:found.slice(page*size,(page+1)*size)).forEach(r=>r.hidden=false);document.querySelector('#count').textContent=`${found.length.toLocaleString()} matching findings · Page ${page+1} of ${pages}`;document.querySelector('#previous').disabled=page===0;document.querySelector('#next').disabled=page>=pages-1;document.querySelector('#empty').hidden=found.length!==0}
+function filter(){page=0;render()}
+level.addEventListener('change',filter);rule.addEventListener('change',filter);search.addEventListener('input',filter);
+document.querySelector('#reset').addEventListener('click',()=>{level.value=defaultView;rule.value='';search.value='';filter()});
+document.querySelector('#previous').addEventListener('click',()=>{page--;render()});document.querySelector('#next').addEventListener('click',()=>{page++;render()});
+for(const button of table.querySelectorAll('th button'))button.addEventListener('click',()=>{const col=Number(button.dataset.column);sortDirection=sortColumn===col?-sortDirection:1;sortColumn=col;rows.sort((a,b)=>sortDirection*a.cells[col].textContent.localeCompare(b.cells[col].textContent,undefined,{numeric:true,sensitivity:'base'}));rows.forEach(r=>table.tBodies[0].appendChild(r));table.querySelectorAll('th').forEach(h=>h.removeAttribute('aria-sort'));button.parentElement.setAttribute('aria-sort',sortDirection===1?'ascending':'descending');filter()});
+window.addEventListener('beforeprint',()=>render(true));window.addEventListener('afterprint',()=>render());document.querySelector('#print-button').addEventListener('click',()=>window.print());render();
+</script>
+</body></html>

@@ -1,0 +1,18 @@
+{
+  "bootstrapRerun": "passed",
+  "recipientV2ToV3MigrationAndPolicyPreservation": "passed",
+  "migrationsThrough": 87,
+  "originalSeedRows": 0,
+  "acceptedSourceDocuments": 0,
+  "unmarkedDatabaseDenied": "passed",
+  "schedulerDefaultsDisabledAndViewerDenied": "passed",
+  "groupActivityEmptyEvidenceResponse": "passed",
+  "groupActivityRequiresAdPermission": "passed",
+  "collectorEditorExplicitGrant": "passed",
+  "profilePreviewRoundTripAndStaleConflict": "passed",
+  "configurationDoesNotCollect": "passed",
+  "unconfiguredJamfStatus": "passed",
+  "managementTabsServed": 12,
+  "anonymousManagementDenied": "passed",
+  "managementReadApis": 12
+}

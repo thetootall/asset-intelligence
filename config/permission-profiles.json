@@ -1,0 +1,48 @@
+{
+  "entra": {
+    "00000003-0000-0000-c000-000000000000": [
+      "Application.Read.All",
+      "AuditLog.Read.All",
+      "EntitlementManagement.Read.All",
+      "Group.Read.All",
+      "GroupMember.Read.All",
+      "Organization.Read.All",
+      "Reports.Read.All",
+      "Synchronization.Read.All",
+      "User.Read.All"
+    ]
+  },
+  "m365": {
+    "00000003-0000-0000-c000-000000000000": [
+      "Reports.Read.All",
+      "Organization.Read.All"
+    ]
+  },
+  "devices": {
+    "00000003-0000-0000-c000-000000000000": [
+      "Device.Read.All",
+      "DeviceManagementManagedDevices.Read.All",
+      "ThreatHunting.Read.All"
+    ],
+    "fc780465-2017-40d4-a0c5-307022471b92": [
+      "Machine.Read.All",
+      "Software.Read.All"
+    ]
+  },
+  "cloud_apps": {
+    "00000003-0000-0000-c000-000000000000": [
+      "CloudApp-Discovery.Read.All",
+      "ThreatHunting.Read.All"
+    ]
+  },
+  "exchange_authority": {
+    "00000002-0000-0ff1-ce00-000000000000": [
+      "Exchange.ManageAsApp"
+    ]
+  },
+  "entra_authority_explicit_write_permission": {
+    "00000003-0000-0000-c000-000000000000": [
+      "User-OnPremisesSyncBehavior.ReadWrite.All"
+    ]
+  }
+}

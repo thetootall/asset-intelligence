@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "name": "Domain activity",
+  "description": "Application sign-ins, unique users and daily activity by current Entra UPN domain.",
+  "source": "domain-activity",
+  "options": {
+    "hide_microsoft": true
+  },
+  "widgets": [
+    {
+      "id": "successful-logins",
+      "kind": "metric",
+      "title": "Successful logins",
+      "width": "quarter",
+      "field": "successful_logins"
+    },
+    {
+      "id": "active-users",
+      "kind": "metric",
+      "title": "Unique active users",
+      "width": "quarter",
+      "field": "active_users"
+    },
+    {
+      "id": "active-apps",
+      "kind": "metric",
+      "title": "Active applications",
+      "width": "quarter",
+      "field": "active_apps"
+    },
+    {
+      "id": "failed-attempts",
+      "kind": "metric",
+      "title": "Failed attempts",
+      "width": "quarter",
+      "field": "failed_attempts"
+    },
+    {
+      "id": "daily",
+      "kind": "trend",
+      "title": "Daily activity",
+      "width": "full",
+      "field": "successful_logins"
+    },
+    {
+      "id": "domains",
+      "kind": "domains",
+      "title": "Activity by user domain",
+      "width": "full",
+      "columns": [
+        "domain",
+        "successful_logins",
+        "active_users",
+        "active_apps",
+        "failed_attempts"
+      ],
+      "page_size": 25
+    },
+    {
+      "id": "applications",
+      "kind": "applications",
+      "title": "Application activity",
+      "width": "full",
+      "columns": [
+        "name",
+        "successful_logins",
+        "active_users",
+        "failed_attempts"
+      ],
+      "page_size": 25
+    },
+    {
+      "id": "freshness",
+      "kind": "freshness",
+      "title": "Evidence freshness",
+      "width": "full",
+      "columns": [
+        "name",
+        "status",
+        "collected_at"
+      ],
+      "page_size": 25
+    }
+  ]
+}

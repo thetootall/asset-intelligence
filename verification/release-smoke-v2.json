@@ -1,0 +1,14 @@
+{
+  "bootstrapRerun": "passed",
+  "migrationsThrough": 82,
+  "originalSeedRows": 0,
+  "acceptedSourceDocuments": 0,
+  "unmarkedDatabaseDenied": "passed",
+  "collectorEditorExplicitGrant": "passed",
+  "profilePreviewRoundTripAndStaleConflict": "passed",
+  "configurationDoesNotCollect": "passed",
+  "unconfiguredJamfStatus": "passed",
+  "managementTabsServed": 11,
+  "anonymousManagementDenied": "passed",
+  "managementReadApis": 10
+}

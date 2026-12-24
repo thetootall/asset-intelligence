@@ -1,0 +1,1395 @@
+{
+  "enterprise.delta": {
+    "sources": [
+      "enterprise"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "servicePrincipals/delta",
+    "query": [],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "users.delta": {
+    "sources": [
+      "users"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "users/delta",
+    "query": [],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "users.object": {
+    "sources": [
+      "users"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "users/{{id}}",
+    "query": [],
+    "body": null,
+    "pagination": "none",
+    "additional_fields": []
+  },
+  "groups.delta": {
+    "sources": [
+      "groups"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "groups/delta",
+    "query": [],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "entra_devices.delta": {
+    "sources": [
+      "entra_devices"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "devices/delta",
+    "query": [],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "packages.enumerate": {
+    "sources": [
+      "packages"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "identityGovernance/entitlementManagement/accessPackages",
+    "query": [
+      [
+        "$select",
+        "id"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "packages.object": {
+    "sources": [
+      "packages"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "identityGovernance/entitlementManagement/accessPackages/{{id}}",
+    "query": [],
+    "body": null,
+    "pagination": "none",
+    "additional_fields": []
+  },
+  "provisioning.object": {
+    "sources": [
+      "provisioning"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "servicePrincipals/{{id}}",
+    "query": [],
+    "body": null,
+    "pagination": "none",
+    "additional_fields": []
+  },
+  "service_principals.enumerate": {
+    "sources": [
+      "assignments",
+      "provisioning"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "servicePrincipals",
+    "query": [
+      [
+        "$select",
+        "id"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink",
+    "additional_fields": []
+  },
+  "delta.1": {
+    "sources": [
+      "assignments"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "servicePrincipals/{{id}}",
+    "query": [
+      [
+        "$select",
+        "id,appId,displayName,appRoles"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "delta.2": {
+    "sources": [
+      "assignments"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "servicePrincipals/{{id}}/appRoleAssignedTo",
+    "query": [],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "delta.3": {
+    "sources": [
+      "users"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "users/{{id}}",
+    "query": [
+      [
+        "$select",
+        "id,createdDateTime,accountEnabled,displayName,userPrincipalName,department,jobTitle,mail,proxyAddresses,mailNickname,userType,usageLocation,assignedLicenses,onPremisesImmutableId,onPremisesLastSyncDateTime,onPremisesSecurityIdentifier,onPremisesSyncEnabled"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "delta.4": {
+    "sources": [
+      "users"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "users/{{id}}",
+    "query": [
+      [
+        "$select",
+        "id,createdDateTime,accountEnabled,displayName,userPrincipalName,department,jobTitle,mail,proxyAddresses,mailNickname,userType,usageLocation,assignedLicenses,onPremisesImmutableId,onPremisesLastSyncDateTime,onPremisesSecurityIdentifier,onPremisesSyncEnabled,customSecurityAttributes"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "delta.5": {
+    "sources": [
+      "users"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "users",
+    "query": [
+      [
+        "$filter",
+        "id eq '{{id}}'"
+      ],
+      [
+        "$select",
+        "id"
+      ],
+      [
+        "$expand",
+        "manager($select=id,displayName,userPrincipalName)"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "delta.6": {
+    "sources": [
+      "groups"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "groups/{{id}}/transitiveMembers/microsoft.graph.user",
+    "query": [
+      [
+        "$select",
+        "id,displayName,userPrincipalName,mail,accountEnabled,companyName,department,employeeId,givenName,jobTitle,officeLocation,surname,userType"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "delta.7": {
+    "sources": [
+      "enterprise"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "servicePrincipals/{{id}}/owners",
+    "query": [],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "delta.8": {
+    "sources": [
+      "enterprise"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "servicePrincipals/{{id}}",
+    "query": [
+      [
+        "$select",
+        "id,appId,servicePrincipalNames,replyUrls,loginUrl,logoutUrl,samlMetadataUrl,samlSingleSignOnSettings,keyCredentials"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "delta.9": {
+    "sources": [
+      "provisioning"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "servicePrincipals/{{id}}/synchronization/jobs",
+    "query": [],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "collection_enrichment.1": {
+    "sources": [
+      "enterprise"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "applications/delta",
+    "query": [
+      [
+        "$select",
+        "id,appId,displayName,signInAudience,web,spa,publicClient,identifierUris"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "collection_enrichment.2": {
+    "sources": [
+      "enterprise"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "applications/{{id}}",
+    "query": [
+      [
+        "$select",
+        "id,appId,displayName,signInAudience,web,spa,publicClient,identifierUris"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "collection_enrichment.3": {
+    "sources": [
+      "packages"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "identityGovernance/entitlementManagement/accessPackages/{{id}}",
+    "query": [
+      [
+        "$expand",
+        "catalog"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "collection_enrichment.4": {
+    "sources": [
+      "packages"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "identityGovernance/entitlementManagement/accessPackages/{{id}}/resourceRoleScopes",
+    "query": [
+      [
+        "$expand",
+        "role($expand=resource),scope"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "collection_enrichment.5": {
+    "sources": [
+      "packages"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "identityGovernance/entitlementManagement/assignments",
+    "query": [
+      [
+        "$filter",
+        "accessPackage/id eq '{{id}}'"
+      ],
+      [
+        "$expand",
+        "target,accessPackage,assignmentPolicy"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "collection_enrichment.6": {
+    "sources": [
+      "packages"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "identityGovernance/entitlementManagement/assignmentPolicies",
+    "query": [
+      [
+        "$filter",
+        "accessPackage/id eq '{{id}}'"
+      ],
+      [
+        "$expand",
+        "accessPackage"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "entra_devices.2": {
+    "sources": [
+      "entra_devices"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "devices/{{id}}",
+    "query": [
+      [
+        "$select",
+        "id,deviceId,displayName,manufacturer,model,accountEnabled,operatingSystem,operatingSystemVersion,trustType,profileType,isCompliant,isManaged,managementType,mdmAppId,registrationDateTime,approximateLastSignInDateTime,onPremisesSyncEnabled,onPremisesLastSyncDateTime,extensionAttributes,physicalIds,systemLabels"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "entra_devices.3": {
+    "sources": [
+      "entra_devices"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "devices/{{id}}/registeredOwners",
+    "query": [
+      [
+        "$select",
+        "id,displayName,userPrincipalName"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "entra_devices.4": {
+    "sources": [
+      "entra_devices"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "devices/{{id}}/registeredUsers",
+    "query": [
+      [
+        "$select",
+        "id,displayName,userPrincipalName"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "device_inventory.1": {
+    "sources": [
+      "defender_devices"
+    ],
+    "provider": "defender",
+    "method": "GET",
+    "path": "machines",
+    "query": [
+      [
+        "$top",
+        "1000"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "device_inventory.2": {
+    "sources": [
+      "intune_devices"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "deviceManagement/managedDevices",
+    "query": [
+      [
+        "$select",
+        "id"
+      ],
+      [
+        "$top",
+        "1000"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "device_inventory.3": {
+    "sources": [
+      "defender_devices"
+    ],
+    "provider": "defender",
+    "method": "GET",
+    "path": "machines",
+    "query": [
+      [
+        "$top",
+        "1000"
+      ],
+      [
+        "$skip",
+        "{{offset}}"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "device_inventory.4": {
+    "sources": [
+      "intune_devices"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "deviceManagement/managedDevices/{{id}}",
+    "query": [
+      [
+        "$select",
+        "id,deviceName,deviceCategoryDisplayName,azureADDeviceId,manufacturer,model,serialNumber,userId,userPrincipalName,userDisplayName,emailAddress,managedDeviceOwnerType,enrolledDateTime,lastSyncDateTime,operatingSystem,osVersion,complianceState,managementAgent,isEncrypted,totalStorageSpaceInBytes,freeStorageSpaceInBytes,physicalMemoryInBytes"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "device_inventory.5": {
+    "sources": [
+      "defender_devices"
+    ],
+    "provider": "defender",
+    "method": "GET",
+    "path": "machines",
+    "query": [
+      [
+        "$filter",
+        "id eq '{{id}}'"
+      ],
+      [
+        "$top",
+        "2"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "device_inventory.6": {
+    "sources": [
+      "intune_devices"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "deviceManagement/managedDevices/{{id}}/users",
+    "query": [
+      [
+        "$select",
+        "id,displayName,userPrincipalName"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "device_inventory.7": {
+    "sources": [
+      "intune_devices"
+    ],
+    "provider": "graph_beta",
+    "method": "GET",
+    "path": "deviceManagement/managedDevices/{{id}}/detectedApps",
+    "query": [
+      [
+        "$select",
+        "id,displayName,version,publisher,platform"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "device_inventory.8": {
+    "sources": [
+      "defender_devices"
+    ],
+    "provider": "defender",
+    "method": "GET",
+    "path": "machines/{{id}}/software",
+    "query": [],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "authority.1": {
+    "sources": [
+      "entra_soa"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "{{kind}}s/{{id}}/onPremisesSyncBehavior",
+    "query": [
+      [
+        "$select",
+        "isCloudManaged"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "authority.2": {
+    "sources": [
+      "exchange_soa"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "organization",
+    "query": [
+      [
+        "$select",
+        "id,verifiedDomains"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "m365.1": {
+    "sources": [
+      "m365"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "subscribedSkus",
+    "query": [
+      [
+        "$select",
+        "skuId,skuPartNumber,consumedUnits,prepaidUnits,capabilityStatus"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "enterprise.detail": {
+    "sources": [
+      "enterprise"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "servicePrincipals/{{id}}",
+    "query": [
+      [
+        "$select",
+        "id,appId,displayName,description,notes,appOwnerOrganizationId,servicePrincipalType,accountEnabled,publisherName,preferredSingleSignOnMode,signInAudience,tags,createdDateTime,homepage,loginUrl,logoutUrl,replyUrls,samlMetadataUrl,samlSingleSignOnSettings,servicePrincipalNames,appRoles"
+      ]
+    ],
+    "body": null,
+    "pagination": "none",
+    "additional_fields": []
+  },
+  "groups.detail": {
+    "sources": [
+      "groups"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "groups/{{id}}",
+    "query": [
+      [
+        "$select",
+        "id,displayName,description,mail,mailNickname,mailEnabled,securityEnabled,groupTypes,proxyAddresses,visibility,classification,createdDateTime,renewedDateTime,expirationDateTime,resourceProvisioningOptions,resourceBehaviorOptions,membershipRule,membershipRuleProcessingState,onPremisesSyncEnabled,onPremisesLastSyncDateTime,onPremisesSecurityIdentifier,onPremisesDomainName,onPremisesNetBiosName,onPremisesSamAccountName,preferredDataLocation,preferredLanguage,assignedLicenses,isAssignableToRole,securityIdentifier"
+      ]
+    ],
+    "body": null,
+    "pagination": "none",
+    "additional_fields": []
+  },
+  "provisioning.schema": {
+    "sources": [
+      "provisioning"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "servicePrincipals/{{id}}/synchronization/jobs/{{job_id}}/schema",
+    "query": [],
+    "body": null,
+    "pagination": "none",
+    "additional_fields": []
+  },
+  "users.directory_audit": {
+    "sources": [
+      "users"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "auditLogs/directoryAudits",
+    "query": [
+      [
+        "$filter",
+        "category eq 'UserManagement' and activityDateTime ge {{from}} and activityDateTime le {{to}}"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink",
+    "additional_fields": []
+  },
+  "groups.directory_audit": {
+    "sources": [
+      "groups"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "auditLogs/directoryAudits",
+    "query": [
+      [
+        "$filter",
+        "category eq 'GroupManagement' and activityDateTime ge {{from}} and activityDateTime le {{to}}"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink",
+    "additional_fields": []
+  },
+  "enterprise.audit": {
+    "sources": [
+      "enterprise"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "auditLogs/directoryAudits",
+    "query": [
+      [
+        "$filter",
+        "category eq 'ApplicationManagement' and activityDateTime ge {{from}} and activityDateTime le {{to}}"
+      ],
+      [
+        "$orderby",
+        "activityDateTime desc"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "access.events": {
+    "sources": [
+      "access"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "auditLogs/signIns",
+    "query": [
+      [
+        "$filter",
+        "createdDateTime ge {{from}} and createdDateTime lt {{to}} and isInteractive eq true"
+      ],
+      [
+        "$select",
+        "id,appId,appDisplayName,userId,userDisplayName,userPrincipalName,createdDateTime,status,isInteractive"
+      ]
+    ],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "m365.getTeamsUserActivityUserDetail": {
+    "sources": [
+      "m365"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "reports/getTeamsUserActivityUserDetail(period='{{period}}')",
+    "query": [],
+    "body": null,
+    "pagination": "CSV; uncredentialed signed download",
+    "additional_fields": []
+  },
+  "m365.getTeamsTeamActivityDetail": {
+    "sources": [
+      "m365"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "reports/getTeamsTeamActivityDetail(period='{{period}}')",
+    "query": [],
+    "body": null,
+    "pagination": "CSV; uncredentialed signed download",
+    "additional_fields": []
+  },
+  "m365.getTeamsDeviceUsageUserDetail": {
+    "sources": [
+      "m365"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "reports/getTeamsDeviceUsageUserDetail(period='{{period}}')",
+    "query": [],
+    "body": null,
+    "pagination": "CSV; uncredentialed signed download",
+    "additional_fields": []
+  },
+  "m365.getSharePointActivityUserDetail": {
+    "sources": [
+      "m365"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "reports/getSharePointActivityUserDetail(period='{{period}}')",
+    "query": [],
+    "body": null,
+    "pagination": "CSV; uncredentialed signed download",
+    "additional_fields": []
+  },
+  "m365.getSharePointSiteUsageDetail": {
+    "sources": [
+      "m365"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "reports/getSharePointSiteUsageDetail(period='{{period}}')",
+    "query": [],
+    "body": null,
+    "pagination": "CSV; uncredentialed signed download",
+    "additional_fields": []
+  },
+  "m365.getOneDriveUsageAccountDetail": {
+    "sources": [
+      "m365"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "reports/getOneDriveUsageAccountDetail(period='{{period}}')",
+    "query": [],
+    "body": null,
+    "pagination": "CSV; uncredentialed signed download",
+    "additional_fields": []
+  },
+  "m365.getMailboxUsageDetail": {
+    "sources": [
+      "m365"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "reports/getMailboxUsageDetail(period='{{period}}')",
+    "query": [],
+    "body": null,
+    "pagination": "CSV; uncredentialed signed download",
+    "additional_fields": []
+  },
+  "m365.getTeamsUserActivityUserDetail.date": {
+    "sources": [
+      "m365"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "reports/getTeamsUserActivityUserDetail(date={{date}})",
+    "query": [],
+    "body": null,
+    "pagination": "CSV; uncredentialed signed download",
+    "additional_fields": []
+  },
+  "m365.getOneDriveUsageAccountDetail.date": {
+    "sources": [
+      "m365"
+    ],
+    "provider": "graph",
+    "method": "GET",
+    "path": "reports/getOneDriveUsageAccountDetail(date={{date}})",
+    "query": [],
+    "body": null,
+    "pagination": "CSV; uncredentialed signed download",
+    "additional_fields": []
+  },
+  "exchange.mailboxes": {
+    "sources": [
+      "exchange_soa"
+    ],
+    "provider": "exchange",
+    "method": "COMMAND",
+    "path": "Get-Mailbox",
+    "query": [],
+    "body": {
+      "ResultSize": "Unlimited"
+    },
+    "pagination": "ExchangeOnlineManagement 3.10.1 manages paging",
+    "additional_fields": []
+  },
+  "cloud.streams": {
+    "sources": [
+      "defender_cloud_apps",
+      "shadow_ai"
+    ],
+    "provider": "graph_beta",
+    "method": "GET",
+    "path": "security/dataDiscovery/cloudAppDiscovery/uploadedStreams",
+    "query": [],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "cloud.apps": {
+    "sources": [
+      "defender_cloud_apps",
+      "shadow_ai"
+    ],
+    "provider": "graph_beta",
+    "method": "GET",
+    "path": "security/dataDiscovery/cloudAppDiscovery/uploadedStreams/{{stream}}/microsoft.graph.security.aggregatedAppsDetails(period=duration'P30D')",
+    "query": [],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "cloud.app": {
+    "sources": [
+      "defender_cloud_apps",
+      "shadow_ai"
+    ],
+    "provider": "graph_beta",
+    "method": "GET",
+    "path": "security/dataDiscovery/cloudAppDiscovery/uploadedStreams/{{stream}}/microsoft.graph.security.aggregatedAppsDetails(period=duration'P30D')/{{app}}",
+    "query": [],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "cloud.users": {
+    "sources": [
+      "defender_cloud_apps",
+      "shadow_ai"
+    ],
+    "provider": "graph_beta",
+    "method": "GET",
+    "path": "security/dataDiscovery/cloudAppDiscovery/uploadedStreams/{{stream}}/microsoft.graph.security.aggregatedAppsDetails(period=duration'P30D')/{{app}}/users",
+    "query": [],
+    "body": null,
+    "pagination": "@odata.nextLink; preserve @odata.deltaLink",
+    "additional_fields": []
+  },
+  "defender.hunt": {
+    "sources": [
+      "defender_endpoint"
+    ],
+    "provider": "graph",
+    "method": "POST",
+    "path": "security/runHuntingQuery",
+    "query": [],
+    "body": {
+      "Query": "let domains=dynamic({{domain_json}});\nlet network=materialize(DeviceNetworkEvents\n| where Timestamp >= datetime({{from}}) and Timestamp < datetime({{to}})\n| extend Domain=tolower(tostring(parse_url(iff(RemoteUrl contains '://',RemoteUrl,strcat('https://',RemoteUrl))).Host))\n| distinct Timestamp, DeviceId, DeviceName, ReportId, InitiatingProcessAccountObjectId, InitiatingProcessAccountUpn, Domain\n| summarize Connections=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp) by DeviceId, DeviceName, AccountObjectId=InitiatingProcessAccountObjectId, AccountUpn=InitiatingProcessAccountUpn, Domain);\nlet matchingHosts=network | distinct Domain\n| mv-apply CatalogDomain=domains to typeof(string) on (where Domain == CatalogDomain or Domain endswith strcat('.',CatalogDomain))\n| distinct Domain;\nlet activity=materialize(network | where Domain in (matchingHosts));\nactivity\n| join kind=leftouter (DeviceInfo | where Timestamp < datetime({{to}}) | where DeviceId in (activity | project DeviceId) | summarize arg_max(Timestamp, AadDeviceId, OSPlatform, ExposureLevel, OnboardingStatus) by DeviceId | project DeviceId, AadDeviceId, OSPlatform, ExposureLevel, OnboardingStatus) on DeviceId\n| project DeviceId, DeviceName, AccountObjectId, AccountUpn, Domain, Connections, FirstSeen, LastSeen, AadDeviceId, OSPlatform, ExposureLevel, OnboardingStatus",
+      "Timespan": "{{timespan}}"
+    },
+    "pagination": "bounded query; completeness checked before publication",
+    "additional_fields": []
+  },
+  "binary_evidence.hunt": {
+    "sources": [
+      "defender_software_evidence"
+    ],
+    "provider": "graph",
+    "method": "POST",
+    "path": "security/runHuntingQuery",
+    "query": [],
+    "body": {
+      "Query": "DeviceProcessEvents\n| where Timestamp >= datetime({{from}}) and Timestamp < datetime({{to}})\n| where hash(DeviceId,16) == {{bucket}}\n| summarize FirstSeen=min(Timestamp),LastSeen=max(Timestamp),ObservationCount=count() by DeviceId,DeviceName,FileName,FolderPath,SHA1,SHA256,ProcessVersionInfoProductName,ProcessVersionInfoProductVersion,ProcessVersionInfoCompanyName",
+      "Timespan": "{{timespan}}"
+    },
+    "pagination": "bounded query; completeness checked before publication",
+    "additional_fields": []
+  },
+  "peripherals.hunt": {
+    "sources": [
+      "defender_peripherals"
+    ],
+    "provider": "graph",
+    "method": "POST",
+    "path": "security/runHuntingQuery",
+    "query": [],
+    "body": {
+      "Query": "DeviceEvents\n| where Timestamp >= datetime({{from}}) and Timestamp < datetime({{to}})\n| where ActionType in ('PnpDeviceConnected','RemovableStoragePolicyTriggered')\n| extend p=parse_json(AdditionalFields)\n| extend PeripheralId=coalesce(tostring(p.DeviceInstanceId),tostring(p.DeviceId))\n| where PeripheralId startswith @'USB\\' or PeripheralId startswith @'USBSTOR\\' or tostring(p.BusType) =~ 'USB'\n| summarize FirstSeen=min(Timestamp),LastSeen=max(Timestamp),ObservationCount=count() by DeviceId,DeviceName,ActionType,AdditionalFields",
+      "Timespan": "{{timespan}}"
+    },
+    "pagination": "bounded query; completeness checked before publication",
+    "additional_fields": []
+  },
+  "software_inventory.hunt": {
+    "sources": [
+      "defender_devices"
+    ],
+    "provider": "graph",
+    "method": "POST",
+    "path": "security/runHuntingQuery",
+    "query": [],
+    "body": {
+      "Query": "let inventory = DeviceTvmSoftwareInventory\n| where DeviceId == '{{id}}'\n| project DeviceId,SoftwareVendor,SoftwareName,SoftwareVersion,OSPlatform,OSArchitecture,ProductCodeCpe;\nlet evidence = DeviceTvmSoftwareEvidenceBeta\n| where DeviceId == '{{id}}'\n| project DeviceId,SoftwareVendor,SoftwareName,SoftwareVersion,RegistryPaths,DiskPaths,LastSeenTime;\ninventory | join kind=leftouter evidence on DeviceId,SoftwareVendor,SoftwareName,SoftwareVersion\n| project DeviceId,SoftwareVendor,SoftwareName,SoftwareVersion,OSPlatform,OSArchitecture,ProductCodeCpe,RegistryPaths,DiskPaths,LastSeenTime",
+      "Timespan": "P1D"
+    },
+    "pagination": "bounded query; completeness checked before publication",
+    "additional_fields": []
+  },
+  "defender_identity_logons": {
+    "sources": [
+      "defender_identity_logons"
+    ],
+    "provider": "graph",
+    "method": "POST",
+    "path": "security/runHuntingQuery",
+    "query": [],
+    "body": {
+      "Query": "IdentityLogonEvents\n| where Timestamp >= datetime({{from}}) and Timestamp < datetime({{to}})",
+      "Timespan": "{{timespan}}"
+    },
+    "pagination": "split bounded intervals on result limit",
+    "additional_fields": []
+  },
+  "defender_identity_logons.proof": {
+    "sources": [
+      "defender_identity_logons"
+    ],
+    "provider": "graph",
+    "method": "POST",
+    "path": "security/runHuntingQuery",
+    "query": [],
+    "body": {
+      "Query": "IdentityLogonEvents\n| where Timestamp >= datetime({{from}}) and Timestamp < datetime({{to}})\n| extend AF=parse_json(AdditionalFields)\n| extend EC=iff(isnull(AF.Count),tolong(1),tolong(AF.Count))\n| summarize PhysicalRows=count(), Occurrences=sum(EC), InvalidCounts=countif(isnull(EC) or EC <= 0)",
+      "Timespan": "{{timespan}}"
+    },
+    "pagination": "split bounded intervals on result limit",
+    "additional_fields": []
+  },
+  "defender_identity_queries": {
+    "sources": [
+      "defender_identity_queries"
+    ],
+    "provider": "graph",
+    "method": "POST",
+    "path": "security/runHuntingQuery",
+    "query": [],
+    "body": {
+      "Query": "IdentityQueryEvents\n| where Timestamp >= datetime({{from}}) and Timestamp < datetime({{to}})",
+      "Timespan": "{{timespan}}"
+    },
+    "pagination": "split bounded intervals on result limit",
+    "additional_fields": []
+  },
+  "defender_identity_queries.proof": {
+    "sources": [
+      "defender_identity_queries"
+    ],
+    "provider": "graph",
+    "method": "POST",
+    "path": "security/runHuntingQuery",
+    "query": [],
+    "body": {
+      "Query": "IdentityQueryEvents\n| where Timestamp >= datetime({{from}}) and Timestamp < datetime({{to}})\n| extend AF=parse_json(AdditionalFields)\n| extend EC=iff(isnull(AF.Count),tolong(1),tolong(AF.Count))\n| summarize PhysicalRows=count(), Occurrences=sum(EC), InvalidCounts=countif(isnull(EC) or EC <= 0)",
+      "Timespan": "{{timespan}}"
+    },
+    "pagination": "split bounded intervals on result limit",
+    "additional_fields": []
+  },
+  "jira.account": {
+    "sources": [
+      "jira"
+    ],
+    "provider": "jira",
+    "method": "GET",
+    "path": "myself",
+    "query": [],
+    "body": null,
+    "pagination": "none",
+    "additional_fields": []
+  },
+  "jira.filter": {
+    "sources": [
+      "jira"
+    ],
+    "provider": "jira",
+    "method": "GET",
+    "path": "filter/{{id}}",
+    "query": [],
+    "body": null,
+    "pagination": "none",
+    "additional_fields": []
+  },
+  "jira.fields": {
+    "sources": [
+      "jira"
+    ],
+    "provider": "jira",
+    "method": "GET",
+    "path": "field",
+    "query": [],
+    "body": null,
+    "pagination": "none",
+    "additional_fields": []
+  },
+  "jira.issue": {
+    "sources": [
+      "jira"
+    ],
+    "provider": "jira",
+    "method": "GET",
+    "path": "issue/{{id}}",
+    "query": [
+      [
+        "fields",
+        "id,key"
+      ]
+    ],
+    "body": null,
+    "pagination": "none",
+    "additional_fields": []
+  },
+  "jira.identities": {
+    "sources": [
+      "jira"
+    ],
+    "provider": "jira",
+    "method": "POST",
+    "path": "search/jql",
+    "query": [],
+    "body": {
+      "jql": "{{jql}}",
+      "maxResults": "{{max_results}}",
+      "fields": [
+        "updated"
+      ]
+    },
+    "pagination": "nextPageToken; isLast",
+    "additional_fields": []
+  },
+  "jira.search": {
+    "sources": [
+      "jira"
+    ],
+    "provider": "jira",
+    "method": "POST",
+    "path": "search/jql",
+    "query": [],
+    "body": {
+      "jql": "{{jql}}",
+      "maxResults": "{{max_results}}",
+      "fields": [
+        "summary",
+        "status",
+        "issuetype",
+        "project",
+        "reporter",
+        "assignee",
+        "creator",
+        "created",
+        "updated",
+        "resolutiondate",
+        "duedate",
+        "priority",
+        "resolution",
+        "labels",
+        "description",
+        "{{mapped_fields}}"
+      ]
+    },
+    "pagination": "nextPageToken; isLast",
+    "additional_fields": []
+  },
+  "jira.identities.next": {
+    "sources": [
+      "jira"
+    ],
+    "provider": "jira",
+    "method": "POST",
+    "path": "search/jql",
+    "query": [],
+    "body": {
+      "jql": "{{jql}}",
+      "maxResults": "{{max_results}}",
+      "fields": [
+        "updated"
+      ],
+      "nextPageToken": "{{next_page_token}}"
+    },
+    "pagination": "nextPageToken; isLast",
+    "additional_fields": []
+  },
+  "jira.search.next": {
+    "sources": [
+      "jira"
+    ],
+    "provider": "jira",
+    "method": "POST",
+    "path": "search/jql",
+    "query": [],
+    "body": {
+      "jql": "{{jql}}",
+      "maxResults": "{{max_results}}",
+      "fields": [
+        "summary",
+        "status",
+        "issuetype",
+        "project",
+        "reporter",
+        "assignee",
+        "creator",
+        "created",
+        "updated",
+        "resolutiondate",
+        "duedate",
+        "priority",
+        "resolution",
+        "labels",
+        "description",
+        "{{mapped_fields}}"
+      ],
+      "nextPageToken": "{{next_page_token}}"
+    },
+    "pagination": "nextPageToken; isLast",
+    "additional_fields": []
+  },
+  "jira.forms.list": {
+    "sources": [
+      "jira"
+    ],
+    "provider": "jira_forms",
+    "method": "GET",
+    "path": "issue/{{key}}/form",
+    "query": [],
+    "body": null,
+    "pagination": "none",
+    "additional_fields": []
+  },
+  "jira.forms.answers": {
+    "sources": [
+      "jira"
+    ],
+    "provider": "jira_forms",
+    "method": "GET",
+    "path": "issue/{{key}}/form/{{form}}/format/answers",
+    "query": [],
+    "body": null,
+    "pagination": "none",
+    "additional_fields": []
+  },
+  "jira.cloud": {
+    "sources": [
+      "jira"
+    ],
+    "provider": "jira_site",
+    "method": "GET",
+    "path": "_edge/tenant_info",
+    "query": [],
+    "body": null,
+    "pagination": "none",
+    "additional_fields": []
+  },
+  "jamf.inventory": {
+    "sources": [
+      "jamf_devices"
+    ],
+    "provider": "jamf",
+    "method": "GET",
+    "path": "v4/computers-inventory",
+    "query": [
+      [
+        "section",
+        "GENERAL"
+      ],
+      [
+        "page",
+        "{{page}}"
+      ],
+      [
+        "page-size",
+        "100"
+      ],
+      [
+        "sort",
+        "id:asc"
+      ]
+    ],
+    "body": null,
+    "pagination": "page/page-size; totalCount; stable identities",
+    "additional_fields": []
+  },
+  "jamf.device": {
+    "sources": [
+      "jamf_devices"
+    ],
+    "provider": "jamf",
+    "method": "GET",
+    "path": "v4/computers-inventory/{{id}}",
+    "query": [
+      [
+        "section",
+        "GENERAL"
+      ],
+      [
+        "section",
+        "HARDWARE"
+      ],
+      [
+        "section",
+        "OPERATING_SYSTEM"
+      ],
+      [
+        "section",
+        "STORAGE"
+      ],
+      [
+        "section",
+        "APPLICATIONS"
+      ],
+      [
+        "section",
+        "USER_AND_LOCATION"
+      ],
+      [
+        "section",
+        "SECURITY"
+      ],
+      [
+        "section",
+        "DISK_ENCRYPTION"
+      ],
+      [
+        "section",
+        "EXTENSION_ATTRIBUTES"
+      ]
+    ],
+    "body": null,
+    "pagination": "page/page-size; totalCount; stable identities",
+    "additional_fields": []
+  },
+  "jamf.attributes": {
+    "sources": [
+      "jamf_devices"
+    ],
+    "provider": "jamf",
+    "method": "GET",
+    "path": "v1/computer-extension-attributes",
+    "query": [
+      [
+        "page",
+        "{{page}}"
+      ],
+      [
+        "page-size",
+        "100"
+      ],
+      [
+        "sort",
+        "id:asc"
+      ]
+    ],
+    "body": null,
+    "pagination": "page/page-size; totalCount; stable identities",
+    "additional_fields": []
+  },
+  "jamf.readiness": {
+    "sources": [
+      "jamf_devices"
+    ],
+    "provider": "jamf",
+    "method": "GET",
+    "path": "v4/computers-inventory",
+    "query": [
+      [
+        "section",
+        "GENERAL"
+      ],
+      [
+        "section",
+        "HARDWARE"
+      ],
+      [
+        "section",
+        "OPERATING_SYSTEM"
+      ],
+      [
+        "section",
+        "STORAGE"
+      ],
+      [
+        "section",
+        "APPLICATIONS"
+      ],
+      [
+        "section",
+        "USER_AND_LOCATION"
+      ],
+      [
+        "section",
+        "SECURITY"
+      ],
+      [
+        "section",
+        "DISK_ENCRYPTION"
+      ],
+      [
+        "section",
+        "EXTENSION_ATTRIBUTES"
+      ],
+      [
+        "page",
+        "0"
+      ],
+      [
+        "page-size",
+        "1"
+      ],
+      [
+        "sort",
+        "id:asc"
+      ]
+    ],
+    "body": null,
+    "pagination": "page/page-size; totalCount; stable identities",
+    "additional_fields": []
+  }
+}

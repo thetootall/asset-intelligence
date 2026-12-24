@@ -1,0 +1,23 @@
+# Send only application source to the builder. Tenant exports and .env never
+# belong in a container image or a remote builder's context.
+**
+!Cargo.toml
+!Cargo.lock
+!src/
+!src/**
+!web/
+!web/**
+!migrations/
+!migrations/**
+!migration-compat/
+!migration-compat/*.sql
+!config/
+!config/connector-calls.json
+!config/scheduler.json
+!config/graph-relationships.json
+!Dockerfile
+!scripts/
+!scripts/Read-ExchangeAuthority.ps1
+
+!quality-runtime/
+!quality-runtime/**

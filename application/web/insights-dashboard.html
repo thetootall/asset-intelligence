@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/service/assets/object-details.js" defer></script>
+<script src="/service/assets/table-controls.js" defer></script><script src="/service/assets/tenant-context.js"></script>
+  <script src="/service/assets/shell.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#807b83">
+  <title>Activity dashboard · Asset Intelligence · Datasite</title>
+  <link rel="stylesheet" href="/service/assets/styles.css">
+  <link rel="stylesheet" href="/service/assets/sources.css">
+  <script src="/service/assets/portal-links.js" defer></script>
+  <script src="/service/assets/directory-picker.js" defer></script><script src="/service/assets/endpoints.js" defer></script><script src="/service/assets/dashboard-charts.js" defer></script><script src="/service/assets/dashboard-report.js" defer></script><script src="/service/assets/m365-dashboard.js" defer></script><script src="/service/assets/insights-dashboard.js" defer></script>
+  <link rel="stylesheet" href="/service/assets/shell.css"><link rel="stylesheet" href="/service/assets/endpoints.css">
+<link rel="stylesheet" href="/service/assets/m365-dashboard.css">
+</head>
+<body class="source-explorer-page insights-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Datasite Asset Intelligence home">datasite<span class="brand-dot">.</span></a>
+    <div class="product-name">Asset Intelligence</div>
+    <div class="header-actions"><span id="identity" class="identity">Connecting…</span><button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z"/></svg></button></div>
+  </header>
+  <div class="workspace">
+    <nav class="navigation" aria-label="Workspace">
+      <a class="nav-item" href="/">Portfolio workspace</a><a class="nav-item" href="/it">Entra ID</a><a class="nav-item" href="/service">Collection Service</a><a class="nav-item active" href="/insights" aria-current="page">Insights</a><span class="nav-end">CONNECTED EVIDENCE</span>
+    </nav>
+    <main id="main" tabindex="-1">
+      <nav class="insights-breadcrumbs" aria-label="Breadcrumb"><a href="/insights">Insights</a><span aria-hidden="true">/</span><span aria-current="page">Dashboard</span></nav><nav class="insights-tabs" aria-label="Insights sections"><a href="/insights/dashboard" data-insights-permission="insights.read" aria-current="page">Dashboard</a><a href="/insights/query" data-insights-permission="insights.read">Query</a><a href="/insights/m365" data-insights-permission="insights.read">M365 comparison</a><a href="/insights/explorer" data-insights-permission="collection.read">Explorer</a></nav>
+      <section class="page-heading"><div><p class="eyebrow">DASHBOARD OVERVIEW</p><h1 id="dashboard-title">Insights dashboard</h1><p class="page-description" id="dashboard-description">Application activity and the evidence behind it.</p></div><div class="heading-actions"><button id="dashboard-refresh" class="button button-quiet" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-2l2 3M4 16l2 3a7 7 0 0 0 12-2"/></svg>Refresh data</button></div></section>
+      <div class="dashboard-context"><label class="form-field">Dashboard<select id="dashboard-view"></select></label><button id="dashboard-json-open" class="button button-quiet" type="button">JSON view</button><strong id="dashboard-workspace"></strong><label id="dashboard-microsoft-option"><input id="dashboard-hide-microsoft" type="checkbox" checked> Hide Microsoft first-party apps</label><label id="dashboard-domain-field" class="form-field" hidden>UPN domain<select id="dashboard-domain"></select></label><a id="dashboard-query-link" href="/insights/query">Build a detailed report</a></div>
+      <div id="m365-period-field" class="form-field" hidden><div class="m365-period-label"><label for="m365-period">Report period</label><span id="m365-period-info"></span></div><select id="m365-period"><option>D7</option><option>D30</option><option>D90</option><option>D180</option></select></div>
+      <div id="device-filters" hidden aria-label="device inventory filters"></div>
+      <p id="dashboard-status" role="status">Loading accepted activity...</p><p id="dashboard-error" class="notice error-notice" role="alert" hidden></p>
+      <div class="dashboard-report-toolbar" aria-label="Report actions">
+        <details class="dashboard-brand-menu"><summary class="icon-button" aria-label="Report branding" title="Report branding"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h4a5 5 0 0 0 5-5c0-3-4-5-9-5Z"/><circle cx="7" cy="9" r="1"/><circle cx="10" cy="6" r="1"/><circle cx="15" cy="7" r="1"/></svg></summary><div class="dashboard-brand-options"><label><input type="radio" name="dashboard-brand" id="dashboard-brand-report" checked> Use report-defined</label><label><input type="radio" name="dashboard-brand" id="dashboard-brand-datasite"> Use Datasite</label></div></details>
+        <details class="dashboard-brand-menu"><summary class="icon-button" title="CSV exports" aria-label="CSV exports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5Z M14 3v5h5 M8 12h8 M8 16h8 M11 10v9"/></svg></summary><div class="dashboard-brand-options"><button id="dashboard-export-csv" class="button button-quiet" type="button" disabled>Export overview CSV</button><div id="dashboard-capture-exports"></div></div></details>
+        <span id="dashboard-export-status" role="status" class="small-label"></span><button id="dashboard-export-pdf" class="icon-button" type="button" title="Download report PDF" aria-label="Download report PDF" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5 M7 17H4V9h16v8h-3 M7 14h10v7H7Z M16 11h1"/></svg></button>
+      </div>
+      <div id="dashboard-content" hidden><div id="dashboard-metrics" class="dashboard-widget-grid"></div></div>
+      <p class="small-label" id="dashboard-scope"></p>
+    </main></div>
+<dialog id="dashboard-json-dialog" class="dashboard-json-dialog" aria-labelledby="dashboard-json-title">
+  <div class="dashboard-panel-heading"><h2 id="dashboard-json-title">Dashboard JSON view</h2><button id="dashboard-json-close" class="button button-quiet" type="button" title="Close" aria-label="Close dashboard JSON">&#215;</button></div>
+  <p>Customize widget titles, order, widths, columns and supported source options. Save a shared copy in this workspace. Built-in views stay unchanged.</p>
+  <label class="form-field">Definition<textarea id="dashboard-json" rows="18" spellcheck="false"></textarea></label>
+  <p id="dashboard-json-status" role="status"></p>
+  <div class="heading-actions"><label class="button button-quiet">Import JSON<input id="dashboard-json-file" type="file" accept=".json,application/json"></label><button id="dashboard-json-download" class="button button-quiet" type="button">Download JSON</button><button id="dashboard-json-validate" class="button button-quiet" type="button">Validate JSON</button><button id="dashboard-json-preview" class="button button-quiet" type="button">Preview</button><button id="dashboard-json-update" class="button button-quiet" type="button">Update saved view</button><button id="dashboard-json-save" class="button button-primary" type="button">Save new copy</button></div>
+</dialog>
+</body></html>

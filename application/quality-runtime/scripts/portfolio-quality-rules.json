@@ -1,0 +1,326 @@
+{
+  "SchemaVersion": "1.0",
+  "Purpose": "Portfolio assessment issue and resolution rules. Used to explain findings and generate a workbook-specific resolution plan; not an override or import file.",
+  "Policy": {
+    "AutomaticCorrections": "Only deterministic conversions already implemented by portfolio_quality.py are applied to the separate review plan.",
+    "ReviewDecisions": "Use hash-bound Cells or NewEntries decisions in CorrectionsPath after verifying the source. Editing this catalog cannot approve a correction or weaken an import gate.",
+    "Identity": "Preserve exact product/business-unit baseline identities. Explicit GroupContracts permits one parent for verified distinct contracts; preserve every contract and never sum amounts. Never infer renames, delete absent rows or invent directory IDs.",
+    "Evidence": "Retain original values and physical worksheet rows. Unknown is not zero or false; contract end is not renewal; security-review status is not lifecycle.",
+    "MissingCurrency": "Blank currencies always remain blank. Business-unit policy interprets only populated ambiguous labels with compatible symbols; explicit currency codes are retained.",
+    "ContractPeriods": "Overlapping contracts are normal. Compare complete start/end dates and distinct WSS contract IDs (or distinct POs when WSS IDs are unavailable). Preserve each contract under one portfolio identity; do not sum spend, overwrite periods or manufacture extra applications."
+  },
+  "Rules": [
+    {
+      "Id": "SECTION_COST_CENTER_MAPPING",
+      "Name": "Four-section tracker and separate cost centers",
+      "Issue": "Contract and review sections contain separate cost-center values.",
+      "Mode": "Reviewed",
+      "Resolution": "Use the validated workbook input schema to retain CostCenter and ReviewCostCenter separately. The default four-section schema maps primary CostCenter to contract column U and ReviewCostCenter to review column AJ. Update aliases, section ranges and anchors in Workbook schema, preview mappings, then save. Preserve all original cells; never collapse duplicate values.",
+      "EvidenceRequired": "Exactly one matching schema layout, unambiguous field mappings, retained original cells and the assessment schema hash."
+    },
+    {
+      "Id": "SAFE_NORMALIZATION",
+      "Issue": "Whitespace, explicit missing-value labels or a known contract-type typo.",
+      "Mode": "Automatic",
+      "Resolution": "Trim surrounding whitespace and replace nonbreaking spaces. Collapse spaces/tabs in names and business units. Convert explicit placeholders to null only in supported typed/owner fields. Correct exact contract-type typos Anual to Annual and Monthy to Monthly.",
+      "EvidenceRequired": "Original stored cell and deterministic before/after values. Do not change punctuation or infer a currency.",
+      "Name": "Whitespace, placeholders and spelling"
+    },
+    {
+      "Id": "TYPED_VALUE",
+      "Issue": "A valid amount or boolean needs a canonical JSON representation.",
+      "Mode": "Automatic",
+      "Resolution": "Parse unambiguous amounts and explicit Yes/No or True/False. Preserve zero and reject fractional seat counts. Never strip commercial notes or annualize a partial-period amount.",
+      "EvidenceRequired": "Original stored value, workbook date system, explicit currency where required and supplied date-order policy.",
+      "Name": "Number and boolean formatting"
+    },
+    {
+      "Id": "REVIEWED_OVERRIDE",
+      "Issue": "A reviewer supplied a correction for this exact workbook cell.",
+      "Mode": "Reviewed",
+      "Resolution": "Apply the hash-bound correction only when Expected matches the original cell, retain its reason, and run every normal type and identity check again.",
+      "EvidenceRequired": "Workbook hash, physical row, canonical field, exact Expected value, verified Value and Reason.",
+      "Name": "Verified cell correction"
+    },
+    {
+      "Id": "COST_WITHOUT_CURRENCY",
+      "Issue": "A known amount has no explicit currency in its corresponding commercial block.",
+      "Mode": "Review",
+      "Resolution": "Keep the amount and leave its currency unknown. A blank currency is a nonblocking warning, not a formatting failure. Do not assume USD, copy another commercial period, or erase the amount. If authoritative currency evidence becomes available, record it through a reviewed correction. BaselineAnnualCost/FinalSpend use BaselineCurrency; current/FY27/Jan-Jul amounts use CurrentCurrency.",
+      "EvidenceRequired": "No additional evidence is required to preserve a blank. A replacement currency requires contract or finance evidence.",
+      "Name": "Blank currency retained as unknown"
+    },
+    {
+      "Id": "CURRENCY",
+      "Issue": "The currency value is not a supported explicit three-letter code.",
+      "Mode": "Review",
+      "Resolution": "Normalize supported explicit currency names/codes/symbols using CURRENCY_NORMALIZATION. Review ambiguous symbols ($, kr, yen), mixed currencies and unknown labels against contract/finance evidence. Do not infer from locale or business unit.",
+      "EvidenceRequired": "Contract or finance evidence identifying the currency, not the user's locale.",
+      "Name": "Currency"
+    },
+    {
+      "Id": "INVALID_TYPED_VALUE",
+      "Issue": "A date or number is incomplete, ambiguous, out of range, or contains notes.",
+      "Mode": "Review",
+      "Resolution": "Normalize valid dates/numbers with the dedicated rules. Separate supported first/last N months/weeks/days/years notes from monetary amounts using AMOUNT_WITH_PERIOD_NOTE. Other malformed values, ranges, arithmetic and fractional seat counts still require review.",
+      "EvidenceRequired": "Signed contract, invoice or authoritative source with the complete date, amount/period or seat count.",
+      "Name": "Invalid Typed Value"
+    },
+    {
+      "Id": "INVALID_BOOLEAN",
+      "Issue": "Auto-renew is neither an explicit boolean nor a recognized missing value.",
+      "Mode": "Review",
+      "Resolution": "Verify the contract renewal terms and supply Yes or No through a reviewed override. Leave a genuinely unknown value null with a reason; never turn unknown into false.",
+      "EvidenceRequired": "Contract auto-renewal clause or documented confirmation.",
+      "Name": "Invalid Boolean"
+    },
+    {
+      "Id": "FORMULA_OR_ERROR",
+      "Issue": "Formula lacks a valid stored numeric result for a supported numeric field, or the cell is an Excel error.",
+      "Mode": "Review",
+      "Resolution": "Accept valid stored numeric formula results using NUMERIC_FORMULA_CACHE. Otherwise verify and supply a replacement. Missing, nonnumeric, boolean, negative/nonfinite or out-of-range caches and Excel errors are not accepted as amounts. Never execute workbook formulas.",
+      "EvidenceRequired": "Usable stored numeric result or an explicit verified correction; original formula/cache evidence retained.",
+      "Name": "Formula without a usable numeric result or Excel error"
+    },
+    {
+      "Id": "MISSING_OWNER",
+      "Issue": "Business owner or technical administrator is missing.",
+      "Mode": "Review",
+      "Resolution": "Obtain the accountable owner from an authoritative business record. Resolve a unique matching user against accepted tenant directory data in the platform. Do not substitute the requester, executive or sourcing owner merely because that field is populated.",
+      "EvidenceRequired": "Accountability confirmation and accepted directory evidence. Missing ownership remains a visible warning.",
+      "Name": "Missing Owner"
+    },
+    {
+      "Id": "MISSING_IDENTITY",
+      "Issue": "A populated row lacks a valid product name or business unit.",
+      "Mode": "Review",
+      "Resolution": "Verify both labels against the portfolio/business-line source of truth. Correct the source or supply a reviewed cell override and rerun identity reconciliation.",
+      "EvidenceRequired": "Verified product and business-unit identity; no invented placeholder identity.",
+      "Name": "Missing Identity"
+    },
+    {
+      "Id": "DUPLICATE_IDENTITY",
+      "Issue": "More than one current or baseline row has the same product/business-unit identity.",
+      "Mode": "Review",
+      "Resolution": "Compare contract start/end dates and contract IDs before treating repeated app/business-unit labels as duplicates. Distinct references and valid periods are classified by MULTIPLE_CONTRACT_PERIODS. Missing dates, reused contract IDs or conflicting evidence require review; multiple baseline identities also remain unresolved. Do not merge, drop or choose a winning row automatically.",
+      "EvidenceRequired": "Row-by-row comparison, surviving accepted identity and documented business decision.",
+      "Name": "Duplicate Identity"
+    },
+    {
+      "Id": "SHAPER_KEY_COLLISION",
+      "Issue": "Distinct product/business-unit labels collapse to the same legacy shaper key.",
+      "Mode": "Review",
+      "Resolution": "Review the distinct labels and fix the identity mapping/shaper contract while preserving accepted IDs. Do not remove punctuation or treat the collision as proof the records are identical.",
+      "EvidenceRequired": "Both original labels, accepted IDs and a tested identity-safe mapping.",
+      "Name": "Shaper Key Collision"
+    },
+    {
+      "Id": "NEW_IDENTITY_REVIEW",
+      "Issue": "A unique application / business-unit pair has no exact accepted baseline match.",
+      "Mode": "Review",
+      "Resolution": "Create a stable new portfolio identity. This advisory finding does not block ingestion or require NewEntries approval. Apply all other quality checks and rules before including the row; retain existing baseline assets.",
+      "EvidenceRequired": "Valid application and business-unit labels, unique identity and current accepted baseline. The legacy rule ID and Review mode remain compatible with saved catalogs; the finding is advisory.",
+      "Name": "New portfolio identity"
+    },
+    {
+      "Id": "NEW_IDENTITY_APPROVED",
+      "Issue": "A genuinely new product/business-unit identity was explicitly approved.",
+      "Mode": "Reviewed",
+      "Resolution": "Assign a new identity independent of filename/row order and a stable slot above the baseline range. Recheck current platform preview before ingestion.",
+      "EvidenceRequired": "Matching workbook and baseline hashes, exact row/labels and NewEntries reason.",
+      "Name": "New Identity Approved"
+    },
+    {
+      "Id": "BASELINE_ROWS_ABSENT",
+      "Issue": "Some accepted baseline entries are absent from this workbook.",
+      "Mode": "Preserve",
+      "Resolution": "Retain these portfolio records. Investigate the absent entries separately; workbook absence is not authority to retire or delete them.",
+      "EvidenceRequired": "Reconciliation.BaselineAbsent identifies the missing accepted records.",
+      "Name": "Baseline Rows Absent"
+    },
+    {
+      "Id": "END_DATE_NOT_RENEWAL",
+      "Issue": "The revised tracker has contract End Date and Next Renewal Date with different meanings.",
+      "Mode": "Preserve",
+      "Resolution": "Keep ContractEndDate as additional source evidence and map Next Renewal Date to CurrentRenewalDate. Do not fill BaselineRenewalDate from either end date or old baseline facts.",
+      "EvidenceRequired": "Detected workbook headings and original cells.",
+      "Name": "End Date Not Renewal"
+    },
+    {
+      "Id": "DIRECTORY_NOT_VERIFIED",
+      "Issue": "Workbook labels do not prove Entra user or application identities.",
+      "Mode": "Review",
+      "Resolution": "Use the platform's accepted tenant directory and app matching. Automatically resolve unique supported matches there; review only missing or ambiguous matches. This offline helper cannot invent directory IDs.",
+      "EvidenceRequired": "Accepted directory/app evidence for the correct tenant and business-line source of truth.",
+      "Name": "Directory Not Verified"
+    },
+    {
+      "Id": "EXPLICIT_ALTERNATE_SHEET",
+      "Issue": "A worksheet other than Inventory was explicitly selected.",
+      "Mode": "Preserve",
+      "Resolution": "Record the selected sheet and assess only its rows. Confirm it is the intended inventory; do not combine versions of the tracker.",
+      "EvidenceRequired": "Explicit WorksheetName and recorded worksheet provenance.",
+      "Name": "Explicit Alternate Sheet"
+    },
+    {
+      "Id": "UNLABELED_DATA",
+      "Issue": "A populated column has no heading.",
+      "Mode": "Review",
+      "Resolution": "Identify the column's business meaning and correct its heading/schema mapping. Preserve its original cells; do not silently discard the values.",
+      "EvidenceRequired": "Workbook owner confirmation of the column meaning.",
+      "Name": "Unlabeled Data"
+    },
+    {
+      "Id": "STALE_OVERRIDE",
+      "Issue": "A reviewed correction's Expected value does not match the current cell.",
+      "Mode": "Review",
+      "Resolution": "Reassess the current workbook and verify the intended correction again. Do not simply replace Expected to force an old decision through.",
+      "EvidenceRequired": "Current workbook hash, original value and renewed correction evidence.",
+      "Name": "Stale Override"
+    },
+    {
+      "Id": "UNUSED_OVERRIDE",
+      "Issue": "A correction does not identify a populated source row.",
+      "Mode": "Review",
+      "Resolution": "Check the physical worksheet row and canonical field. Remove a no-longer-applicable decision or correct its location only after re-verifying the source.",
+      "EvidenceRequired": "Current row/field mapping and reviewed decision.",
+      "Name": "Unused Override"
+    },
+    {
+      "Id": "UNUSED_NEW_ENTRY_APPROVAL",
+      "Issue": "A new-entry decision did not match an unmatched source identity.",
+      "Mode": "Review",
+      "Resolution": "Recheck the row, labels and baseline; remove stale approvals or review the actual unmatched entry. Never repurpose an approval for a different identity.",
+      "EvidenceRequired": "Exact workbook/baseline hashes and identity labels.",
+      "Name": "Unused New Entry Approval"
+    },
+    {
+      "Id": "EMPTY_INVENTORY",
+      "Issue": "No populated inventory rows were found.",
+      "Mode": "Review",
+      "Resolution": "Select the intended workbook and worksheet and verify the headings and rows. An empty input cannot become an import artifact.",
+      "EvidenceRequired": "Populated source inventory with validated headings.",
+      "Name": "Empty Inventory"
+    },
+    {
+      "Id": "BASELINE_REQUIRED",
+      "Issue": "No accepted SAM inventory baseline was supplied.",
+      "Mode": "Review",
+      "Resolution": "Supply the current accepted SAM inventory JSON for this workspace using BaselineInventoryPath. Do not use an active config file or fabricate a baseline.",
+      "EvidenceRequired": "Accepted inventory artifact, tenant identity and provenance.",
+      "Name": "Baseline Required"
+    },
+    {
+      "Id": "SCHEMA_OR_INPUT_ERROR",
+      "Issue": "Workbook layout, baseline, corrections or another input failed validation.",
+      "Mode": "Review",
+      "Resolution": "Follow the specific finding message, fix the input/schema problem and rerun in a new output directory. No import preparation is allowed while this fails.",
+      "EvidenceRequired": "Valid input contract and a successful fresh assessment.",
+      "Name": "Schema Or Input Error"
+    },
+    {
+      "Id": "SHAPER_VALIDATION",
+      "Issue": "The shared SAM shaper failed or changed a value/identity unexpectedly.",
+      "Mode": "Review",
+      "Resolution": "Inspect the detailed error, fix the shaper or validated input, and rerun the round-trip checks. Do not upload intermediate JSON.",
+      "EvidenceRequired": "Passing counts, references, IDs, field round-trip and unchanged input hashes.",
+      "Name": "Shaper Validation"
+    },
+    {
+      "Id": "SOURCE_CHANGED",
+      "Issue": "The workbook changed while it was being assessed.",
+      "Mode": "Review",
+      "Resolution": "Repeat assessment against a stable saved workbook. Re-review hash-bound decisions for that version; discard any previous readiness claim.",
+      "EvidenceRequired": "Unchanged input hash from start to finish.",
+      "Name": "Source Changed"
+    },
+    {
+      "Id": "DATE_NORMALIZATION",
+      "Name": "Complete date to ISO",
+      "Mode": "Automatic",
+      "Issue": "A complete date has a supported noncanonical format.",
+      "Resolution": "Convert valid Excel serial dates, year-first dates (2027/4/30, 2027.04.30), complete English named-month dates (April 30, 2027 or 30-Apr-2027), and ISO dates to YYYY-MM-DD. Numeric month/day dates still require explicit MDY/DMY. Validate calendar dates and the 1990–2100 range; never invent missing components.",
+      "EvidenceRequired": "Original cell, workbook date system and explicit date-order policy when needed."
+    },
+    {
+      "Id": "CURRENCY_NORMALIZATION",
+      "Name": "Explicit currency to ISO code",
+      "Mode": "Automatic",
+      "Issue": "An explicit currency code, name or qualified symbol needs a canonical code.",
+      "Resolution": "Normalize supported ISO code casing and exact explicit aliases: US dollars / US$ to USD; euros / € to EUR; British pounds / £ to GBP; Canadian dollars / CA$ to CAD; Australian dollars / AU$ to AUD; and supported fully qualified currency names. Missing values, $, dollars, kr and yen alone are not assigned a default.",
+      "EvidenceRequired": "The currency cell itself must identify a single supported currency. Original and corrected values are retained."
+    },
+    {
+      "Id": "INCOMPLETE_DATE",
+      "Name": "Partial date retained; exact date unknown",
+      "Mode": "Preserve",
+      "Issue": "A date contains only a month or month/year, such as April or April 2027.",
+      "Resolution": "Keep the known month and any supplied year in PartialDates, retain original text, and leave the exact date null. This is a nonblocking precision warning. Only provide a full date when its missing components are known.",
+      "EvidenceRequired": "Original month/month-year cell. No additional evidence needed to preserve partial precision; exact dates need verified day/year."
+    },
+    {
+      "Id": "BUSINESS_UNIT_CURRENCY_POLICY",
+      "Name": "Interpret populated currency by business unit",
+      "Mode": "Reviewed",
+      "Issue": "A populated currency label is ambiguous and a compatible business-unit policy is available.",
+      "Resolution": "Interpret populated labels using the supplied business-unit mapping, subject to symbol compatibility. Preserve blank currencies even when an amount exists. Preserve explicit codes and unambiguous names. Never convert amounts or infer a currency from a blank cell.",
+      "EvidenceRequired": "Original populated currency label, compatible business-unit mapping, rationale, exact workbook hash and tenant. Ansarada AUD, Sherpany CHF, Valu8 SEK and explicitly identified Datasite UK GBP."
+    },
+    {
+      "Id": "PARTIAL_DATE_PRESERVED",
+      "Name": "Preserve month without inventing a date",
+      "Mode": "Automatic",
+      "Issue": "A recognized month or month/year cannot be stored as a full calendar date.",
+      "Resolution": "Store Month, Year (if known), Day null, Precision and Original in the review-plan PartialDates map. Set the corresponding full-date field to null and retain the same evidence in prepared SourceFields.WorkbookPartialDates. Keep a nonblocking precision warning; never choose the first/last day or current year.",
+      "EvidenceRequired": "Recognized English month name/abbreviation; any supplied year must be within 1990–2100."
+    },
+    {
+      "Id": "NUMERIC_FORMULA_CACHE",
+      "Name": "Stored formula result to numeric amount",
+      "Mode": "Automatic",
+      "Issue": "A numeric field is backed by a formula with a usable numeric result stored in the workbook.",
+      "Resolution": "Accept the stored finite, nonnegative numeric result within the existing sanity limit. Keep formula text, cached value and Recalculated=false in NumericEvidence and prepared SourceFields.WorkbookNumericEvidence. Do not execute formulas or claim a fresh recalculation. Seat counts must remain whole numbers.",
+      "EvidenceRequired": "Numeric cached workbook value with no Excel error; user direction on October 16 to normalize the displayed numeric amounts."
+    },
+    {
+      "Id": "AMOUNT_WITH_PERIOD_NOTE",
+      "Name": "Separate amount from period note",
+      "Mode": "Automatic",
+      "Issue": "One monetary amount is followed by a parenthesized first/last N months/weeks/days/years note.",
+      "Resolution": "Parse the amount using normal currency/number validation and retain the period note verbatim in AmountNotes and prepared SourceFields.WorkbookAmountNotes. Example: 68750 (first 6 months) becomes numeric 68750 plus note first 6 months. Do not annualize, multiply or discard the qualifier. Ranges, calculations and unsupported notes remain unresolved.",
+      "EvidenceRequired": "A single valid amount and recognized period note in the original source cell."
+    },
+    {
+      "Id": "MULTIPLE_CONTRACT_PERIODS",
+      "Name": "Distinct contracts with checked periods",
+      "Mode": "Preserve",
+      "Issue": "Repeated application/business-unit rows have distinct contract references and complete valid date intervals.",
+      "Resolution": "Treat overlapping or successive contracts as legitimate commercial evidence. Preserve all periods, amounts, currencies and references under one portfolio identity. WSS contract ID takes precedence over PO; one PO can fund several contracts. No automatic cost aggregation.",
+      "EvidenceRequired": "Complete valid dates and distinct WSS IDs, or distinct POs when WSS IDs are unavailable. Original rows and pairwise overlap intervals are retained."
+    },
+    {
+      "Id": "INVALID_CONTRACT_DATE_RANGE",
+      "Name": "Contract start is after contract end",
+      "Mode": "Review",
+      "Issue": "A complete contract interval ends before it starts.",
+      "Resolution": "Verify and correct the dates against contract evidence. Do not swap dates automatically or use an invalid interval to approve a contract group.",
+      "EvidenceRequired": "Original start and end dates and a verified correction."
+    },
+    {
+      "Id": "CONTRACT_GROUP_IMPORT_MAPPING",
+      "Name": "Multiple contracts need one portfolio parent",
+      "Mode": "Review",
+      "Issue": "Distinct contracts share an application/business-unit identity; the GroupContracts action was not selected.",
+      "Resolution": "Use PrepareImport with GroupContracts to create or reuse one parent with multiple contract entries. Without that explicit action, SkipBlockedRows excludes the whole group. Never create one duplicate asset per contract or sum costs.",
+      "EvidenceRequired": "Checked dates and distinct contract references, valid baseline, explicit GroupContracts action and per-contract source evidence."
+    },
+    {
+      "Id": "CONTRACT_GROUPED",
+      "Name": "One asset with multiple contracts",
+      "Mode": "Reviewed",
+      "Issue": "Verified distinct contracts share one application/business-unit identity.",
+      "Resolution": "Explicit GroupContracts action creates or reuses one stable asset and preserves each contract separately with stable IDs, dates, amounts, currencies, procurement references and original rows. Parent financial summaries remain unknown rather than summing overlapping contracts. Conflicting parent fields remain unknown with evidence retained.",
+      "EvidenceRequired": "Valid dates, distinct WSS IDs or distinct POs when WSS IDs are unavailable, single existing baseline parent or explicit new grouping action; complete per-contract evidence."
+    }
+  ]
+}

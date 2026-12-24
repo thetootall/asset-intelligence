@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-11",
+  "packageVersion": 2,
+  "databaseEdition": "recipient-v1",
+  "sourceCommit": "6f1fd5886714acfc8c6f4aa6b2ec5c432c9c4643",
+  "sourceFiles": 365,
+  "packageTests": 19,
+  "rustTests": {
+    "passed": 275,
+    "failed": 0,
+    "ignoredInDefaultRun": 46,
+    "additionalDatabaseFixturesPassed": 2
+  },
+  "localImage": "collector-recipient:recipient-v2",
+  "localImageId": "sha256:e092e9362984ccf689e97cbb95f8c2c1b6c2f5e8f235661f803519acd1cd1da7",
+  "platform": "linux/amd64",
+  "containerUser": "10001:10001",
+  "deployed": false,
+  "registryPush": false,
+  "azureOrEntraWrites": false,
+  "providerCalls": false,
+  "collateralSha256": "6078ed53eb40f5084621fc54a0c033b0a47895926dbe55149d1df0203f54c8d3",
+  "freshDatabase": {
+    "bootstrapRerun": "passed",
+    "migrationsThrough": 82,
+    "originalSeedRows": 0,
+    "acceptedSourceDocuments": 0,
+    "unmarkedDatabaseDenied": "passed",
+    "collectorEditorExplicitGrant": "passed",
+    "profilePreviewRoundTripAndStaleConflict": "passed",
+    "configurationDoesNotCollect": "passed",
+    "unconfiguredJamfStatus": "passed",
+    "managementTabsServed": 11,
+    "anonymousManagementDenied": "passed",
+    "managementReadApis": 10
+  },
+  "upgradeDatabase": {
+    "bootstrapRerun": "passed",
+    "recipientV1ToV2MigrationAndPolicyPreservation": "passed",
+    "migrationsThrough": 82,
+    "originalSeedRows": 0,
+    "acceptedSourceDocuments": 0,
+    "unmarkedDatabaseDenied": "passed",
+    "collectorEditorExplicitGrant": "passed",
+    "profilePreviewRoundTripAndStaleConflict": "passed",
+    "configurationDoesNotCollect": "passed",
+    "unconfiguredJamfStatus": "passed",
+    "managementTabsServed": 11,
+    "anonymousManagementDenied": "passed",
+    "managementReadApis": 10
+  }
+}

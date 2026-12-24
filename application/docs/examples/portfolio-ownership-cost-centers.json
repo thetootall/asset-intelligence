@@ -1,0 +1,46 @@
+{
+  "name": "Technical owners by cost center",
+  "kind": "portfolio-ownership",
+  "apps": [],
+  "source": "",
+  "sourceKey": null,
+  "time": "",
+  "from": "",
+  "to": "",
+  "outcome": "all",
+  "compare": false,
+  "attribute": "",
+  "value": "",
+  "pageSize": 25,
+  "columns": [
+    "application",
+    "business_unit",
+    "ownership_role",
+    "owner_type",
+    "owner_name",
+    "cost_center_code",
+    "cost_center_name",
+    "ownership_type",
+    "resolution",
+    "lifecycle",
+    "asset_id"
+  ],
+  "query": {
+    "filters": [
+      {
+        "column": "ownership_role",
+        "type": "text",
+        "op": "eq",
+        "value": "Technical"
+      },
+      {
+        "column": "owner_type",
+        "type": "text",
+        "op": "eq",
+        "value": "Cost center"
+      }
+    ],
+    "sort": "cost_center_code",
+    "direction": "asc"
+  }
+}

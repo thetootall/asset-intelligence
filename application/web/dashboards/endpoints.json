@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "name": "Endpoint inventory",
+  "description": "Entra-based device inventory, Intune management coverage and Defender security posture. Filter the complete inventory before calculating measures.",
+  "source": "endpoint-inventory",
+  "options": {
+    "device_filters": []
+  },
+  "widgets": [
+    {
+      "id": "devices",
+      "kind": "metric",
+      "field": "devices",
+      "title": "Entra devices",
+      "width": "third"
+    },
+    {
+      "id": "intune",
+      "kind": "metric",
+      "field": "intune",
+      "title": "With Intune inventory",
+      "width": "third"
+    },
+    {
+      "id": "defender",
+      "kind": "metric",
+      "field": "defender",
+      "title": "With Defender inventory",
+      "width": "third"
+    },
+    {
+      "id": "both",
+      "kind": "metric",
+      "field": "both",
+      "title": "With both inventories",
+      "width": "third"
+    },
+    {
+      "id": "noncompliant",
+      "kind": "metric",
+      "field": "noncompliant",
+      "title": "Reported noncompliant",
+      "width": "third"
+    },
+    {
+      "id": "high_risk",
+      "kind": "metric",
+      "field": "high_risk",
+      "title": "Reported high risk",
+      "width": "third"
+    },
+    {
+      "id": "freshness",
+      "kind": "freshness",
+      "title": "Inventory freshness",
+      "width": "full",
+      "columns": [
+        "name",
+        "status",
+        "collected_at"
+      ],
+      "page_size": 10
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/service/assets/object-details.js" defer></script>
+<script src="/service/assets/table-controls.js" defer></script><script src="/service/assets/tenant-context.js"></script>
+  <script src="/service/assets/shell.js" defer></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+  <title>Connected people · Asset Intelligence · Datasite</title>
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/objects.css">
+  <script src="/portal-links.js" defer></script><script src="/objects.js" defer></script>
+  <link rel="stylesheet" href="/service/assets/shell.css">
+</head>
+<body class="objects-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead"><a class="brand" href="/">datasite<span class="brand-dot">.</span></a><div class="product-name">Asset Intelligence</div><div class="header-actions"><span class="identity">Connected Entra evidence</span><button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" title="Switch theme">◐</button></div></header>
+  <div class="workspace">
+    <nav class="navigation" aria-label="Workspace"><a class="nav-item" href="/">Portfolio workspace</a><a class="nav-item" href="/it">IT &amp; Entra</a><a class="nav-item active" href="/objects?type=activity">User Activity</a><span class="nav-end">CONNECTED OBJECTS</span></nav>
+    <main id="main" tabindex="-1">
+      <section class="page-heading"><div><p id="object-type" class="eyebrow">CONNECTED ENTRA OBJECT</p><h1 id="object-name">Loading connected people…</h1><p id="object-description" class="page-description"></p><p id="object-id" class="object-id"></p></div><div class="heading-actions"><a id="entra-link" data-platform-window="true" class="button button-quiet" target="_blank" rel="noopener noreferrer" hidden>Open in Entra ↗</a><button id="refresh" class="button button-quiet" type="button">Refresh evidence</button><button id="export" class="button button-primary" type="button" disabled>Export filtered people</button></div></section>
+      <div id="object-loading"></div>
+      <div id="load-error" class="notice error-notice" role="alert" hidden></div>
+      <div id="user-detail" hidden></div>
+      <div id="object-content" aria-busy="true" hidden>
+        <section id="object-metrics" class="metrics" aria-label="Connected people overview"></section>
+        <section id="activity-note" class="notice object-activity-note" hidden></section>
+        <section id="source-evidence" class="card object-sources"><div><p class="eyebrow">SOURCE EVIDENCE</p><h2>Collected from Entra</h2><p class="section-hint">Counts and people reflect the accepted source collections below. Open a source to inspect and export its records.</p></div><div id="source-links" class="object-source-links"></div></section>
+        <div id="object-warnings" class="object-warnings"></div>
+        <section id="related-section" class="card object-related" hidden><h2>Connected objects</h2><div id="related-objects"></div></section>
+        <form id="filters" class="filter-bar object-filter-bar" role="search" aria-label="Filter connected people">
+          <label class="search-field"><span class="sr-only">Search connected people</span><input id="search" type="search" placeholder="Search name, email, department, group, or object ID" autocomplete="off"></label>
+          <label class="filter-select"><span>Department</span><select id="department-filter" aria-label="Department"><option value="">All departments</option></select></label>
+          <label class="filter-select"><span>Evidence</span><select id="evidence-filter" aria-label="People evidence"><option value="">All people</option><option value="direct">Direct assignment</option><option value="group">Group membership</option><option value="activity">Observed activity</option></select></label>
+          <label class="filter-select"><span>Sort</span><select id="sort" aria-label="Sort people"><option value="name">Name A–Z</option><option value="signins">Most successful sign-ins</option><option value="recent">Most recent activity</option><option value="days">Most observations</option></select></label>
+          <button id="reset-filters" class="text-button" type="button">Reset</button>
+        </form>
+        <section class="card"><div class="card-heading"><div><h2 id="people-title">Connected people</h2><p class="card-description">Names open collected platform details; the Entra icon opens the directory entry. Live activity includes per-user sign-in counts; initial snapshots may contain only latest-user observations.</p></div><span id="result-count" class="small-label" aria-live="polite"></span></div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Connected people table"><table data-table-manual class="people-table"><thead><tr><th scope="col">Person</th><th scope="col">Department</th><th scope="col">Relationship evidence</th><th scope="col" id="activity-column">Recorded observations</th><th scope="col">Last recorded activity</th><th scope="col">Object</th></tr></thead><tbody id="people-rows"></tbody></table></div>
+          <div id="people-empty" class="empty-state" hidden><h2>No people match</h2><p>Change the filters or inspect the source evidence for collection coverage.</p></div>
+          <nav class="pagination" aria-label="People pagination"><span id="page-range" class="pagination-range"></span><div class="pagination-controls"><button id="previous-page" class="button button-quiet pagination-button" type="button">Previous</button><span id="page-status" class="page-status"></span><button id="next-page" class="button button-quiet pagination-button" type="button">Next</button></div></nav>
+        </section>
+      </div>
+      <footer class="workspace-footer"><span id="evidence-footer">Loading connected evidence</span><span id="relationship-note">Relationships are matched using Entra object IDs.</span></footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "bootstrapRerun": "passed",
+  "migrationsThrough": 71,
+  "originalSeedRows": 0,
+  "acceptedSourceDocuments": 0,
+  "unmarkedDatabaseDenied": "passed",
+  "managementTabsServed": 11,
+  "anonymousManagementDenied": "passed",
+  "managementReadApis": 10
+}

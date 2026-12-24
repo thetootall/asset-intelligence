@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/service/assets/object-details.js" defer></script>
+<script src="/service/assets/table-controls.js" defer></script><script src="/service/assets/tenant-context.js"></script>
+  <script src="/service/assets/shell.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#807b83">
+  <title>Activity dashboard · Asset Intelligence · Datasite</title>
+  <link rel="stylesheet" href="/service/assets/styles.css">
+  <link rel="stylesheet" href="/service/assets/sources.css">
+  <script src="/service/assets/portal-links.js" defer></script>
+  <script src="/service/assets/directory-picker.js" defer></script><script src="/service/assets/endpoints.js" defer></script>
+  <link rel="stylesheet" href="/service/assets/shell.css"><link rel="stylesheet" href="/service/assets/endpoints.css">
+<script src="/service/assets/jamf.js" defer></script>
+</head>
+<body class="source-explorer-page insights-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Datasite Asset Intelligence home">datasite<span class="brand-dot">.</span></a>
+    <div class="product-name">Asset Intelligence</div>
+    <div class="header-actions"><span id="identity" class="identity">Connecting…</span><button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z"/></svg></button></div>
+  </header>
+  <div class="workspace">
+    <nav class="navigation" aria-label="Workspace">
+      <a class="nav-item" href="/">Portfolio workspace</a><a class="nav-item" href="/it">Entra ID</a><a class="nav-item" href="/service">Collection Service</a><a class="nav-item active" href="/insights" aria-current="page">Insights</a><span class="nav-end">CONNECTED EVIDENCE</span>
+    </nav>
+    <main id="main" tabindex="-1">
+      <section class="page-heading"><div><p class="eyebrow">ENDPOINTS</p><h1 id="endpoint-heading">Physical devices</h1><p class="page-description" id="endpoint-intro"></p></div><a class="button button-quiet" href="/insights/dashboard?view=endpoints">device inventory dashboard</a></section>
+      <nav class="endpoint-tabs" role="tablist" aria-label="Endpoint blades"><button class="button button-quiet" type="button" role="tab" id="endpoint-devices-tab" aria-controls="endpoint-grid" data-endpoint-tab="devices" aria-selected="true">Physical devices</button><button class="button button-quiet" type="button" role="tab" id="endpoint-software-tab" aria-controls="endpoint-grid" data-endpoint-tab="software" aria-selected="false">Installed software</button></nav>
+      <section id="endpoint-grid" role="tabpanel" aria-labelledby="endpoint-devices-tab" aria-live="polite"></section>
+    </main></div></body></html>

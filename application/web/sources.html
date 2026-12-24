@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/service/assets/object-details.js" defer></script>
+<script src="/service/assets/table-controls.js" defer></script><script src="/service/assets/tenant-context.js"></script>
+  <script src="/service/assets/shell.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#807b83">
+  <title>Source explorer · Asset Intelligence · Datasite</title>
+  <link rel="stylesheet" href="/service/assets/styles.css">
+  <link rel="stylesheet" href="/service/assets/sources.css">
+  <script src="/service/assets/portal-links.js" defer></script>
+  <script src="/service/assets/sources.js" defer></script>
+  <link rel="stylesheet" href="/service/assets/shell.css">
+</head>
+<body class="source-explorer-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Datasite Asset Intelligence home">datasite<span class="brand-dot">.</span></a>
+    <div class="product-name">Asset Intelligence</div>
+    <div class="header-actions"><span id="identity" class="identity">Connecting…</span><button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z"/></svg></button></div>
+  </header>
+  <div class="workspace">
+    <nav class="navigation" aria-label="Workspace">
+      <a class="nav-item" href="/">Portfolio workspace</a><a class="nav-item" href="/it">Entra ID</a><a class="nav-item" href="/service">Collection Service</a><a class="nav-item active" href="/insights/explorer" aria-current="page">Insights</a><span class="nav-end">CONNECTED EVIDENCE</span>
+    </nav>
+    <main id="main" tabindex="-1">
+      <nav class="insights-breadcrumbs" aria-label="Breadcrumb"><a href="/insights">Insights</a><span aria-hidden="true">/</span><span aria-current="page">Explorer</span></nav><nav class="insights-tabs" aria-label="Insights sections"><a href="/insights/dashboard" data-insights-permission="insights.read">Dashboard</a><a href="/insights/query" data-insights-permission="insights.read">Query</a><a href="/insights/m365" data-insights-permission="insights.read">M365 comparison</a><a href="/insights/explorer" data-insights-permission="collection.read" aria-current="page">Explorer</a></nav>
+      <section class="page-heading" aria-labelledby="page-title"><div><p class="eyebrow">SOURCE EXPLORER</p><h1 id="page-title">Explore collected data</h1><p id="source-description" class="page-description">Inspect records, follow object IDs, and export a filtered collection.</p></div><div class="heading-actions"><button id="refresh-source" class="button button-quiet" type="button">Refresh data</button><a id="export-csv" class="button button-quiet" aria-disabled="true">Export CSV</a><button id="export-pdf" class="button button-quiet" type="button" disabled>Report to PDF</button></div></section>
+      <div id="source-error" class="notice error-notice" role="alert" hidden></div>
+      <section class="card source-controls" aria-label="Source selection">
+        <div class="source-selectors"><label class="form-field"><span>Source</span><select id="source-select" disabled><option>Loading sources…</option></select></label><label class="form-field"><span>Collection</span><select id="collection-select" disabled><option>Select a source</option></select></label></div>
+        <div id="source-metadata" class="source-metadata" aria-live="polite"></div>
+      </section>
+      <section class="card source-results-card" aria-labelledby="records-title" aria-busy="true">
+        <div class="card-heading"><div><h2 id="records-title">Source records</h2><p id="collection-description" class="card-description">Select a collection to explore.</p></div><details class="source-column-picker"><summary class="button button-quiet report-icon" title="Columns" aria-label="Columns"><span class="columns-icon" aria-hidden="true"></span></summary><div class="source-column-panel"><div id="column-options" class="source-column-options"></div><p id="column-save-status" class="small-label" role="status"></p><div class="source-column-actions"><button id="reset-columns" class="button button-quiet" type="button">Reset defaults</button><button id="save-columns" class="button button-primary" type="button">Save columns</button></div></div></details></div>
+        <form id="source-filter-form" class="source-filter-form" role="search">
+          <label class="form-field source-search"><span>Search</span><input id="source-search" type="search" placeholder="Name, object ID, email, or value" autocomplete="off" maxlength="500"></label>
+          <label class="form-field"><span>Filter column</span><select id="field-filter"><option value="">Any column</option></select></label>
+          <label class="form-field"><span>Contains</span><input id="value-filter" type="search" placeholder="Filter value" autocomplete="off" maxlength="500"></label>
+          <button class="button button-primary" type="submit">Apply</button><button id="clear-filters" class="button button-quiet" type="button">Clear</button>
+        </form>
+        <div id="source-table-wrap" class="table-scroll source-table-wrap" tabindex="0" role="region" aria-label="Source records"><table data-table-manual id="source-table"><thead id="source-table-head"></thead><tbody id="source-table-body"></tbody></table></div>
+        <div id="source-empty" class="empty-state" hidden><h2>No matching records</h2><p id="source-empty-text">Try a different search or clear the filters.</p></div>
+        <div class="pagination"><span id="record-range" class="pagination-range" role="status" aria-live="polite">Loading…</span><div class="pagination-controls"><label class="source-page-size">Rows <select id="page-size" aria-label="Rows per page"><option value="25">25</option><option value="50" selected>50</option><option value="100">100</option></select></label><button id="previous-page" class="button button-quiet pagination-button" type="button" disabled>Previous</button><span id="page-status" class="page-status">Page 1</span><button id="next-page" class="button button-quiet pagination-button" type="button" disabled>Next</button></div></div>
+      </section>
+      <footer class="workspace-footer"><span id="source-footer">Values reflect the selected collected snapshot.</span><a href="/service">Collection Service →</a></footer>
+    </main>
+  </div>
+  <dialog id="raw-dialog" class="detail-dialog platform-record-dialog source-raw-dialog" aria-labelledby="raw-title"><div class="dialog-header"><div><p id="raw-kind" class="eyebrow">COLLECTED RECORD</p><h2 id="raw-title">Record</h2></div><div class="heading-actions"><a id="raw-open-window" class="button button-quiet" target="_blank" rel="noopener noreferrer">Open in new window ↗</a><button id="close-raw" class="icon-button" type="button" aria-label="Close record">×</button></div></div><div class="dialog-content"><p id="raw-context" class="section-hint"></p><div id="raw-links" class="source-raw-links"></div><p id="raw-error" class="notice error-notice" role="alert" hidden></p><div id="raw-fields" class="source-record-fields"></div><details id="raw-json-disclosure"><summary>Full source JSON</summary><pre id="raw-json" tabindex="0"></pre></details></div></dialog>
+</body>
+</html>

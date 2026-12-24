@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/service/assets/portal-links.js" defer></script>
+<script src="/service/assets/object-details.js" defer></script>
+<script src="/service/assets/table-controls.js" defer></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tenant manager · Asset Intelligence</title>
+  <script src="/service/assets/tenant-context.js"></script>
+  <link rel="stylesheet" href="/service/assets/styles.css"><link rel="stylesheet" href="/service/assets/shell.css">
+  <script src="/service/assets/shell.js" defer></script><script src="/integration.js" defer></script>
+</head>
+<body class="migration-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead"><a class="brand" href="/">Datasite</a><div class="product-name">Asset Intelligence · Tenant manager</div><div class="header-actions"><span class="identity">Signed in: checking…</span><button type="button" class="icon-button" id="theme-toggle" aria-label="Choose appearance"></button></div></header>
+  <nav class="navigation"></nav>
+  <div class="workspace"><main id="main">
+    <section class="page-heading"><div><p class="eyebrow">INTEGRATION MANAGEMENT</p><h1>Tenant manager</h1><p class="page-description">Review evidence, connect identities, and track migration decisions.</p></div><div class="heading-actions"><button id="refresh" class="button button-quiet" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-2l2 3M4 16l2 3a7 7 0 0 0 12-2"/></svg>Refresh status</button></div></section>
+    <div class="collector-toolbar">
+    <div class="service-tabs" role="tablist" aria-label="Tenant manager sections">
+      <button id="tab-status" role="tab" aria-controls="panel-status" aria-selected="true" tabindex="0" data-tab="status">Status</button>
+      <button id="tab-users" role="tab" aria-controls="panel-users" aria-selected="false" tabindex="-1" data-tab="users">Users</button>
+      <button id="tab-m365" role="tab" aria-controls="panel-m365" aria-selected="false" tabindex="-1" data-tab="m365">M365</button>
+      <button id="tab-apps" role="tab" aria-controls="panel-apps" aria-selected="false" tabindex="-1" data-tab="apps">Apps</button>
+    </div>
+      <div class="collector-tenant-controls">
+        <button id="export-report" class="button button-quiet report-icon" type="button" title="Export CSV" aria-label="Export CSV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7Z M14 2v5h5 M8 11h8v7H8Z M8 14h8 M12 11v7"/></svg></button>
+        <button id="print-report" class="button button-quiet report-icon" type="button" title="Report to PDF" aria-label="Report to PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5v20h14V7Z M14 2v5h5"/><text x="6" y="17" font-size="6" fill="currentColor" stroke="none">PDF</text></svg></button>
+        <label class="filter-select"><span class="sr-only">Tenant</span><select id="tenant-select" aria-label="Tenant manager tenant"></select></label>
+        <button id="tenant-status" class="collector-status is-idle" type="button" aria-label="Idle · View tenant status" title="Idle · View tenant status" aria-expanded="false" aria-controls="tenant-status-panel"><span class="collector-status-light" aria-hidden="true"></span></button>
+      </div>
+      <div id="tenant-status-panel" class="collector-status-panel" role="dialog" aria-labelledby="tenant-status-title" tabindex="-1" hidden>
+        <div class="collector-status-heading"><strong id="tenant-status-title">Tenant status</strong><button id="tenant-status-close" type="button" class="icon-button" aria-label="Close tenant status">×</button></div>
+        <p id="message" role="status"></p><div id="tenant-run-history"></div>
+      </div>
+    </div>
+    <section id="panel-status" role="tabpanel" aria-labelledby="tab-status">
+      <div id="summary" class="metrics"></div>
+      <section class="card"><div class="card-heading"><div><h2 id="overview-title">Migration progress</h2><p id="overview-description" class="card-description">Progress reflects saved decisions. This workspace does not execute migrations.</p></div></div><div id="migration-progress" class="migration-overview"></div></section>
+      <section class="card"><div class="card-heading"><h2>Collection health</h2><a id="collect" class="button button-quiet" href="/service">Open Collection Service</a></div><div id="m365-status" class="migration-health"></div><p id="m365-guidance" class="card-description"></p><a id="collection-history" class="button button-quiet" href="/service">Collection history</a></section>
+    </section>
+    <section id="panel-users" role="tabpanel" aria-labelledby="tab-users" hidden>
+      <section class="card"><div class="card-heading"><h2>Users</h2><span id="user-count" class="muted"></span></div><div class="filter-bar"><input id="user-filter" type="search" placeholder="Search user or mapped identity" aria-label="Search users"><label class="filter-select"><span>Match</span><select id="user-match"><option value="all">All users</option><option value="matched">Matched</option><option value="unmatched">Not matched</option><option value="excluded">Not migrating</option></select></label></div><div id="users" class="integration-table"></div><div class="migration-pagination"><button id="users-prev" class="button button-quiet">Previous</button><span id="users-page" role="status"></span><button id="users-next" class="button button-quiet">Next</button></div></section>
+    </section>
+    <section id="panel-m365" role="tabpanel" aria-labelledby="tab-m365" hidden>
+      <section class="card"><div class="card-heading"><h2>M365 evidence</h2><span class="muted">Collected usage and licensing</span></div>
+        <div class="migration-platforms" role="group" aria-label="M365 platform"><button data-platform="Exchange" aria-pressed="true" class="button button-quiet">Exchange</button><button data-platform="OneDrive" aria-pressed="false" class="button button-quiet">OneDrive</button><button data-platform="Teams" aria-pressed="false" class="button button-quiet">Teams</button><button data-platform="Licensing" aria-pressed="false" class="button button-quiet">Licensing</button></div>
+        <input id="usage-report" type="hidden" value="Exchange"><div class="filter-bar"><input id="usage-filter" type="search" aria-label="Search M365 evidence" placeholder="Search user, subscription or report value"></div><p id="usage-provenance" class="card-description"></p><div id="usage-results" class="integration-table"></div><div class="migration-pagination"><button id="usage-prev" class="button button-quiet">Previous</button><span id="usage-page" role="status"></span><button id="usage-next" class="button button-quiet">Next</button></div><details class="migration-capabilities"><summary>Source capabilities</summary><div id="capabilities" class="integration-capabilities"></div></details>
+      </section>
+    </section>
+    <section id="panel-apps" role="tabpanel" aria-labelledby="tab-apps" hidden>
+      <section class="card"><div class="card-heading"><h2>Applications</h2><a id="app-collection" class="button button-quiet" href="/service">Refresh login evidence</a></div><p id="app-provenance" class="card-description"></p><div class="filter-bar"><input id="app-filter" type="search" aria-label="Search applications" placeholder="Search application or publisher"><label class="filter-select"><span>Disposition</span><select id="app-disposition"><option value="all">All applications</option><option value="Review">Needs review</option><option value="Migrate">Migrate</option><option value="NotMigrating">Not migrating</option></select></label><label class="integration-toggle"><input id="hide-microsoft" type="checkbox" checked> Hide Microsoft first-party apps</label></div><div id="apps" class="integration-table"></div><div class="migration-pagination"><button id="apps-prev" class="button button-quiet">Previous</button><span id="apps-page" role="status"></span><button id="apps-next" class="button button-quiet">Next</button></div></section>
+    </section>
+  </main></div>
+  <dialog id="migration-detail" class="detail-dialog" aria-labelledby="detail-title"><div class="dialog-header"><div><p id="detail-kind" class="eyebrow"></p><h2 id="detail-title"></h2></div><button id="detail-close" class="icon-button" aria-label="Close details">×</button></div><div class="dialog-content"><section id="detail-m365" aria-label="User M365 summary" hidden></section><div id="detail-evidence"></div><div id="detail-mapping"></div><form id="disposition-form"><div class="field-grid"><label class="form-field">Disposition<select id="detail-disposition"><option value="Review">Needs review</option><option value="Migrate">Migrate</option><option value="NotMigrating">Not migrating</option></select></label><label class="form-field">Migration progress<select id="detail-progress"><option value="NotStarted">Not started</option><option value="InProgress">In progress</option><option value="Completed">Completed</option></select></label><label class="form-field full">Reason<textarea id="detail-reason" required maxlength="4000" rows="3" placeholder="Explain this migration decision"></textarea></label></div><p id="detail-saved" class="muted"></p><p id="detail-message" role="status"></p><button id="detail-save" class="button button-primary" type="submit">Save disposition</button></form></div></dialog>
+  <section id="migration-print" class="migration-print"></section>
+</body></html>

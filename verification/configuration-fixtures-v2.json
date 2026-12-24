@@ -1,0 +1,7 @@
+{
+  "scopeLifecycle": "passed",
+  "legacyFrozenConfigurationMigration": "passed",
+  "fixtureCount": 2,
+  "database": "disposable tmpfs; no provider calls",
+  "output": "\nrunning 2 tests\ntest collector_scope::tests::collector_scope_legacy_migration ... ok\ntest collector_scope::tests::collector_scope_lifecycle ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 319 filtered out; finished in 1.57s\n\n"
+}

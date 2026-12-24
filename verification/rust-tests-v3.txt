@@ -1,0 +1,356 @@
+   Compiling software-asset-manager v0.1.0 (/app)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 59.36s
+     Running unittests src/main.rs (/target/debug/deps/software_asset_manager-7f5b05a780d564ce)
+
+running 348 tests
+test admin::tests::staged_import_json_snapshot ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test admin::tests::health_keeps_partial_unknown_and_failure_distinct ... ok
+test access::tests::unique_and_explicit_roles ... ok
+test ad::tests::empty_sources_and_not_loaded_sources_remain_distinct ... ok
+test authority::tests::exchange_missing_false_and_empty_are_distinct ... ok
+test ad::tests::missing_sync_and_mail_attributes_do_not_prove_a_transition ... ok
+test ad::tests::conflicting_and_duplicate_matches_are_never_selected ... ok
+test authority::tests::first_observation_is_not_a_transfer_and_rollback_is_observable ... ok
+test authority::tests::changes_count_identities_and_ignore_observation_history ... ok
+test ad::tests::upns_are_case_insensitive_but_ad_guids_are_not_cloud_ids ... ok
+test authority::tests::exchange_reader_requires_the_packaged_module_version ... ok
+test authority::tests::missing_sync_behavior_is_unknown_but_other_failures_remain_fatal ... ok
+test authority::tests::timestamps_are_not_authority_changes ... ok
+test authority::tests::projection_keeps_provenance_failure_and_unknown_distinct ... ok
+test binary_evidence::tests::binary_projection_fixture ... ignored, requires isolated SAM_COLLECTOR_TEST_DATABASE_URL
+test collection_activity::recovery_tests::cross_day_publication_preserves_files_and_resume_receipts ... ignored, requires disposable PostgreSQL and DELTA_DIRECTORY
+test collection_activity::tests::accepted_coverage_trims_report_boundary_without_rereading_graph ... ok
+test collection_activity::tests::accepted_empty_and_recent_intervals_advance_by_coverage_not_event_time ... ok
+test collection_activity::cross_midnight_revision_counts_once_and_preserves_observations ... ok
+test collection_activity::tests::graph_whole_second_envelope_preserves_exact_half_open_coverage ... ok
+test collection_activity::tests::missing_prefix_is_not_claimed_as_covered_and_bad_cache_fails ... ok
+test binary_evidence::tests::hash_and_window_validation_preserve_unknowns ... ok
+test collection_contract::parent_scope_tests::assignment_snapshot_excludes_memberships_preserves_role_validation ... ignored, requires disposable PostgreSQL
+test collection_activity::tests::reported_event_identifiers_need_not_be_directory_guids ... ok
+test collection_activity::tests::replay_and_cached_revision_preserve_identity_and_audit ... ok
+test collection_contract::parent_scope_tests::missing_related_objects_are_flagged_without_inventing_counts ... ok
+test collection_contract::parent_scope_tests::unresolved_governance_is_typed_and_cannot_hide_invalid_shapes ... ok
+test collection_enrichment::directory_audit::tests::only_successful_category_and_exact_object_type_are_observations ... ok
+test collection_activity::tests::zero_event_ids_get_stable_observation_keys_without_replacing_reported_identity ... ok
+test collection_activity::tests::cached_application_name_enrichment_does_not_recount_or_change_identity ... ok
+test collection_enrichment::relationships::tests::named_owner_projection_distinguishes_empty_unreadable_and_partial ... ok
+test collection_contract::parent_scope_tests::only_new_parents_can_be_deferred ... ok
+test collection_enrichment::relationships::tests::owners_can_change_without_a_parent_delta_and_unknown_is_not_empty ... ok
+test collection_enrichment::relationships::tests::second_relationship_and_filter_are_driven_by_json ... ok
+test collection_reader::tests::partitions_are_scoped_ordered_and_failures_propagate ... ignored, requires an isolated TEST_DATABASE_URL
+test collection_schedule::tests::failed_snapshot_keeps_resume_ownership ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test collection_enrichment::tests::certificates_and_entitlement_validity_preserve_original_meaning ... ok
+test collection_schedule::tests::scheduler_and_mcp_fixture ... ignored, requires isolated SAM_COLLECTOR_TEST_DATABASE_URL and seeded users
+test collection_enrichment::tests::schema_counts_nested_mappings_and_rejects_missing_shape ... ok
+test collection_enrichment::tests::manager_uses_last_populated_numeric_level_and_clears_old_value ... ok
+test collection_store::tests::additive_publication_read_projections ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test collection_store::tests::additive_publication_replay_history_and_recovery ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test collection_schedule::tests::history_labels_use_recorded_sources ... ok
+test collection_enrichment::relationships::tests::rejects_unapproved_operations_and_duplicate_data ... ok
+test collection_schedule::tests::workspace_locks_are_distinct ... ok
+test collection_storage::tests::cleanup_only_removes_committed_source_scratch ... ok
+test collector_cancel::tests::cancellation_releases_only_safe_claims_and_never_restarts ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test collector_editor::tests::collector_editor_web_mcp_authorization_and_versioning ... ignored, requires disposable SAM_MCP_TEST_DATABASE_URL
+test collection_enrichment::directory_audit::tests::accepted_change_survives_365_quiet_days_and_never_regresses ... ok
+test collector_scope::tests::collector_scope_legacy_migration ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test collector_scope::tests::collector_scope_lifecycle ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test collector_profiles::tests::nested_profiles_and_null_removals_are_visible ... ok
+test collector_scope::tests::legacy_defaults_do_not_acquire_new_optional_reads ... ok
+test collector_scope::tests::hunting_profiles_accept_only_their_shared_window_setting ... ok
+test collector_watchdog::tests::hung_operation_is_bounded_without_a_job_deadline ... ok
+test collector_watchdog::tests::interrupted_database_write_rolls_back_and_retry_is_idempotent ... ignored, requires disposable PostgreSQL
+test collector_window::tests::each_hunting_profile_is_incremental_without_a_thirty_day_bootstrap ... ok
+test collector_window::tests::fixed_backfill_keeps_newer_history_and_honors_the_source_limit ... ok
+test collector_window::tests::frozen_policy_is_respected_and_legacy_profiles_do_not_adopt_it ... ok
+test collector_auth::tests::concurrent_clones_reuse_tokens_and_isolate_context ... ok
+test connector_calls::tests::direct_json_field_and_page_edits_change_the_outbound_request ... ok
+test connector_calls::tests::jira_body_fields_and_tokens_are_executed_from_json ... ok
+test connector_calls::tests::graph_transport_uses_frozen_json_fields_and_retains_pagination ... ok
+test connector_calls::tests::service_principal_inventory_runs_with_new_and_frozen_profiles ... ok
+test collector_editor::tests::other_workspace_cannot_edit_root_definitions ... ok
+test connector_calls::tests::unsupported_routes_and_contract_mutations_fail_closed ... ok
+test collector_auth::tests::retries_transient_auth_and_rereads_rotated_assertion ... ok
+test connector_calls::tests::recipe_defaults_preserve_every_request_shape ... ok
+test dashboard_views::tests::group_activity_accepts_json_layout_edits_but_not_unapproved_bindings ... ok
+test dashboard_views::tests::dashboard_theme_is_validated_and_round_trips ... ok
+test database_admin::tests::database_catalog_and_alert_authorization ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test defender::catalog_duplicate_pages_preserve_conflicts ... ok
+test defender::tests::daily_summaries_preserve_counts_bounds_and_identity_changes ... ok
+test defender::tests::database_retention_is_180_days_without_historical_queries ... ok
+test dashboard_views::tests::chart_types_follow_report_semantics ... ok
+test collector_auth::tests::permanent_auth_errors_fail_immediately_and_transient_retries_are_bounded ... ok
+test dashboard_views::tests::safe_versioned_bindings ... ok
+test defender::tests::default_window_starts_at_latest_accepted_matching_boundary ... ok
+test collector_scope::tests::strict_versioned_scopes_preserve_defaults ... ok
+test defender::tests::expired_coverage_holes_remain_explicit_and_scope_isolated ... ok
+test defender::tests::endpoint_retention_keeps_boundary_aggregate_whole_and_rejects_overlap ... ok
+test defender::tests::endpoint_same_bounds_need_no_queries_and_scope_change_backfills ... ok
+test defender::tests::five_empty_pages_accept_run_completion_with_auditable_count_mismatch ... ok
+test binary_evidence::window_tests::binary_window_does_not_take_the_cutoff_of_a_faster_bucket ... ok
+test defender::tests::fixed_window_clips_fresh_requests_and_preserves_newer_evidence ... ok
+test defender::tests::endpoint_reuses_accepted_coverage_and_queries_only_tail_and_holes ... ok
+test defender::tests::pagination_stops_nonprogress_without_accepting_partial_rows ... ok
+test delta::incremental_tests::actual_collector_delta_no_change_failure_resume_and_removal ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test delta::tests::binary_workers_publish_independently_and_resume ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test delta::tests::device_publication_resumes_committed_records ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test delta::tests::endpoint_day_resumes_and_publishes_atomically ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test delta::tests::endpoint_window_resumes_after_an_interrupted_chunk ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test defender::tests::summary_hash_collision_never_merges_distinct_identities ... ok
+test delta::tests::identity_publication_reporting_and_resume ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test delta::tests::graph_not_found_is_a_removal_but_other_graph_errors_are_not ... ok
+test delta::tests::jamf_atomic_resume_net_changes_and_compact_indexes ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test delta::tests::jira_manifest_and_scheduler_fixture ... ignored, requires isolated SAM_COLLECTOR_TEST_DATABASE_URL with directory fixtures
+test delta::tests::incomplete_group_blocks_promotion ... ok
+test delta::tests::opaque_assignment_keys_and_scopes ... ok
+test delta::tests::stalled_publication_rolls_back_and_retains_staging_for_retry ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test delta::tests::streamed_publication_rolls_back_on_final_hash_failure ... ignored, requires isolated SAM_COLLECTOR_TEST_DATABASE_URL with users fixture
+test delta::tests::target_manager_is_optional_and_never_rejects_the_user ... ok
+test delta::tests::usb_payloads_commit_once_and_resume ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test delta_job::tests::recovery_fences_workers_preserves_progress_and_limits_retries ... ignored, requires disposable PostgreSQL
+test delta_job::tests::terminal_failure_preserves_evidence_and_rejects_stale_observations ... ignored, requires isolated SAM_COLLECTOR_TEST_DATABASE_URL
+test delta_job::tests::binary_has_dedicated_capacity_and_no_wall_clock_cutoff ... ok
+test delta_job::tests::terminal_job_evidence_is_required_and_oom_is_owner_scoped ... ok
+test delta::tests::streamed_batches_reject_corruption_duplicates_and_wrong_scope ... ok
+test defender::tests::empty_tail_requires_stable_live_count_and_distinct_users ... ok
+test delta::tests::unfinished_partition_discards_only_its_own_unpublished_files ... ok
+test device_inventory::tests::device_software_writes_only_net_changes ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test endpoint_projection::tests::persistent_summary_publication ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test endpoints::tests::device_metadata_has_bounded_locks ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test endpoints::tests::indexed_catalog ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test endpoints::tests::peripheral_identifiers_preserve_reported_values ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test endpoints::tests::usb_payloads_compact_reporting ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test device_inventory::tests::exact_matching_preserves_missing_ambiguous_and_unmanaged_devices ... ok
+test endpoints::tests::filters_are_typed_and_columns_allowlisted ... ok
+test endpoints::tests::usb_payloads_require_device_scope ... ok
+test enhancements::tests::defender_dispatcher_fixture ... ignored, requires isolated SAM_DEFENDER_TEST_DATABASE_URL and SAM_DEFENDER_TEST_PARENT
+test device_inventory::tests::unordered_inventory_is_not_a_delta ... ok
+test device_inventory::tests::validates_opaque_defender_ids_and_intune_owner_shapes ... ok
+test entra_devices::tests::device_association_preserves_actor_uncertainty ... ok
+test enhancements::tests::enhancements_never_enter_primary_plan ... ok
+test enhancements::tests::defender_jobs_are_separate_and_endpoint_can_run_independently ... ok
+test explorer::tests::preview_keeps_scalars_and_marks_full_details ... ok
+test delta::tests::relationships_use_accepted_parents_and_frozen_recipes ... ok
+test explorer::tests::identifiers_follow_object_scope ... ok
+test explorer::dependency_tests::dependencies_include_jira_and_identity_correlations ... ok
+test graph::hunting_tests::configured_relationship_query_follows_pages_and_rejects_route_changes ... ok
+test dashboard_asset_tests::insights_assets_are_identical_on_web_and_collection_routers ... ok
+test graph::hunting_tests::hunting_classifies_only_documented_size_limit_and_redacts_errors ... ok
+test graph::registration_recipes_are_explicit_and_never_backfilled_into_old_jobs ... ok
+test graph::hunting_tests::hunting_fails_closed_on_permanent_or_partial_results ... ok
+test graph::report_tests::report_backoff_honors_retry_after_and_caps_delay ... ok
+test graph::report_tests::report_permission_errors_fail_without_retry ... ok
+test graph::hunting_tests::hunting_retries_transient_status_and_refreshes_auth_once ... ok
+test graph::report_tests::download_retries_without_forwarding_graph_token ... ok
+test graph::report_tests::report_rejects_insecure_download_redirect ... ok
+test group_activity::tests::only_stable_joins_resolve_and_evidence_stays_separate ... ok
+test graph::report_tests::report_refreshes_auth_once_even_after_transient_failure ... ok
+test graph::hunting_tests::hunting_stops_after_six_failed_attempts ... ok
+test identity_logons::tests::counts_payloads_identity_and_bounds ... ok
+test graph::report_tests::report_retries_transient_statuses_and_returns_csv ... ok
+test graph::report_tests::report_retry_exhaustion_preserves_status_and_redacts_urls ... ok
+test importer::tests::current_cost_never_borrows_baseline_currency ... ok
+test graph::hunting_tests::hunting_overrides_short_client_timeout ... ok
+test importer::tests::imported_owner_lists_preserve_raw_inventory_cells ... ok
+test importer::tests::dashboard_hash_row_and_label_gates_are_mandatory ... ok
+test importer::tests::malformed_optional_values_are_not_silently_converted_to_absence ... ok
+test importer::tests::malformed_ids_references_and_cardinality_are_rejected ... ok
+test importer::tests::multiple_instances_never_sum_distinct_active_users ... ok
+test importer::tests::preserved_fields_recover_cost_and_unknown_lifecycle ... ok
+test importer::tests::placeholders_zero_false_and_unconfirmed_have_exact_score_semantics ... ok
+test importer::tests::root_aliases_are_reconciled_without_widening_target_tenant_scope ... ok
+test importer::tests::root_directory_ids_and_placeholder_tenants_canonicalize_to_dsus ... ok
+test importer::tests::source_refresh_rejects_older_or_unknown_completion_times ... ok
+test importer::tests::stable_identity_rejects_row_moves_instead_of_transferring_management ... ok
+test importer::tests::duplicate_product_rows_require_reconciliation_if_their_evidence_changes ... ok
+test ingestion_setup::tests::schedules_are_bounded_and_utc ... ok
+test insights_dashboard::tests::distinct_users_scopes_and_missing_evidence ... ok
+test insights::tests::bounded_dates ... ok
+test insights_reports::tests::schema_and_batch_bounds ... ok
+test integration::tests::activity_requires_matching_application_and_keeps_zero_distinct_from_unknown ... ok
+test interval_reuse::tests::compact_interval_reuse_preserves_evidence_and_receipts ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test it::tests::review_requires_workflow_accountability_and_expiring_exception ... ok
+test it_sources::tests::context_rows_from_another_tenant_cannot_attach ... ok
+test insights_domains::tests::exact_domains_distinct_users_and_unattributed_events ... ok
+test it_sources::tests::duplicate_and_invalid_catalog_identities_reject_the_snapshot ... ok
+test importer::tests::monetary_decimals_are_preserved_and_invalid_dates_rejected ... ok
+test it_sources::tests::duplicated_app_ids_do_not_merge_service_principals_or_assignment_context ... ok
+test it_sources::tests::invalid_optional_numeric_fields_become_unknown_not_zero ... ok
+test it_sources::tests::scope_rows_do_not_inflate_jobs_and_name_only_rows_cannot_link ... ok
+test it_sources::tests::missing_metrics_remain_unknown_and_sign_in_identities_are_not_projected ... ok
+test it_sources::tests::workbook_metadata_and_review_candidates_preserve_their_limited_meaning ... ok
+test it_sources::tests::historical_access_date_never_becomes_a_sign_in_count ... ok
+test it_sources::tests::zero_and_failed_provisioning_are_distinct ... ok
+test jamf::tests::gateway_configuration_is_explicit_and_preserves_legacy_fingerprints ... ok
+test jamf::tests::extension_attribute_mapping_requires_provenance_and_exact_guid ... ok
+test identity_logons::tests::size_limit_splits_raw_and_proof_without_losing_rows ... ok
+test jamf::tests::missing_required_sections_and_ambiguous_boot_storage ... ok
+test jamf::tests::normalization_preserves_semantics_and_never_infers_identity ... ok
+test jamf::tests::optional_health_preserves_last_known_and_version_fallback ... ok
+test jamf::tests::origin_and_namespace_are_strict ... ok
+test jamf::tests::software_replays_order_versions_and_paths ... ok
+test integration::tests::indexed_candidates_preserve_ambiguity_and_priority ... ok
+test jamf::tests::attribute_definitions_are_paged_allowlisted_and_script_free ... ok
+test jamf_readiness::tests::numeric_versions_and_unknown_coverage ... ok
+test jira::tests::incremental_jql_preserves_quoted_order_words_and_uses_absolute_boundaries ... ok
+test jira::tests::reconcile_existing_lowercase_keys_renames_and_ambiguity ... ok
+test jira::tests::restrict_origins_and_config_to_nonsecret_fields ... ok
+test jira::tests::shape_preserves_csv_owner_rules_and_normalization ... ok
+test job_configuration::tests::job_visibility_retains_scope_without_granting_jira_configuration ... ok
+test m365::tests::microsoft_bom_does_not_hide_report_refresh_date ... ok
+test m365::tests::onedrive_owner_principal_name_is_a_user_key ... ok
+test m365::tests::parses_quoted_report_rows ... ok
+test m365::tests::shared_contract_accepts_m365_and_rejects_incomplete_evidence ... ok
+test m365::tests::unavailable_workload_retains_prior_metrics_without_overwriting_success ... ok
+test m365_retention::tests::sunday_copies_are_additional_to_thirty_daily_jobs ... ok
+test m365_snapshots::tests::period_snapshots_require_valid_upstream_metadata_not_just_http_success ... ok
+test m365_snapshots::tests::routine_jobs_are_d7_and_explicit_periods_are_validated ... ok
+test mcp::tests::authenticated_http_rechecks_identity_permissions_and_workspace ... ignored, requires disposable SAM_MCP_TEST_DATABASE_URL
+test mcp::tests::authorization_service_urls_are_deployment_https_endpoints ... ok
+test mcp::tests::delegated_scope_required ... ok
+test jamf::tests::transport_refreshes_once_and_does_not_follow_redirects ... ok
+test mcp::tests::tools_follow_grants ... ok
+test mcp_admin::tests::application_picker_resolves_client_ids ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test mcp_admin::tests::service_policy_requires_clients_and_bounded_lifetimes ... ok
+test mcp_platform::tests::contracts_and_schemas_are_explicit ... ok
+test mcp_platform::tests::database_tools_are_read_only_and_context_restricted ... ok
+test mcp_platform::tests::endpoint_tools_require_inventory_read_and_dashboard_also_insights ... ok
+test mcp_platform::tests::identity_tools_require_collection_and_insights_permissions ... ok
+test mcp::tests::signed_tokens_require_resource_issuer_expiry_and_delegation ... ok
+test mcp_platform::tests::no_route_header_or_workspace_injection ... ok
+test mcp_platform::tests::query_encoding_and_shadow_default ... ok
+test mcp_platform::tests::m365_tools_require_both_source_and_insights_permissions ... ok
+test mcp_platform::tests::resolved_workspace_and_origin_are_preserved ... ok
+test nightly_collection::tests::legacy_endpoint_recovery_does_not_block_next_core_chain ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test nightly_collection::tests::nightly_restart_dependencies_and_windows ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test nightly_collection::tests::other_workspaces_cannot_use_root_schedule ... ok
+test nightly_collection::tests::scenarios_match_manual_presets ... ok
+test peripherals::tests::preserves_and_deduplicates_complete_usb_payloads ... ok
+test peripherals::tests::validates_usb_partition_bounds_and_missing_serials ... ok
+test permissions::tests::additive_actions_preserve_viewer_reads_without_overriding_restrictions ... ok
+test permissions::tests::collector_editor_is_explicit_never_inherited_from_administration ... ok
+test permissions::tests::direct_additions_preserve_inheritance_and_existing_restrictions ... ok
+test permissions::tests::narrower_policies_override_legacy_roles ... ok
+test permissions::tests::role_links_require_one_exact_collected_group ... ok
+test permissions::tests::viewer_modules_are_read_only_and_policies_remain_authoritative ... ok
+test portfolio::tests::ambiguous_owner_and_application_names_remain_unresolved ... ok
+test portfolio::tests::imported_multiple_owners_resolve_independently_without_splitting_surnames ... ok
+test portfolio::tests::multiple_owners_and_technical_cost_centers_validate_and_clear ... ok
+test portfolio::tests::unique_exact_owner_and_application_names_resolve_without_review ... ok
+test portfolio_approvals::tests::matching_keeps_scope_and_lifecycle ... ok
+test portfolio_approvals::tests::multiple_assets_are_distinct_and_owner_updates_are_scoped ... ok
+test portfolio_approvals::tests::no_app_must_be_explicit_and_unknown_fields_fail ... ok
+test portfolio_approvals::tests::recursive_refs_and_ambiguous_unknown_scope ... ok
+test portfolio_approvals::tests::report_list_limits_queue_preserves_review_and_keeps_missing_proposals ... ok
+test portfolio_intake::tests::corrections_require_a_bound_template_not_a_rule_catalog ... ok
+test portfolio_intake::tests::historical_blocked_reports_open_and_reset_to_blockers ... ok
+test portfolio_settings::tests::catalog_guidance_can_change_but_checks_cannot_be_removed_or_reclassified ... ok
+test portfolio_settings::tests::settings_accept_workbook_and_policy_but_reject_credentials_and_invalid_locations ... ok
+test read_index_http::indexed_http_pages ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test read_indexes::tests::compact_index_publication ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test relationships::tests::daily_totals_never_become_user_sign_in_counts ... ok
+test relationships::tests::dashboard_activity_single_aggregate ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test relationships::tests::date_order_uses_instants_not_text_offsets ... ok
+test relationships::tests::failed_or_unreconciled_membership_is_not_a_successful_zero ... ok
+test relationships::tests::group_members_count_people_once_and_exclude_other_objects ... ok
+test relationships::tests::identity_keys_require_guid_objects ... ok
+test relationships::tests::own_profile_requires_unique_email_never_display_name ... ok
+test rotation_tests::password_is_32_alphanumeric_chars_and_not_repeated ... ok
+test rotation_tests::split_handles_an_empty_body ... ok
+test rotation_tests::split_keeps_a_body_newline_and_strips_only_the_status ... ok
+test rotation_tests::split_rejects_output_without_a_status_line ... ok
+test rotation_tests::split_separates_body_from_trailing_status ... ok
+test scheduler_admin::tests::scheduler_admin_migration_edit_pause_and_frozen_occurrences ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test scheduler_admin::tests::scheduler_policy_upgrade_and_operational_health ... ignored, requires disposable PostgreSQL
+test scheduler_admin::tests::scheduler_validation_and_job_backfill ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test schema_bootstrap::tests::migration_job_lock_checksums_and_no_recovery ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test schema_bootstrap::tests::released_software_migration_bytes_are_immutable ... ok
+test schema_bootstrap::tests::restricted_app_can_migrate_after_owner_provisions_schema ... ignored, requires isolated SAM_SCHEMA_TEST_DATABASE_URL
+test schema_bootstrap::tests::software_backfill_scale_and_legacy_checksum ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test schema_bootstrap::tests::tenant_change_projection_upgrade_preserves_history ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test sdhc_guests::tests::form_fields_and_distinct_actors ... ok
+test sdhc_guests::tests::malformed_and_ambiguous_answers_fail_closed ... ok
+test sdhc_guests::tests::missing_form_is_evidence_not_a_guessed_match ... ok
+test service::tests::every_source_has_a_distinct_routable_contract ... ok
+test shadow_ai::tests::ambiguous_apps_do_not_receive_authentication_counts ... ok
+test shadow_ai::tests::broad_catalog_does_not_imply_user_evidence ... ok
+test shadow_ai::tests::cache_reuses_unchanged_evidence_until_the_actual_freshness_boundary ... ok
+test shadow_ai::tests::catalog_and_portfolio_presence_preserve_candidate_basis ... ok
+test shadow_ai::tests::catalog_metadata_and_endpoint_results_enforce_their_scope ... ok
+test shadow_ai::tests::compact_report_preserves_device_exposure_and_observation_counts ... ok
+test shadow_ai::tests::consuming_encoder_preserves_exact_json_bytes ... ok
+test shadow_ai::tests::deduplicates_streams_and_links_authentication_without_promoting_candidates ... ok
+test shadow_ai::tests::device_association_links_user_without_inventing_authentication ... ok
+test shadow_ai::tests::domain_boundaries_and_conflicting_scores_remain_visible ... ok
+test shadow_ai::tests::duplicate_upns_and_unknown_ids_are_not_person_matches ... ok
+test shadow_ai::tests::endpoint_evidence_is_retained_for_each_overlapping_application ... ok
+test shadow_ai::tests::endpoint_page_is_bounded_complete_and_excludes_other_people ... ok
+test shadow_ai::tests::exact_catalog_names_prevent_false_absence_without_attributing_signins ... ok
+test mcp_platform::tests::source_editor_tools_require_explicit_grant_and_keep_execution_separate ... ok
+test shadow_ai::tests::indexed_classification_preserves_links_and_order ... ok
+test shadow_ai::tests::indexed_detail_references_are_bounded_and_validated ... ok
+test shadow_ai::tests::inventory_absence_and_defender_tags_are_independent ... ok
+test collector_auth::tests::connection_failure_is_retried ... ok
+test shadow_ai::tests::observation_window_refresh_is_not_an_evidence_change ... ok
+test shadow_ai::tests::parent_and_child_domain_matches_do_not_duplicate_observations ... ok
+test shadow_ai::tests::rejects_partial_invalid_and_out_of_window_evidence ... ok
+test shadow_ai::tests::report_encoding_negotiation_retains_plain_clients ... ok
+test shadow_ai::tests::selected_categories_include_new_apps_without_individual_ids ... ok
+test shadow_ai::tests::selection_covers_every_discovery_stream_for_an_app ... ok
+test shadow_ai::tests::sign_in_scope_matches_report_links_and_excludes_name_only_candidates ... ok
+test shadow_ai::tests::streamed_observations_preserve_full_report_and_failures ... ok
+test graph::hunting_tests::hunting_timeout_retries_identical_query_and_window ... ok
+test shadow_ai::tests::unknown_authentication_and_risk_stay_unknown ... ok
+test shadow_ai::tests::user_applications_include_only_resolved_user_evidence ... ok
+test shadow_dashboard::tests::reviewed_links_override_candidates_and_reset_without_editing_evidence ... ok
+test shadow_dashboard::tests::risk_svr_and_unique_users ... ok
+test shadow_dashboard::tests::unknown_conflicting_risk_and_ambiguous_names ... ok
+test shadow_detail_refs::tests::reference_index_paging_and_stale_generation ... ignored, requires disposable SAM_INCREMENTAL_TEST_DATABASE_URL
+test shadow_links::tests::explicit_review_and_reset_shapes ... ok
+test shadow_relationships::tests::reject_invalid_duplicates_and_nonempty_reset ... ok
+test shadow_relationships::tests::reviewed_links_override_but_preserve_candidates_and_missing_records ... ok
+test sharepoint::tests::library_match_requires_host_and_path_boundary ... ok
+test sharepoint::tests::reject_untrusted_urls_and_cross_query_pagination ... ok
+test sharepoint::tests::workbook_paths_preserve_encoded_names ... ok
+test software_inventory::tests::intune_releases_and_unknown_versions_are_distinct ... ok
+test software_inventory::tests::mac_without_intune_has_versions_paths_and_product_level_metadata ... ok
+test software_inventory::tests::same_product_id_retains_metadata_variants_and_exact_replays_collapse ... ok
+test sources::tests::access_preserves_different_event_denominators ... ok
+test sources::tests::duplicate_manifest_identifiers_are_rejected ... ok
+test sources::tests::expected_group_scope_note_is_not_a_failure ... ok
+test sources::tests::failures_are_separate_from_successful_zero_records ... ok
+test sources::tests::fingerprint_and_bom_are_checked_without_returning_records ... ok
+test sources::tests::incomplete_access_evidence_is_unknown_instead_of_zero ... ok
+test sources::tests::malformed_collection_does_not_become_an_empty_success ... ok
+test sources::tests::missing_provisioning_completion_does_not_fall_back_to_base_timestamp ... ok
+test sources::tests::provisioning_uses_enrichment_time_and_checks_actual_records ... ok
+test sources::tests::source_paths_cannot_escape_the_read_only_directory ... ok
+test sources::tests::symlinks_cannot_expose_files_outside_the_bundle ... ok
+test sources::tests::workbook_is_hashed_without_fabricating_an_ingestion_time ... ok
+test table_query::tests::validates_types_and_limits ... ok
+test technical::tests::reviewed_mapping_wins_and_people_are_unioned_across_apps ... ok
+test technical::tests::root_portfolio_code_reads_guid_keyed_collector_facts ... ok
+test tenants::dispatcher_tests::replicas_share_dispatcher_ownership_and_release_after_failure ... ignored, requires disposable PostgreSQL
+test tenants::tests::all_storage_is_explicit ... ok
+test tenants::tests::codes_and_quoted_values ... ok
+test tenants::tests::concurrent_collection_objects_and_shared_import_gate_are_scoped ... ok
+test tenants::tests::concurrent_tenant_storage_fixture ... ignored, requires isolated SAM_COLLECTOR_TEST_DATABASE_URL
+test tests::accepted_mapping_and_owner_need_values ... ok
+test tests::cannot_skip_retirement_review ... ok
+test tests::csv_disarms_formulas_and_quotes ... ok
+test tests::date_validation ... ok
+test tests::finding_cannot_close_without_review ... ok
+test tests::identity_and_csrf_fail_closed ... ok
+test workbook_rows::tests::columns_preserve_excel_coordinates ... ok
+test workbook_rows::tests::excel_dates_do_not_invent_timezone ... ok
+test workbook_rows::tests::scalar_values_and_unknown_remain_distinct ... ok
+test workbook_rows::tests::sparse_positions_cannot_allocate_an_unbounded_rectangle ... ok
+test jamf::tests::gateway_transport_pages_refreshes_and_preserves_environment_context ... ok
+test jamf::tests::gateway_transport_pages_refreshes_and_preserves_tenant_context ... ok
+test shadow_ai::tests::summary_payload_does_not_grow_with_detail_reference_lists ... ok
+test jamf::tests::transport_retries_transients_and_stops_on_denied_access ... ok
+test shadow_ai::tests::large_catalog_uses_exact_indexed_matches_without_duplicate_links ... ok
+test identity_logons::tests::hunting_reconciles_both_datasets_and_rejects_incomplete_reads ... ok
+test shadow_ai::tests::indexed_classification_large_catalog ... ok
+
+test result: ok. 295 passed; 0 failed; 53 ignored; 0 measured; 0 filtered out; finished in 40.01s
+

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/service/assets/object-details.js" defer></script>
+<script src="/service/assets/table-controls.js" defer></script><script src="/service/assets/tenant-context.js"></script>
+  <script src="/service/assets/shell.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#807b83">
+  <title>M365 comparison · Asset Intelligence · Datasite</title>
+  <link rel="stylesheet" href="/service/assets/styles.css">
+  <link rel="stylesheet" href="/service/assets/sources.css">
+  <script src="/service/assets/portal-links.js" defer></script>
+  <script src="/service/assets/insights-m365.js" defer></script>
+  <link rel="stylesheet" href="/service/assets/shell.css"><link rel="stylesheet" href="/service/assets/endpoints.css">
+</head>
+<body class="source-explorer-page insights-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Datasite Asset Intelligence home">datasite<span class="brand-dot">.</span></a>
+    <div class="product-name">Asset Intelligence</div>
+    <div class="header-actions"><span id="identity" class="identity">Connecting…</span><button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z"/></svg></button></div>
+  </header>
+  <div class="workspace">
+    <nav class="navigation" aria-label="Workspace">
+      <a class="nav-item" href="/">Portfolio workspace</a><a class="nav-item" href="/it">Entra ID</a><a class="nav-item" href="/service">Collection Service</a><a class="nav-item active" href="/insights" aria-current="page">Insights</a><span class="nav-end">CONNECTED EVIDENCE</span>
+    </nav>
+    <main id="main" tabindex="-1">
+      <nav class="insights-breadcrumbs" aria-label="Breadcrumb"><a href="/insights">Insights</a><span aria-hidden="true">/</span><span aria-current="page">M365 comparison</span></nav><nav class="insights-tabs" aria-label="Insights sections"><a href="/insights/dashboard" data-insights-permission="insights.read">Dashboard</a><a href="/insights/query" data-insights-permission="insights.read">Query</a><a href="/insights/m365" data-insights-permission="insights.read" aria-current="page">M365 comparison</a><a href="/insights/explorer" data-insights-permission="collection.read">Explorer</a></nav>
+      <section class="page-heading"><div><p class="eyebrow">RETAINED MICROSOFT 365 REPORTS</p><h1>M365 snapshot comparison</h1><p class="page-description">Compare what Microsoft reported at two collection times.</p></div><button id="m365-refresh" class="button button-quiet">Refresh captures</button></section>
+      <div class="dashboard-context"><label class="form-field">Report<select id="m365-report"></select></label><label class="form-field">Period<select id="m365-period"><option value="D7">D7</option><option value="D30">D30</option><option value="D90">D90</option><option value="D180">D180</option><option value="">All periods</option></select></label><label class="form-field">Metric<select id="m365-metric"></select></label></div>
+      <div class="dashboard-context"><label class="form-field">Baseline capture<select id="m365-baseline"></select></label><label class="form-field">Current capture<select id="m365-current"></select></label><button id="m365-more" class="button button-quiet" hidden>Load older captures</button></div>
+      <p>Retention: 30 recent daily D7 jobs plus 51 older Sunday morning jobs (America/Chicago). Initial D30/D90/D180 captures are kept separately. Partial captures remain protected.</p>
+      <p id="m365-status" role="status">Loading report catalog…</p><p id="m365-error" role="alert" class="notice error-notice" hidden></p>
+      <div id="m365-result" hidden>
+        <p id="m365-provenance"></p><p id="m365-warnings" class="notice"></p>
+        <div id="m365-summary" class="dashboard-widget-grid"></div>
+        <p id="m365-scope"></p>
+        <div class="heading-actions"><button id="m365-csv" class="button button-quiet" disabled>Export filtered CSV</button><button id="m365-pdf" class="button button-quiet" disabled>Report to PDF</button><span id="m365-export-status" role="status"></span></div>
+        <div class="table-scroll"><table id="m365-table"><caption>Metric values by report identity; — means unknown or not comparable</caption><thead><tr></tr></thead><tbody></tbody></table></div>
+        <div class="heading-actions"><button id="m365-prev" class="button button-quiet" disabled>Previous</button><span id="m365-page"></span><button id="m365-next" class="button button-quiet" disabled>Next</button></div>
+      </div>
+      <details><summary>Archive storage and retention</summary><p id="m365-storage-status">Loading measurements…</p><div class="table-scroll"><table><caption>Latest measured payload for each of D7, D30, D90 and D180</caption><thead><tr><th>Report</th><th>Initial capture, four periods</th><th>Daily D7 payload</th><th>30 daily + 51 older Sundays</th><th>365-day collection volume</th></tr></thead><tbody id="m365-storage"></tbody></table></div><p id="m365-storage-scope"></p></details>
+    </main></div></body></html>

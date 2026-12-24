@@ -1,0 +1,12 @@
+{
+  "Import-SoftwareAssetManagementInventory.ps1": "1ea93685747e9a8162c7c97fbd09193abe7ac4c4c9a3f9b9c648c250de8c0199",
+  "scripts/Convert-PortfolioQualityPlan.ps1": "771d4247ac54e0d34316f83ef5422c122f8fb79eb2c49d1df6802e900045938d",
+  "scripts/SamContractGrouping.ps1": "6de01493cf121e9f80da7c5a2e1c6ae697842d74839c7b0eecad9585df43bf18",
+  "scripts/portfolio_quality.py": "7cc721d52dae4271b51da42febba257e85bfb326fe3fe5ab09f6622cf0db5f94",
+  "scripts/portfolio-quality-rules.json": "96b0b29a538df03b744418717176cb0cb289a7b24dc825c622f6bbf0576c3e8b",
+  "scripts/portfolio-quality-report.html": "67283a68be6a6b49384465eac1cd336c791e7e520700c61419603c26093552d4",
+  "scripts/Run-PortfolioPortalQuality.py": "85787bca144cd754c98077005abfcd2d531be426ebce25e0f1fc82ff49ff8094",
+  "scripts/portfolio_schema.py": "f13e3b4a7e92c52ed78aaf34a31436fc9135dbeb18904d788090208334455289",
+  "scripts/portfolio-input-schema.json": "475380263e863967d2397d7f842c9f3d279bcae31c94bed90a2591717b9c1c04",
+  "scripts/Preview-PortfolioSchema.py": "29761af85ef73bba4ae7fe741a2203c868772a6a0e6660112421ca01e0dcb7f9"
+}

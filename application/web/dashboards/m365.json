@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "name": "M365 Usage & Adoption",
+  "description": "Teams collaboration, client reach, SharePoint activity and content storage from timestamped M365 captures.",
+  "source": "m365-adoption",
+  "options": {
+    "period": "D180"
+  },
+  "widgets": [
+    {
+      "id": "messaging",
+      "kind": "m365-section",
+      "title": "Messaging & collaboration",
+      "width": "full",
+      "field": "messaging"
+    },
+    {
+      "id": "adoption",
+      "kind": "m365-section",
+      "title": "People & adoption",
+      "width": "full",
+      "field": "adoption"
+    },
+    {
+      "id": "clients",
+      "kind": "m365-section",
+      "title": "Where people work",
+      "width": "full",
+      "field": "clients",
+      "chart_type": "horizontal"
+    },
+    {
+      "id": "sharepoint",
+      "kind": "m365-section",
+      "title": "SharePoint content & sharing",
+      "width": "full",
+      "field": "sharepoint"
+    },
+    {
+      "id": "storage",
+      "kind": "m365-section",
+      "title": "Content & storage footprint",
+      "width": "full",
+      "field": "storage"
+    },
+    {
+      "id": "availability",
+      "kind": "m365-section",
+      "title": "Integrations, automation & AI",
+      "width": "full",
+      "field": "availability"
+    },
+    {
+      "id": "trend",
+      "kind": "m365-section",
+      "title": "Latest usage by report period",
+      "width": "full",
+      "field": "trend",
+      "chart_type": "column"
+    },
+    {
+      "id": "provenance",
+      "kind": "m365-section",
+      "title": "How to read this",
+      "width": "full",
+      "field": "provenance"
+    }
+  ],
+  "theme": {
+    "preset": "datasite"
+  }
+}

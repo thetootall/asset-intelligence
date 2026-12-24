@@ -1,0 +1,1 @@
+Passed: all apply stages and secret writes stop before Azure CLI/kubectl without -Apply.

@@ -1,0 +1,38 @@
+PASS Administrator tabs, delegated access, lazy tenant loading, Add/Cancel/X/Escape, failed-save retention, pending-save guard, successful create and scoped polling
+PASS module groups, exact API contracts, configured viewer shortcut, existing policy loading and additive role selection
+PASS additive person/group defaults, existing policy selection, preview payload and invalidation
+PASS administrator preview/save grants write API contracts to viewer group with read dependencies
+PASS Database tab is lazy, deep-linkable and restricted to administrators
+PASS Collector Editor template is explicit and maintains its read dependency
+PASS self selection, additive user default, preserved grants, explicit replacement warning and preview invalidation
+PASS late preview responses cannot authorize stale drafts
+PASS Entra role cards use exact directory/object IDs, readable names, safe new tabs and no invented unresolved links
+✔ tests\administrator.test.mjs (922.606ms)
+PASS recovery UI: visible failure, retained progress, safe Entra link, resume request, completed deferred scope
+PASS collector UX: processing order, grey/blue/green and failure states, live counts, retained-vs-checked labels, locked options/play, completion unlock and empty selection
+PASS tenant collector routing, M365 selection, shared status and readiness gates
+PASS M365 contained record counts, unknown/zero/running retention, unavailable capability and evidence links
+PASS optional post-success enhancement selection, independent failure status, retry route and parent link
+PASS separate bottom SoA steps, real record/change counts, explicit failures and independent retry
+PASS collection readers cannot start or resume from the UI
+PASS Defender separate cards, app/day progress, visible errors, independent child retry and Entra device selection
+PASS clear all and scenario replacement, dependency preview, authority selection and no automatic collection
+PASS publication progress uses readable source names and durable saved counts
+PASS four active job cards, dependency navigation and unlocked concurrent source selection
+PASS source-specific history labels and previous-issue tooltip on unselected source
+PASS unchanged changes pages are reused; publication and filters refresh them
+PASS nightly schedule status, dependency labels and visible configuration failures
+PASS timestamps: durable progress advances on polling, enhancement has its own clock, waiting source retains completion date
+PASS nightly runtime, committed change totals, outcome colors and badge position
+PASS cancellation UI: exact inactive run, admin and tenant gates, reason, terminal history
+✔ tests\delta-recovery.test.mjs (509.2931ms)
+PASS scheduler preview invalidation, stale response protection, conflicts, retained drafts, explicit reload and deployment state
+✔ tests\scheduler-admin.test.mjs (298.6857ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 944.7684

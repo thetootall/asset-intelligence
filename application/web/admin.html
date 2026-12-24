@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/service/assets/object-details.js" defer></script>
+<script src="/service/assets/table-controls.js" defer></script><script src="/service/assets/tenant-context.js"></script>
+  <script src="/service/assets/shell.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#807b83">
+  <title>Collection Service · Asset Intelligence · Datasite</title>
+  <link rel="stylesheet" href="/service/assets/styles.css">
+  <link rel="stylesheet" href="/service/assets/dependencies.css">
+  <script src="/service/assets/collector-context.js" defer></script>
+  <script src="/service/assets/dependencies.js" defer></script>
+  <script src="/service/assets/admin.js" defer></script>
+  <script src="/service/assets/portal-links.js" defer></script>
+  <script src="/service/assets/delta.js" defer></script>
+  <script src="/service/assets/jira.js" defer></script>
+  <link rel="stylesheet" href="/service/assets/shell.css">
+  <link rel="stylesheet" href="/service/assets/ingestion-setup.css">
+  <script src="/service/assets/ingestion-setup.js" defer></script>
+  <script src="/service/assets/sharepoint-picker.js" defer></script>
+  <script src="/service/assets/portfolio-intake.js" defer></script>
+<script src="/service/assets/jamf.js" defer></script>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Datasite Asset Intelligence home">datasite<span class="brand-dot">.</span></a>
+    <div class="product-name">Asset Intelligence</div>
+    <div class="header-actions">
+      <span id="identity" class="identity">Connecting…</span>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2Z"/></svg></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <nav class="navigation" aria-label="Workspace">
+      <a class="nav-item" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Portfolio workspace</a>
+      <a class="nav-item active" href="/service" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg>Collection Service</a>
+      <a id="it-link" class="nav-item" href="/it"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M8 21h8M12 16v5"/></svg>Entra ID</a>
+      <span class="nav-end">APPLICATION GOVERNANCE</span>
+    </nav>
+    <main id="main" tabindex="-1">
+      <div id="read-only-banner" class="notice demo-notice" hidden>READ-ONLY MODE · Source settings and ingestion are disabled.</div>
+      <div id="load-error" class="notice error-notice" role="alert" hidden></div>
+      <section class="page-heading" aria-labelledby="page-title">
+        <div><p class="eyebrow">COLLECTION SERVICE</p><h1 id="page-title">Collection Service</h1></div>
+        <div class="heading-actions"><button id="refresh-status" type="button" class="button button-quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-2l2 3M4 16l2 3a7 7 0 0 0 12-2"/></svg>Refresh status</button></div>
+      </section>
+      <div id="action-feedback" class="notice admin-feedback" role="status" aria-live="polite" hidden></div>
+      <div class="collector-toolbar">
+<div class="service-tabs" role="tablist" aria-label="Collection Service sections"><button id="service-tab-collection" role="tab" aria-controls="service-panel-collection" aria-selected="true" tabindex="0" data-service-tab="collection" type="button">Collection</button><button id="service-tab-changes" role="tab" aria-controls="service-panel-changes" aria-selected="false" tabindex="-1" data-service-tab="changes" type="button">Changes</button><button id="service-tab-sources" role="tab" aria-controls="service-panel-sources" aria-selected="false" tabindex="-1" data-service-tab="sources" type="button">Sources</button><button id="service-tab-dependencies" role="tab" aria-controls="service-panel-dependencies" aria-selected="false" tabindex="-1" data-service-tab="dependencies" type="button">Dependency map</button><button id="service-tab-setup" role="tab" aria-controls="service-panel-setup" aria-selected="false" tabindex="-1" data-service-tab="setup" type="button">Setup & imports</button></div>
+        <div class="collector-tenant-controls"><label class="filter-select"><span class="sr-only">Collector tenant</span><select id="collector-tenant" aria-label="Collector tenant"><option value="DSUS">Datasite · DSUS</option></select></label><button id="collector-status" class="collector-status is-idle" type="button" aria-label="Collector idle. View status and run history" aria-expanded="false" aria-controls="collector-status-panel"><span class="collector-status-light" aria-hidden="true"></span><span id="collector-status-label" class="sr-only">Idle</span></button></div>
+        <div id="collector-status-panel" class="collector-status-panel" role="dialog" aria-labelledby="collector-status-title" tabindex="-1" hidden><div class="collector-status-heading"><h2 id="collector-status-title">Collection status</h2><button id="collector-status-close" class="icon-button" type="button" aria-label="Close collection status">×</button></div><p id="collector-status-message" role="status"></p><p id="collector-readiness"></p><div class="heading-actions"><button id="collector-test" class="button button-quiet" type="button" hidden>Test connectivity</button><button id="collector-initial" class="button button-primary" type="button" hidden>Start initial collection</button></div><div id="collector-run-history"></div></div>
+      </div>
+<div id="service-run-context" class="service-run-context"><label class="form-field">Selected collection run<select id="delta-runs" aria-label="Collection run"></select></label><button id="delta-previous-changes" type="button" class="button button-quiet" hidden>View previous run with changes</button></div>
+      <div id="admin-content" aria-busy="true" hidden>
+<div id="service-panel-collection" class="service-panel" role="tabpanel" aria-labelledby="service-tab-collection" tabindex="0">      <section class="card delta-console" aria-label="Collection jobs">
+        <p id="delta-availability" class="notice" hidden></p>
+        <div class="service-shaping">
+          <div id="delta-active-jobs" class="delta-active-jobs" aria-label="Active collection jobs" aria-live="polite" hidden></div>
+          <details id="delta-nightly" hidden></details>
+          <div id="delta-controls" class="delta-controls">
+            <details id="delta-source-picker"><summary>Sources to collect</summary><fieldset id="delta-source-fieldset"><legend class="sr-only">Sources to collect</legend>
+              <div class="delta-selection-tools">
+                <button id="delta-clear" type="button" class="button button-quiet">Clear all</button>
+                <div id="delta-scenario-picker" class="delta-scenario-picker">
+                  <button id="delta-scenario-toggle" type="button" class="button button-quiet" aria-label="Run scenarios" title="Run scenarios" aria-expanded="false" aria-controls="delta-scenarios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 12-12 4 4L8 24M13 11l4 4M5 3v4M3 5h4M17 1v4M15 3h4M21 18v4M19 20h4" transform="translate(0 -2)"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+                  <div id="delta-scenarios" class="delta-scenarios" aria-label="Choose collection scenario" hidden></div>
+                </div>
+              </div>
+              <div id="delta-sources" class="delta-source-options"></div>
+            </fieldset></details>
+            <button id="delta-start" class="button button-primary delta-play" type="button" aria-label="Start live delta sync" title="Start live delta sync" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg></button>
+          </div>
+          <p id="delta-feedback" role="status" aria-live="polite" hidden></p><p id="delta-plan" class="small-label" aria-live="polite" hidden></p>
+          <ol id="delta-source-summary" class="delta-source-summary" aria-label="Sources in processing order"></ol>
+          <ol id="delta-stage-track" class="delta-stage-track" aria-label="Collection stages"></ol>
+          <progress id="delta-progress-bar" max="1" value="0" aria-label="Current stage progress" hidden></progress>
+          <p id="delta-outcome" class="delta-outcome" role="status" aria-live="polite"></p>
+          <p id="delta-progress" role="status" aria-live="polite">No run selected.</p><button id="delta-retry" class="button button-quiet" type="button" hidden>Resume unfinished run</button>
+          <section id="delta-recovery" aria-label="Collection recovery details" hidden></section>
+          <details><summary>Stage events</summary><ol id="delta-events"></ol></details>
+          <div class="heading-actions"><button type="button" class="button button-quiet" data-service-tab="changes">View this run’s changes</button></div>
+        </div>
+      </section>
+</div>
+<div id="service-panel-changes" class="service-panel" role="tabpanel" aria-labelledby="service-tab-changes" tabindex="0" hidden><section class="card delta-console"><div class="service-shaping">          <h2>Changes in the selected run</h2><p id="delta-changes-context" class="small-label"></p><p id="delta-counts"></p>
+          <form id="delta-filter" class="delta-filter"><label>Source<select id="delta-source-filter"><option value="">All sources</option></select></label><label>Change<select id="delta-kind-filter"><option value="">All changes</option><option>Added</option><option>Changed</option><option>Removed</option></select></label><label>Search<input id="delta-search" type="search" maxlength="500" placeholder="Object name or GUID"></label><button type="submit" class="button button-quiet">Filter changes</button></form>
+          <p id="delta-change-note" class="small-label"></p>
+          <div class="table-scroll"><table data-table-manual><thead><tr><th>Source</th><th>Change</th><th>Object</th><th>Field differences</th></tr></thead><tbody id="delta-changes"></tbody></table></div>
+          <div class="heading-actions"><button id="delta-first" class="button button-quiet" type="button">First page</button><button id="delta-next" class="button button-quiet" type="button" disabled>Next 100</button></div>
+</div></section></div>
+<div id="service-panel-sources" class="service-panel" role="tabpanel" aria-labelledby="service-tab-sources" tabindex="0" hidden>      <section id="admin-metrics" class="metrics" aria-label="Source and portfolio overview"><div class="loading-card">Loading collection service…</div></section>        <section class="card" aria-labelledby="coverage-title">
+          <div class="card-heading"><div><h2 id="coverage-title">Collected evidence</h2><p class="card-description">Counts from the latest successfully ingested source evidence. Unknown values are shown as —.</p></div><span id="snapshot-count" class="small-label"></span></div>
+          <div id="evidence-stats" class="admin-evidence-stats"></div>
+        </section>        <section class="card" aria-labelledby="connections-title">
+          <div class="card-heading"><div><h2 id="connections-title">Source connections</h2><p class="card-description">Open a source or record count to filter its raw data and export CSV.</p></div><div id="source-health-summary" class="admin-health-summary"></div></div>
+          <div class="table-scroll admin-source-scroll" tabindex="0" role="region" aria-label="Source connection health"><table class="admin-source-table" data-table-manual><thead><tr><th scope="col">Source</th><th scope="col">Health</th><th scope="col">Records</th><th scope="col">Source collected / updated</th><th scope="col">Last successful ingestion</th><th scope="col"><span class="sr-only">Source details</span></th></tr></thead><tbody id="source-rows"></tbody></table></div>
+          <div id="source-empty" class="empty-state" hidden><h2>No source connections</h2><p>Configure the server staging directory to connect the collector exports.</p></div>
+          <div class="table-footer"><span id="source-count"></span><span>Expand a source for evidence, collection warnings, and settings.</span></div>
+        </section></div>
+<div id="service-panel-dependencies" class="service-panel" role="tabpanel" aria-labelledby="service-tab-dependencies" tabindex="0" hidden>        <section class="card dependency-card" aria-labelledby="dependency-title">
+          <div class="card-heading"><div><p class="eyebrow">CONNECTED DATA</p><h2 id="dependency-title">Source dependency map</h2><p class="card-description">Follow Entra objects through collected evidence into your management workspaces.</p></div><div class="dependency-heading-actions"><button id="dependency-refresh" type="button" class="button button-quiet">Refresh map</button><a id="dependency-explorer" class="button button-quiet" href="/service/sources" target="_blank" rel="noopener noreferrer">Explore raw data ↗</a></div></div>
+          <div class="dependency-staging"><span id="collection-title" class="dependency-mode">Collector exports</span><div id="staging-status" class="admin-staging-status"></div></div>
+          <p id="dependency-load-indicator" class="dependency-load-indicator">Loading source dependencies…</p><div id="dependency-error" class="dependency-error" role="alert" hidden></div>
+          <div id="dependency-empty" class="dependency-empty" hidden></div>
+          <div id="dependency-visual" class="dependency-visual"><div class="dependency-columns" aria-hidden="true"><span>Entra &amp; business inputs</span><span>Collected source evidence</span><span>Management workspaces</span></div><div id="dependency-canvas" class="dependency-canvas" role="group" aria-label="Interactive source dependency map"></div></div>
+          <details id="dependency-list" class="dependency-list"><summary>View all dependencies as a list</summary><div id="dependency-list-content" class="dependency-list-content"></div></details>
+          <div id="dependency-selection" class="dependency-selection"><div id="dependency-selection-copy" class="dependency-selection-copy" aria-live="polite"></div><div id="dependency-selection-actions" class="dependency-selection-actions"></div></div>
+
+        </section></div>
+<div id="service-panel-setup" class="service-panel" role="tabpanel" aria-labelledby="service-tab-setup" tabindex="0" hidden>
+<section id="ingestion-setups" class="card" aria-labelledby="setup-title">
+ <div class="card-heading"><div><h2 id="setup-title">Ingestion setup</h2><p class="card-description">Source settings, observed AKS schedules and accepted evidence for the selected tenant.</p></div><div class="setup-actions"><button id="setup-add" class="button button-primary" type="button" disabled>+ Add source</button><button id="setup-refresh" class="button button-quiet" type="button">Refresh setup</button></div></div>
+ <div class="ingestion-setup-body"><p id="setup-message" role="status" aria-live="polite"></p><p id="setup-observed" class="small-label">Loading setup…</p><div class="table-scroll"><table data-table-manual><thead><tr><th>Source</th><th>Ingestion setup</th><th>Last sync</th><th>Next sync</th><th>Records</th><th>Settings</th></tr></thead><tbody></tbody></table></div></div>
+</section>
+<div id="setup-source-panels" hidden>
+<section id="portfolio-intake" class="card" aria-labelledby="portfolio-intake-title" hidden>
+ <div class="card-heading"><div><h2 id="portfolio-intake-title">Portfolio workbook quality</h2><p class="card-description">Choose an XLSX in SharePoint, validate its shaping, then review corrections and blockers before importing.</p></div></div>
+ <div class="ingestion-setup-body">
+ <div class="setup-actions"><button id="sharepoint-connect" class="button button-quiet" type="button" disabled>Connect SharePoint</button><button id="portfolio-reload-workbook" class="button button-quiet" type="button" disabled>Reload saved workbook</button><button id="sharepoint-browse" class="button button-quiet" type="button" disabled>Browse workbook</button><button id="sharepoint-check" class="button button-quiet" type="button">Check connection setup</button></div>
+ <p id="sharepoint-connection-message" role="status" aria-live="polite">Checking SharePoint connection setup…</p>
+ <p id="portfolio-selected-file">No workbook selected. SharePoint uses your signed-in account's access.</p>
+ <div class="setup-grid"><label>Worksheet<input id="portfolio-sheet" value="Inventory" maxlength="100"></label><label>Date order<select id="portfolio-date-order"><option value="">Preserve ambiguous dates for review</option><option value="MDY">Month / day / year</option><option value="DMY">Day / month / year</option></select></label></div>
+ <label class="setup-check"><input id="portfolio-group-contracts" type="checkbox" checked>One portfolio asset per application / business unit, with separate contract entries</label>
+ <label class="setup-check"><input id="portfolio-skip-blocked" type="checkbox">Skip unresolved conflict rows</label>
+ <p>New application / business-unit identities are included automatically. Rules and reviewed corrections run first; skipping excludes only unresolved conflicts. Related contract rows stay together. Skipped rows remain in the quality report.</p>
+ <p id="portfolio-schema-status" role="status"></p>
+ <div class="setup-actions"><button id="portfolio-save-settings" class="button button-quiet" type="button">Save input settings</button><button id="portfolio-reload-settings" class="button button-quiet" type="button">Reload saved settings</button><button id="portfolio-manage-schema" class="button button-quiet" type="button">Workbook schema</button><button id="portfolio-manage-rules" class="button button-quiet" type="button">Rules &amp; policies</button></div>
+ <p id="portfolio-settings-status" role="status" aria-live="polite">Loading saved workbook and rules…</p><p id="portfolio-rules-status"></p>
+ <details><summary>Reviewed corrections &amp; currency policy</summary><p>Uploaded files are saved with these source settings. Corrections and currency policies stay bound to their workbook hash; changed workbooks require reviewed updates. Blank amounts remain blank.</p><div class="setup-grid"><label>Reviewed corrections JSON<input id="portfolio-overrides" type="file" accept=".json,application/json"></label><label>Currency policy JSON<input id="portfolio-currency" type="file" accept=".json,application/json"></label></div><p id="portfolio-policy-status"></p></details>
+ <div class="setup-actions"><button id="portfolio-assess" class="button button-primary" type="button" disabled>Validate shaping</button></div>
+ <p id="portfolio-quality-message" role="status" aria-live="polite"></p>
+ <label class="setup-field">Recent assessments<select id="portfolio-assessment-history"><option value="">Choose an assessment</option></select></label><div id="portfolio-quality-result"></div>
+ </div>
+</section>
+<details class="card setup-history" id="setup-contract-details"><summary>Collection contracts and shaping details</summary><p id="collector-config"></p><div id="collector-shaping"></div>        <section class="card" aria-labelledby="service-contract-title">
+          <div class="card-heading"><div><h2 id="service-contract-title">Collection contracts and table ownership</h2><p class="card-description">Initial seed imports and on-demand live collection have separate controls and status.</p></div></div>
+          <p class="service-shaping">Required live workflow: enumerate GUIDs → compare retained inventory → hydrate new or changed objects → stage JSONL → validate shape and dependencies → commit rows and checkpoint together. A failed stage must stop promotion.</p>
+          <div id="service-ownership" class="service-ownership"></div>
+          <details class="service-contracts"><summary>Source endpoints and shaping contracts</summary><div id="service-endpoints"></div></details>
+        </section></details>        <details id="legacy-imports" class="card legacy-imports">
+          <summary>Initial seed and legacy imports</summary>
+          <div class="service-shaping"><p>For initial setup and recovery of sources that have not moved to live collection. Each source retains its own reported facts and provenance.</p>
+          <p>The portfolio is governed through business review and accountable decisions. Source collection supplies supporting evidence; it does not decide which conflicting source claim becomes the managed record.</p>
+          <button id="ingest-all" type="button" class="button button-primary" data-mutation disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Import initial source evidence</button></div>
+          <div class="card-heading"><div><h2>Platform updates</h2><p class="card-description">Initial portfolio and IT snapshots preserve existing management decisions. Resolve source differences through the portfolio governance workflow.</p></div></div><div class="dependency-import-actions"><div><button id="import-portfolio" type="button" class="button button-quiet" data-mutation disabled>Import portfolio snapshot</button><div class="dependency-import-copy"><p id="last-portfolio-import"></p><details><summary>Import details</summary><p id="portfolio-import-note"></p></details></div></div><div><button id="import-it" class="button button-quiet" type="button" data-mutation disabled>Import IT landscape</button><div class="dependency-import-copy"><p id="it-import-status"></p><details><summary>Import details</summary><p id="it-import-note"></p></details><a href="/it">Open Entra ID →</a></div></div></div>
+        </details>
+        </div>
+        <details id="setup-history" class="card setup-history"><summary>Recent ingestion attempts</summary><section aria-labelledby="history-title">
+          <div class="card-heading"><div><h2 id="history-title">Recent ingestion attempts</h2><p class="card-description">Recent source ingestions and portfolio imports, including failed attempts.</p></div><span id="run-status" class="pill"></span></div>
+          <div id="run-table-wrap" class="table-scroll" tabindex="0" role="region" aria-label="Ingestion run history"><table class="admin-history-table"><thead><tr><th scope="col">Source / operation</th><th scope="col">Status</th><th scope="col">Started</th><th scope="col">Completed</th><th scope="col">Records</th><th scope="col">Initiated by</th><th scope="col">Result</th></tr></thead><tbody id="run-rows"></tbody></table></div>
+          <div id="run-empty" class="empty-state" hidden><h2>No ingestion runs yet</h2><p>Ingest enabled sources to record their current evidence and start a run history.</p></div>
+          <div class="table-footer"><span id="run-count"></span><span>Times are displayed in your local time zone.</span></div>
+        </section></details></div>
+      </div>
+      <footer class="workspace-footer"><span id="status-checked">Status not yet checked</span><span>Refreshes every minute · every 3 seconds during ingestion.</span></footer>
+    </main>
+  </div>
+</body>
+</html>
+
