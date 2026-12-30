@@ -417,7 +417,7 @@
     "kubernetes/nginx.conf.template": "47cecd545b53ef5c14a3b8034c5a25137e18ee91ab94cbe0f2f5b718a16dc22e",
     "MCP-Setup-Analytics-API.md": "76219979d3fa9884f34c98ce4a034e822af73a06cd47b70e2c49143450048a0f",
     "OPTIMIZATIONS-AND-REPORTING.md": "73db3d4658c6232ca0396dcab9626c7d5e4e8b0b5e59a9864ec5a32091000eb4",
-    "README.md": "06d95180daa59840e3ee6bf0f6fc4ad6bfde59a0446bb99fb54236f74516aab4",
+    "README.md": "1b91bc1fc5a32c00f68754f8164d2b355d40cb6d4a1145e8d2dc6d7da1bceb4e",
     "RELEASE-NOTES-v2.md": "fe690428b16f92782739e6298a87713d5d3aafcf4fde7bb0811e55cd62f784dd",
     "RELEASE-NOTES-v3.md": "bffc7298f479b2fef48d7f27476f67c0435c7928d796ab7395e0329cb62162fa",
     "scripts/Build-RecipientImage.ps1": "c9bd7c1c294a75fc5abe3883dcfa19ab8889fe4f71dcdaf786fb4e980ff27fa0",

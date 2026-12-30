@@ -1,70 +1,103 @@
-<<<<<<< HEAD
-# Collector recipient deployment package
+# Asset Intelligence
 
-> **Package v3 — December 17, 2026:** Source 3bcb999, migrations through 0087, Scheduler administration, collection-window controls, guarded cancellation, Group Activity reporting and coordinated two-replica web/controller availability. Database edition remains recipient-v1. See [VALIDATION.md](VALIDATION.md). **Not deployed.**
+Asset Intelligence collects Microsoft 365, Entra ID, Defender and device-management data into PostgreSQL, keeps the history, and serves it through a web interface, reports and an MCP endpoint that AI assistants can query.
 
-Updated December 17, 2026 · Package v3 · Edition `recipient-v1` · **Not deployed**
+This repository is a deployment package for installing it in your own Azure tenant. It holds the application source, Azure and Entra Bicep templates, a Kubernetes renderer, database bootstrap, build scripts and local tests. It also holds the slides from the *From Portals to Powertools* session at the MN M365 Fall Workshop Day 2026.
 
-This package brings the existing Collector and Administration management interface into a separate Azure tenant. It contains the application source, Azure Bicep, Entra Bicep, browser gateway, Kubernetes renderer, database bootstrap, build scripts and verification tests. It preserves the full application and its existing navigation rather than replacing it with a deployment wizard.
+> **Status: package v3 (December 17, 2026), tested locally only.** It has not been deployed to Azure or tested against a live tenant. Read [VALIDATION.md](VALIDATION.md) for what was and was not tested.
 
-The source is pinned to `3bcb99904730ffc410b5954ddd6d01c308db07fc`. The recipient edition deliberately has a separate database migration lineage. **Use a new database; never point this package at the original installation.**
+Some documents and scripts call the application "the Collector" or `software-asset-manager`. Those names all refer to this project.
 
-## Included scope
+## Presentations
 
-| Area | Included implementation |
+| Deck | About |
 |---|---|
-| Collector | Collection, Changes, Sources, Dependency map, Setup & imports; existing controller APIs and job launcher |
-| Administration | Permission Manager, Request Activity, API Contracts, Tenant Workspaces, MCP Access, Database, Scheduler; existing APIs and authorization |
-| Browser | TLS nginx gateway, single-tenant OAuth2 Proxy sign-in, application roles, authenticated group resolver, separate native MCP bearer route |
-| Azure | AKS, ACR, private PostgreSQL, three AKS nodes by default, VNet/subnets/DNS, public gateway IP, two Key Vaults with private endpoints, CSI storage integration |
-| Identity | Browser, collector-worker, browser-directory resolver and MCP resource registrations; optional named MCP client registrations; enterprise applications, access groups, role assignments, consent and workload federation |
-| Managed identities | AKS control plane, kubelet, runtime vault reader and isolated database bootstrap reader |
-| Database | Recipient edition marker, runtime login/schema permissions, all 87 migrations, explicit migration gate, no original organization seed records |
-| Packaging | 388 hashed application files, repeatable source preparation, local container build helper, reviewed permission profiles and deterministic manifests |
+| [From Portals to Powertools workshop](_docs/MN365-Portals-to-Powertools-Workshop-v2.pptx) | Accelerating Microsoft 365 administration with AI, Microsoft Graph, PowerShell and GitOps |
+| [Collector platform end to end](_docs/Collector-Platform-End-to-End.pptx) | Companion deck for the platform in this repository |
 
-Azure Files CSI provisions the backing file storage when the two persistent claims are applied. The application keeps its existing fixed namespace and worker resource names; use one instance per dedicated cluster.
+Both files are protected with a Microsoft Purview sensitivity label. Download them and open them in PowerPoint, signed in with an account that has been granted access. GitHub and other viewers cannot preview them.
 
-## Start here — local only
+## What it does
 
-For the December 17 source review, start with [Current architecture and MCP capabilities](CURRENT-ARCHITECTURE-AND-MCP.md) and [v3 release notes](RELEASE-NOTES-v3.md). They record the shipped architecture and remaining recipient acceptance checks.
+- **Collects** from Microsoft Graph, Defender and Exchange, with optional Jamf and Jira connectors. Interrupted jobs resume from saved checkpoints.
+- **Keeps history.** Accepted data is stored with its source, collection window and coverage, so a gap is reported as a gap and not as zero.
+- **Reports** on Microsoft 365 adoption, identity activity, group activity, devices and source dependencies.
+- **Controls access** with Entra sign-in, application roles and per-feature permissions.
+- **Serves AI clients** through a native MCP endpoint that uses the signed-in user's permissions. It is disabled until an administrator enables it.
 
-For the Analytics API handoff, use [MCP setup — Analytics API](MCP-Setup-Analytics-API.md). It separates the registration, token, client and access-policy setup, including the native MCP group-claim/role mapping now emitted by Entra Bicep and the renderer.
+## How it fits together
 
-PowerShell 7, Python 3.11+, Bicep CLI with Microsoft Graph extension support, and Docker with Linux containers are required for local validation/build. Run from this directory:
+| Component | Role |
+|---|---|
+| Web and API service | Browser interface, reports, MCP endpoint and permission checks |
+| Collection service | Schedules work and launches collection jobs |
+| Worker jobs | Read from each provider, validate the results and publish them |
+| PostgreSQL | Stores collected data, history, job state, permissions and audit records |
+| Azure platform | AKS, Container Registry, private networking and two Key Vaults |
+| Browser gateway | nginx with TLS, plus OAuth2 Proxy for Entra sign-in |
+
+The application is written in Rust with a plain HTML and JavaScript front end. See [current architecture and MCP capabilities](CURRENT-ARCHITECTURE-AND-MCP.md) for details.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `application/` | Application source, web interface, 87 database migrations and Dockerfile |
+| `bicep/` | Azure infrastructure and Entra app registrations |
+| `kubernetes/`, `gateway/` | Gateway configuration and the group resolver |
+| `bootstrap/` | First-time database setup |
+| `config/` | Example configuration, permission profiles and source lock |
+| `scripts/` | Build, render, verify and deploy commands |
+| `tests/`, `verification/` | Package tests and recorded results |
+| `collateral/` | Connector engine illustration and presenter notes |
+| `_docs/` | Presentation decks |
+
+## Try it locally
+
+You need PowerShell 7, Python 3.11 or later, the Bicep CLI with Microsoft Graph extension support, and Docker running Linux containers. From the repository root:
 
 ```powershell
+# Compile the templates and run the package tests
 ./scripts/Invoke-Deployment.ps1
-python scripts/verify_source.py --source application
+
+# Confirm nothing deploys without an explicit -Apply
 ./tests/Test-DeploymentGuards.ps1
+
+# Check the application source against its manifest
+python scripts/verify_source.py --source application
+
+# Render the example Kubernetes manifests, for review only
 python scripts/render.py --config config/example.json --output build/example --example
+
+# Build the container image locally
 ./scripts/Build-RecipientImage.ps1
 ```
 
-The default entry point compiles templates and runs package tests. The image helper builds locally. Neither pushes an image nor deploys resources. Initial Bicep compilation may download its public Graph extension; Docker builds download public dependencies.
+None of these commands deploys resources or pushes an image. The example configuration is deliberately rejected for a real installation.
 
-The example config deliberately cannot pass deployment validation. The generated example JSON is for review only.
+> **Known issue with Git clones:** `verify_source.py` currently fails with `Source manifest mismatch` on a fresh clone, and so does any step that runs it. Git normalized line endings in some files when they were committed, but the manifest records hashes of the original bytes.
 
-For a future installation, follow [DEPLOYMENT.md](DEPLOYMENT.md). Review [IDENTITY-AND-PERMISSIONS.md](IDENTITY-AND-PERMISSIONS.md), [SOURCE-EDITION.md](SOURCE-EDITION.md), and [VALIDATION.md](VALIDATION.md) first. The manifest and image are inputs to deployment, not proof of live Azure acceptance.
+## Deploy to Azure
 
-## Boundaries
+Follow [DEPLOYMENT.md](DEPLOYMENT.md), then complete [ACCEPTANCE.md](ACCEPTANCE.md) before turning on collection. Before you start:
 
-- No live Azure/Entra changes, image pushes, collector runs or production changes were made while building this package.
-- Automatic nightly collection stays disabled. Existing on-demand scenarios, source ownership, prerequisite waits, checkpoints and explicit recovery remain in the application.
-- Root `DSUS` remains an internal compatibility code. Its display name is configurable; organization-specific root custom attributes are disabled in this build.
-- New workspaces and optional Jamf/Jira/Exchange integrations still require their own recipient configuration. Retaining every tab does not invent credentials, licenses or accepted source data.
-- MCP starts disabled in application policy. Real client redirects, recipient users, accepted Entra evidence and feature access must be verified before activation.
-- Bicep installs infrastructure; it does not establish production readiness, prove a restore, configure every third-party integration or deploy a new browser-based Azure wizard.
+- **Use a new database.** This edition (`recipient-v1`) has its own migration history and cannot upgrade or share a database with another installation.
+- **Check the cost.** The defaults include three AKS nodes and a PostgreSQL server.
+- **Line up permissions.** You need rights to create Azure resources and role assignments, plus an Entra administrator who can grant application consent.
+- **Expect to configure integrations.** Jamf, Jira and Exchange need their own credentials and licenses.
+- **Collection starts off.** Nightly collection stays disabled until you enable it.
+- **It is not fully highly available.** The web and collection services run two replicas each. The gateway, sign-in proxy and group resolver run one, and the default database has no standby.
 
+## Documentation
 
-## Connector-engine collateral
-
-[Exploded engine illustration](collateral/EUX-5334-engine-exploded.png) and [presenter notes](collateral/README.md) are included in this package. The original image is preserved; its draft-PR banner is historical artwork, not this package's deployment status.
-
-## Collector and reporting optimization update
-
-Read [OPTIMIZATIONS-AND-REPORTING.md](OPTIMIZATIONS-AND-REPORTING.md) for the versioned scheduler, gap-filling windows, bounded Endpoint cutover, identity proof retries, frozen Graph relationships and Group Activity evidence rules. Config schemaVersion 3 requires nodeCount (minimum 3); two replicas per web/controller role use strict node separation, rolling updates and disruption budgets. Gateway, OAuth and resolver remain single replicas; this is not end-to-end HA.
-
-The existing administration experience now has seven tabs including Scheduler, for twelve management tabs in total. Both deployment and saved scheduler switches must permit execution; the package keeps NIGHTLY_COLLECTION_ENABLED=false.
-=======
-# asset-intelligence
->>>>>>> 8f86e44fe51690a8226008ca372c5c050a884b96a98972096c62040f814dfbfa
+| Document | Use it for |
+|---|---|
+| [Deployment runbook](DEPLOYMENT.md) | Installing in an Azure tenant |
+| [Acceptance checklist](ACCEPTANCE.md) | Checks to complete after deployment |
+| [Identity and permissions](IDENTITY-AND-PERMISSIONS.md) | App registrations, roles and consent |
+| [Architecture and MCP capabilities](CURRENT-ARCHITECTURE-AND-MCP.md) | Components, collection behavior and MCP tools |
+| [MCP setup for the Analytics API](MCP-Setup-Analytics-API.md) | Connecting an MCP client |
+| [Optimizations and reporting](OPTIMIZATIONS-AND-REPORTING.md) | Scheduling, collection windows and Group Activity |
+| [Source edition](SOURCE-EDITION.md) | How the bundled source was prepared |
+| [Validation results](VALIDATION.md) | Local test results and their limits |
+| Release notes: [v3](RELEASE-NOTES-v3.md), [v2](RELEASE-NOTES-v2.md) | Changes by version |
