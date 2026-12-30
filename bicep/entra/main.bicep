@@ -1,6 +1,12 @@
 extension microsoftGraphV1
 targetScope = 'resourceGroup'
+@description('Same short prefix as the Azure stage. It forms the permanent unique name of each app and group.')
 param prefix string
+@description('Your name for the application. It appears on Entra apps, groups and consent screens.')
+@minLength(1)
+@maxLength(40)
+param applicationName string = 'Collector'
+@description('Public hostname for sign-in and MCP, under a domain verified in this tenant.')
 param hostname string
 param oidcIssuer string
 @minLength(1)
@@ -18,7 +24,7 @@ var roleNames = ['admin', 'editor', 'viewer']
 var roleIds = [for role in roleNames: guid(tenant().tenantId, prefix, 'browser', role)]
 resource groups 'Microsoft.Graph/groups@v1.0' = [for (role, i) in roleNames: {
   uniqueName: '${prefix}-collector-${role}'
-  displayName: '${prefix} Collector ${role}'
+  displayName: '${prefix} ${applicationName} ${role}'
   mailEnabled: false
   mailNickname: '${prefix}-collector-${role}'
   securityEnabled: true
@@ -27,7 +33,7 @@ resource groups 'Microsoft.Graph/groups@v1.0' = [for (role, i) in roleNames: {
 }]
 resource browser 'Microsoft.Graph/applications@v1.0' = {
   uniqueName: '${prefix}-collector-browser'
-  displayName: '${prefix} Collector browser'
+  displayName: '${prefix} ${applicationName} browser'
   signInAudience: 'AzureADMyOrg'
   owners: { relationships: ownerObjectIds }
   api: { requestedAccessTokenVersion: 2 }
@@ -35,8 +41,8 @@ resource browser 'Microsoft.Graph/applications@v1.0' = {
   appRoles: [for (role, i) in roleNames: {
     id: roleIds[i]
     allowedMemberTypes: ['User']
-    displayName: 'Collector ${role}'
-    description: 'Access the collector as ${role}'
+    displayName: '${applicationName} ${role}'
+    description: 'Access ${applicationName} as ${role}'
     value: 'collector.${role}'
     isEnabled: true
   }]
@@ -52,7 +58,7 @@ resource browserAssignments 'Microsoft.Graph/appRoleAssignedTo@v1.0' = [for (rol
 }]
 resource collector 'Microsoft.Graph/applications@v1.0' = {
   uniqueName: '${prefix}-collector-worker'
-  displayName: '${prefix} Collector worker'
+  displayName: '${prefix} ${applicationName} worker'
   signInAudience: 'AzureADMyOrg'
   owners: { relationships: ownerObjectIds }
   requiredResourceAccess: [for api in collectionApis: {
@@ -71,7 +77,7 @@ var graphApi = first(filter(collectionApis, api => api.appId == '00000003-0000-0
 var resolverRoles = filter(graphApi.roles, role => contains(['User.Read.All','GroupMember.Read.All'], role.value))
 resource resolver 'Microsoft.Graph/applications@v1.0' = {
   uniqueName: '${prefix}-collector-browser-directory'
-  displayName: '${prefix} Collector browser directory'
+  displayName: '${prefix} ${applicationName} browser directory'
   signInAudience: 'AzureADMyOrg'
   owners: { relationships: ownerObjectIds }
   requiredResourceAccess: [{
@@ -100,7 +106,7 @@ resource collectorGrants 'Microsoft.Graph/appRoleAssignedTo@v1.0' = [for grant i
 var mcpScopeId = guid(tenant().tenantId, prefix, 'mcp.read')
 resource mcp 'Microsoft.Graph/applications@v1.0' = {
   uniqueName: '${prefix}-collector-mcp'
-  displayName: '${prefix} Collector MCP'
+  displayName: '${prefix} ${applicationName} MCP'
   signInAudience: 'AzureADMyOrg'
   // Native MCP reads security-group object IDs from this resource's access token.
   // Browser role claims are separate; group-overage tokens still require acceptance testing.
@@ -115,7 +121,7 @@ resource mcp 'Microsoft.Graph/applications@v1.0' = {
       value: 'mcp.read'
       type: 'Admin'
       isEnabled: true
-      adminConsentDisplayName: 'Use Collector MCP'
+      adminConsentDisplayName: 'Use ${applicationName} MCP'
       adminConsentDescription: 'Use MCP with the signed-in user and existing application permissions.'
     }]
   }

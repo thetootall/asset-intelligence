@@ -1,8 +1,24 @@
 targetScope = 'resourceGroup'
 
+@description('Optional names for resources that must follow your naming standard. Omitted entries are built from prefix.')
+type resourceNamesType = {
+  virtualNetwork: string?
+  publicIp: string?
+  aksCluster: string?
+  @description('Globally unique. 5-50 lowercase letters or digits.')
+  containerRegistry: string?
+  @description('Globally unique. 3-63 lowercase letters, digits or hyphens.')
+  databaseServer: string?
+  @description('Globally unique. 3-24 characters.')
+  runtimeVault: string?
+  @description('Globally unique. 3-24 characters.')
+  bootstrapVault: string?
+}
+@description('Your short name for this installation: 3-12 lowercase letters, digits or hyphens. It starts most resource names and cannot be changed later without creating new resources.')
 @minLength(3)
 @maxLength(12)
 param prefix string
+@description('Azure region for every resource. Defaults to the resource group region.')
 param location string = resourceGroup().location
 @description('Recipient tenant. Must match the active Azure subscription tenant.')
 param identityTenantId string = tenant().tenantId
@@ -24,10 +40,22 @@ param nodeCount int = 3
 param databaseSku string = 'Standard_D2ds_v5'
 param databaseStorageGb int = 128
 param tags object = { workload: 'collector', managedBy: 'bicep' }
+param resourceNames resourceNamesType = {}
+
+var suffix = uniqueString(resourceGroup().id, prefix)
+var names = {
+  virtualNetwork: resourceNames.?virtualNetwork ?? '${prefix}-vnet'
+  publicIp: resourceNames.?publicIp ?? '${prefix}-web-ip'
+  aksCluster: resourceNames.?aksCluster ?? '${prefix}-aks'
+  containerRegistry: resourceNames.?containerRegistry ?? 'cr${replace(prefix, '-', '')}${uniqueString(resourceGroup().id)}'
+  databaseServer: resourceNames.?databaseServer ?? '${prefix}-pg-${suffix}'
+  runtimeVault: resourceNames.?runtimeVault ?? '${prefix}-run-${take(suffix, 6)}'
+  bootstrapVault: resourceNames.?bootstrapVault ?? '${prefix}-boot-${take(suffix, 6)}'
+}
 
 module network 'modules/network.bicep' = {
   name: 'network'
-  params: { prefix: prefix, location: location, tags: tags }
+  params: { virtualNetworkName: names.virtualNetwork, publicIpAddressName: names.publicIp, location: location, tags: tags }
 }
 module data 'modules/data.bicep' = {
   name: 'data'
@@ -35,6 +63,9 @@ module data 'modules/data.bicep' = {
     prefix: prefix
     location: location
     tags: tags
+    databaseServerName: names.databaseServer
+    runtimeVaultResourceName: names.runtimeVault
+    bootstrapVaultResourceName: names.bootstrapVault
     vnetId: network.outputs.vnetId
     databaseSubnetId: network.outputs.databaseSubnetId
     privateEndpointSubnetId: network.outputs.privateEndpointSubnetId
@@ -53,6 +84,8 @@ module compute 'modules/compute.bicep' = {
     prefix: prefix
     location: location
     tags: tags
+    aksClusterName: names.aksCluster
+    containerRegistryName: names.containerRegistry
     nodeSubnetId: network.outputs.nodeSubnetId
     vnetName: network.outputs.vnetName
     publicIpName: network.outputs.publicIpName

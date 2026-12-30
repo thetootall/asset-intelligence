@@ -1,4 +1,6 @@
 param prefix string
+param aksClusterName string
+param containerRegistryName string
 param location string
 param tags object
 param nodeSubnetId string
@@ -21,7 +23,7 @@ resource kubelet 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' =
   tags: tags
 }
 resource registry 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
-  name: 'cr${replace(prefix, '-', '')}${uniqueString(resourceGroup().id)}'
+  name: containerRegistryName
   location: location
   tags: tags
   sku: { name: 'Basic' }
@@ -50,7 +52,7 @@ resource pipRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   properties: { principalId: control.properties.principalId, principalType: 'ServicePrincipal', roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions','4d97b98b-1d4f-4787-a291-c67834d212e7') }
 }
 resource cluster 'Microsoft.ContainerService/managedClusters@2024-10-01' = {
-  name: '${prefix}-aks'
+  name: aksClusterName
   location: location
   tags: tags
   identity: { type: 'UserAssigned', userAssignedIdentities: { '${control.id}': {} } }

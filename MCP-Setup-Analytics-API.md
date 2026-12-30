@@ -234,8 +234,8 @@ The collector's `MCP_*` variables, accepted-user SQL checks, policy tables, `/ap
 
 The collector links below identify the December 17 source pinned by the v3 package build lock:
 
-- [Token validation, metadata, RPC and tool dispatch](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/src/mcp.rs).
-- [MCP service/client/user policy and accepted-directory selection](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/src/mcp_admin.rs).
+- Token validation, metadata, RPC and tool dispatch (`software-asset-manager/src/mcp.rs`).
+- MCP service/client/user policy and accepted-directory selection (`software-asset-manager/src/mcp_admin.rs`).
 - Package files: `bicep/entra/main.bicep`, `bicep/entra/client.bicep`, `scripts/render.py`, `scripts/Initialize-RuntimeSecrets.ps1`, `kubernetes/nginx.conf.template`.
 - Package acceptance is still pending for a real Azure tenant. The earlier local image, database and API checks did not verify actual Entra token issuance, native MCP group-role wiring or Analytics API interoperability.
 

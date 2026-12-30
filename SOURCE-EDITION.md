@@ -2,7 +2,7 @@
 
 > **Package v3 — December 17, 2026:** Source 3bcb999, migrations through 0087, Scheduler administration, collection-window controls, guarded cancellation, Group Activity reporting and coordinated two-replica web/controller availability. Database edition remains recipient-v1. See [VALIDATION.md](VALIDATION.md). **Not deployed.**
 
-Source: [datasite-it/app-catalog at 3bcb999](https://github.com/datasite-it/app-catalog/tree/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager).
+Source: private upstream repository at revision 3bcb999 (`software-asset-manager/`).
 
 `application/` contains a prepared source context, not exports from a tenant. `application/recipient-build.json` records 388 file hashes, the source commit and edition. `prepare_source.py` reproduces the context from a clean checkout at the locked commit and rejects unexpected source contracts. `verify_source.py` rejects missing, altered or extra files.
 

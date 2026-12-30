@@ -79,8 +79,15 @@ None of these commands deploys resources or pushes an image. The example configu
 
 ## Deploy to Azure
 
-Follow [DEPLOYMENT.md](DEPLOYMENT.md), then complete [ACCEPTANCE.md](ACCEPTANCE.md) before turning on collection. Before you start:
+Start by choosing your names. This asks for your organization, application name, prefix, region, resource group and hostname, then saves a local config. It deploys nothing.
 
+```powershell
+./scripts/Invoke-Deployment.ps1 -Stage Configure
+```
+
+Then follow [DEPLOYMENT.md](DEPLOYMENT.md), and complete [ACCEPTANCE.md](ACCEPTANCE.md) before turning on collection. Before you start:
+
+- **Choose names carefully.** Changing the prefix or a resource name later creates new resources.
 - **Use a new database.** This edition (`recipient-v1`) has its own migration history and cannot upgrade or share a database with another installation.
 - **Check the cost.** The defaults include three AKS nodes and a PostgreSQL server.
 - **Line up permissions.** You need rights to create Azure resources and role assignments, plus an Entra administrator who can grant application consent.

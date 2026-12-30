@@ -6,9 +6,31 @@
 
 ## 1. Prepare recipient inputs
 
-Copy `config/example.json` to `config/recipient.local.json`. Keep passwords, private keys and tokens out of JSON and Git.
+Start by choosing your names:
 
-Set the actual subscription, tenant, resource group, 3–12 character lowercase prefix, hostname, supported AKS version, operator public IPv4 CIDRs, owner user object IDs, AKS administrator group IDs and initial application administrator user IDs. Owners are user IDs: the Azure module assigns them Secrets Officer access to both vaults. Keep at least one recipient administrator.
+```powershell
+./scripts/Invoke-Deployment.ps1 -Stage Configure
+```
+
+This asks the questions below, checks each answer, shows the resulting names and saves `config/recipient.local.json`. It makes no Azure or Entra calls.
+
+| Question | Config field | Where it appears |
+|---|---|---|
+| Organization name | `rootDisplayName` | The organization's name in the application |
+| Application name | `applicationName` | Display names of Entra apps and groups, and the MCP consent prompt |
+| Prefix | `prefix` | Azure resource names and permanent Entra identifiers |
+| Azure region | `location` | Location of every resource |
+| Resource group | `resourceGroup` | The dedicated group created for this installation |
+| Public hostname | `hostname` | Web address, sign-in redirect and MCP address |
+| Individual resource names (optional) | `resourceNames` | Virtual network, public IP, AKS, registry, PostgreSQL and both Key Vaults |
+
+Leave `resourceNames` empty to use names built from the prefix. Choose carefully: changing the prefix or a resource name after deployment creates new resources and does not rename existing ones. `Configure` refuses to run on a config that already holds deployment outputs. Registry, PostgreSQL and Key Vault names must be unique across Azure; `Configure` checks their format but not their availability.
+
+The database, Kubernetes namespace and workload names are fixed because the application depends on them. The logo and page titles inside the web interface are also not configurable.
+
+The Azure stage rejects the sample names and prints the chosen names before it applies anything. To review them at any time, run `python scripts/configure.py --config config/recipient.local.json --show`.
+
+Then edit the saved file. Keep passwords, private keys and tokens out of JSON and Git. Set the actual subscription, tenant, supported AKS version, operator public IPv4 CIDRs, owner user object IDs, AKS administrator group IDs and initial application administrator user IDs. Owners are user IDs: the Azure module assigns them Secrets Officer access to both vaults. Keep at least one recipient administrator.
 
 Use a hostname under a domain verified in Entra. Obtain its valid TLS certificate and matching PEM private key. DNS and certificate issuance remain operator inputs. This edition assumes commercial Azure, a dedicated resource group and cluster, and nonoverlapping address ranges: VNet `10.90.0.0/16`, nodes `10.90.0.0/20`, database `10.90.16.0/24`, private endpoints `10.90.17.0/24`, pods `10.244.0.0/16`, services `10.2.0.0/16`. Review and edit the network modules before use if these overlap.
 

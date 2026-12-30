@@ -3,6 +3,7 @@ import argparse, hashlib, ipaddress, json, pathlib, re, uuid
 from urllib.parse import urlsplit
 from prepare_source import PIN
 from resolve_permissions import requested
+from configure import require_chosen_names, validate_names
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 NS="software-asset-manager"
 def validate(c, example=False):
@@ -11,7 +12,7 @@ def validate(c, example=False):
     if c.get("edition")!="recipient-v1": raise ValueError("Recipient edition required")
     if c.get("sourceCommit")!=PIN: raise ValueError("Source lock mismatch")
     requested(c["collectionProfiles"])
-    if not re.fullmatch(r"[a-z][a-z0-9-]{1,10}[a-z0-9]",c["prefix"]): raise ValueError("Invalid prefix")
+    validate_names(c)
     if not re.fullmatch(r"[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?",c["hostname"]) or "." not in c["hostname"]: raise ValueError("Invalid hostname")
     for key in ["identityTenantId","subscriptionId"]: uuid.UUID(c[key])
     for key in ["aksAdminGroupObjectIds","ownerObjectIds","administratorObjectIds"]:
@@ -40,6 +41,7 @@ def validate(c, example=False):
             parsed=urlsplit(uri)
             if "*" in uri or not parsed.hostname or parsed.username or parsed.fragment or not (parsed.scheme=="https" or client["kind"]=="public" and parsed.scheme=="http" and parsed.hostname in ("localhost","127.0.0.1","::1")): raise ValueError("Invalid client redirect")
     if not example:
+        require_chosen_names(c)
         raw=json.dumps(c)
         if "example.com" in raw or "00000000-0000-" in raw or "REPLACE_" in raw or "203.0.113." in raw or "sha256:"+"0"*64 in raw:
             raise ValueError("Example values remain. --example is offline rendering only.")
@@ -170,6 +172,7 @@ def main():
         base={k:c[k] for k in ['hostname','identityTenantId','subscriptionId','ownerObjectIds','administratorObjectIds','aksAdminGroupObjectIds','editorObjectIds','viewerObjectIds','operatorCidrs','kubernetesVersion','mcpClients']}
         raw=json.dumps(base)
         if any(token in raw for token in ['example.com','00000000-0000-','203.0.113.','REPLACE_']): raise ValueError('Recipient inputs still contain examples')
+        require_chosen_names(c)
         print('Recipient input structure validated. No resources applied.'); return
     if not a.output: p.error('--output is required for rendering')
     out=pathlib.Path(a.output); out.mkdir(parents=True,exist_ok=True)

@@ -2,7 +2,7 @@ import importlib.util,json,pathlib,sys,unittest,uuid
 from unittest.mock import patch
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
-import render,resolve_permissions
+import configure,render,resolve_permissions
 spec=importlib.util.spec_from_file_location("resolver",ROOT/"gateway/group_resolver.py")
 resolver=importlib.util.module_from_spec(spec); spec.loader.exec_module(resolver)
 class PackageTests(unittest.TestCase):
@@ -127,5 +127,31 @@ class PackageTests(unittest.TestCase):
         with self.assertRaises(ValueError): render.validate(self.config,True)
         self.config['nodeCount']=3; self.config['schemaVersion']=2
         with self.assertRaises(ValueError): render.validate(self.config,True)
+    def answer(self,*answers,config=None):
+        example=json.loads((ROOT/"config/example.json").read_text())
+        with patch("builtins.input",side_effect=answers),patch("builtins.print"): return configure.collect(config or example,example)
+    def test_configure_asks_for_names_and_rejects_bad_or_sample_answers(self):
+        c=self.answer("","Contoso","Asset Intelligence","Bad_Prefix","collectorlab","contoso-ai","","","collector.example.com","assets.contoso.com","n")
+        self.assertEqual([c[k] for k in ["rootDisplayName","applicationName","prefix","location","resourceGroup","hostname","resourceNames"]],
+            ["Contoso","Asset Intelligence","contoso-ai","centralus","rg-contoso-ai","assets.contoso.com",{}])
+        render.validate(c,True)
+    def test_configure_overrides_and_resets_individual_resource_names(self):
+        base=["Contoso","","contoso","","","assets.contoso.com","y"]
+        c=self.answer(*base,"vnet-assets-prod","","","Bad-Registry","crcontosoassets","","kv-assets","kv-assets","kv-assets-boot")
+        self.assertEqual(c["resourceNames"],{"virtualNetwork":"vnet-assets-prod","containerRegistry":"crcontosoassets","runtimeVault":"kv-assets","bootstrapVault":"kv-assets-boot"})
+        again=self.answer("","","","","","","y","auto","","","","","","",config=c)
+        self.assertNotIn("virtualNetwork",again["resourceNames"]); self.assertEqual(again["resourceNames"]["runtimeVault"],"kv-assets")
+        self.assertEqual({k:again[k] for k in configure.DECISIONS},{k:c[k] for k in configure.DECISIONS})
+    def test_sample_and_invalid_names_cannot_be_deployed(self):
+        with self.assertRaisesRegex(ValueError,"Stage Configure"): configure.require_chosen_names(self.config)
+        for names in [{"runtimeVault":"a--b"},{"runtimeVault":"kv-same","bootstrapVault":"kv-same"},{"unknown":"x"},{"containerRegistry":"has-hyphen"}]:
+            with self.assertRaises(ValueError): render.validate(dict(self.config,resourceNames=names),True)
+    def test_config_without_new_naming_fields_still_works(self):
+        for key in ["applicationName","resourceNames"]: self.config.pop(key)
+        render.validate(self.config,True); self.assertIn("collectorlab Collector admin",configure.plan(self.config))
+    def test_name_defaults_and_override_keys_match_bicep(self):
+        bicep=(ROOT/"bicep/main.bicep").read_text()
+        for key in configure.RESOURCES: self.assertIn("resourceNames.?"+key+" ??",bicep)
+        self.assertEqual(bicep.count("resourceNames.?"),len(configure.RESOURCES))
 if __name__=="__main__": unittest.main(verbosity=2)
 

@@ -1,4 +1,7 @@
 param prefix string
+param databaseServerName string
+param runtimeVaultResourceName string
+param bootstrapVaultResourceName string
 param location string
 param tags object
 param vnetId string
@@ -14,7 +17,7 @@ param runtimeDatabasePassword string
 param databaseSku string
 param databaseStorageGb int
 
-var suffix = uniqueString(resourceGroup().id, prefix)
+var vaultNames = [runtimeVaultResourceName, bootstrapVaultResourceName]
 resource pgDns 'Microsoft.Network/privateDnsZones@2024-06-01' = {
   name: '${prefix}.postgres.database.azure.com'
   location: 'global'
@@ -26,7 +29,7 @@ resource pgLink 'Microsoft.Network/privateDnsZones/virtualNetworkLinks@2024-06-0
   properties: { virtualNetwork: { id: vnetId }, registrationEnabled: false }
 }
 resource postgres 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = {
-  name: '${prefix}-pg-${suffix}'
+  name: databaseServerName
   location: location
   tags: tags
   sku: { name: databaseSku, tier: 'GeneralPurpose' }
@@ -57,8 +60,8 @@ resource bootstrapIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@202
   location: location
   tags: tags
 }
-resource vaults 'Microsoft.KeyVault/vaults@2023-07-01' = [for purpose in ['run', 'boot']: {
-  name: '${prefix}-${purpose}-${take(suffix, 6)}'
+resource vaults 'Microsoft.KeyVault/vaults@2023-07-01' = [for vaultName in vaultNames: {
+  name: vaultName
   location: location
   tags: tags
   properties: {

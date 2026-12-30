@@ -1,8 +1,9 @@
-param prefix string
+param virtualNetworkName string
+param publicIpAddressName string
 param location string
 param tags object
 resource vnet 'Microsoft.Network/virtualNetworks@2024-05-01' = {
-  name: '${prefix}-vnet'
+  name: virtualNetworkName
   location: location
   tags: tags
   properties: {
@@ -18,7 +19,7 @@ resource vnet 'Microsoft.Network/virtualNetworks@2024-05-01' = {
   }
 }
 resource publicIp 'Microsoft.Network/publicIPAddresses@2024-05-01' = {
-  name: '${prefix}-web-ip'
+  name: publicIpAddressName
   location: location
   tags: tags
   sku: { name: 'Standard' }

@@ -1,7 +1,7 @@
 # No deployment occurs without an explicit Stage and -Apply.
 [CmdletBinding(SupportsShouldProcess)]
 param(
-  [ValidateSet('Build','Azure','Entra','Runtime')][string]$Stage='Build',
+  [ValidateSet('Build','Configure','Azure','Entra','Runtime')][string]$Stage='Build',
   [string]$Config,
   [string]$Permissions,
   [string]$Kubeconfig,
@@ -27,8 +27,15 @@ if($Stage -eq 'Build'){
   Write-Output 'Local checks completed. Nothing deployed.'
   return
 }
+if($Stage -eq 'Configure'){
+  # Interactive naming questions. Writes a local config only.
+  $arguments=@((Join-Path $PSScriptRoot 'configure.py'))
+  if($Config){$arguments+=@('--config',$Config)}
+  Invoke-Checked $Python $arguments
+  return
+}
 if(-not $Apply){throw 'Deployment disabled. Review the package and explicitly provide -Apply for a later authorized deployment.'}
-if(-not $Config){throw 'Provide a recipient config file.'}
+if(-not $Config){throw 'Provide a recipient config file. Create one with -Stage Configure.'}
 Invoke-Checked $Python @((Join-Path $PSScriptRoot 'render.py'),'--config',$Config,'--validate-inputs')
 $c=Get-Content -LiteralPath $Config -Raw | ConvertFrom-Json -AsHashtable
 if($c.edition -ne 'recipient-v1'){throw 'Recipient edition required.'}
@@ -38,6 +45,10 @@ foreach($key in @('identityTenantId','subscriptionId')) { [void][guid]::Parse($c
 if($c.hostname -match 'example\.com|[^a-z0-9.-]'){throw 'Set a valid recipient hostname.'}
 $account=& az account show -o json | ConvertFrom-Json
 if($LASTEXITCODE -ne 0 -or $account.tenantId -ne $c.identityTenantId -or $account.id -ne $c.subscriptionId){throw 'Azure tenant/subscription mismatch. Select the recipient context explicitly.'}
+Write-Output 'Names for this installation:'
+Invoke-Checked $Python @((Join-Path $PSScriptRoot 'configure.py'),'--config',$Config,'--show')
+$resourceNames=if($c.Keys -contains 'resourceNames'){$c['resourceNames']}else{@{}}
+$applicationName=if($c.Keys -contains 'applicationName'){$c['applicationName']}else{'Collector'}
 if(-not $PSCmdlet.ShouldProcess("$($c.identityTenantId)/$($c.resourceGroup)","Apply $Stage recipient deployment")){return}
 function Write-Parameters($Values,$Path) {
   $parameters=@{}
@@ -55,7 +66,7 @@ if($Stage -eq 'Azure'){
   }else{
     Invoke-Checked 'az' @('group','create','--name',$c.resourceGroup,'--location',$c.location,'--tags','edition=recipient-v1','--output','none')
   }
-  $values=@{prefix=$c.prefix;location=$c.location;identityTenantId=$c.identityTenantId;operatorCidrs=$c.operatorCidrs;aksAdminGroupObjectIds=$c.aksAdminGroupObjectIds;credentialOperatorObjectIds=$c.ownerObjectIds;kubernetesVersion=$c.kubernetesVersion;nodeCount=$c.nodeCount;databaseAdminPassword=$env:SAM_DB_ADMIN_PASSWORD;runtimeDatabasePassword=$env:SAM_DB_RUNTIME_PASSWORD}
+  $values=@{prefix=$c.prefix;resourceNames=$resourceNames;location=$c.location;identityTenantId=$c.identityTenantId;operatorCidrs=$c.operatorCidrs;aksAdminGroupObjectIds=$c.aksAdminGroupObjectIds;credentialOperatorObjectIds=$c.ownerObjectIds;kubernetesVersion=$c.kubernetesVersion;nodeCount=$c.nodeCount;databaseAdminPassword=$env:SAM_DB_ADMIN_PASSWORD;runtimeDatabasePassword=$env:SAM_DB_RUNTIME_PASSWORD}
   # Temporary secret-bearing parameters: unique file, never printed, exact-file cleanup.
   $temp=Join-Path ([IO.Path]::GetTempPath()) ("collector-parameters-"+[guid]::NewGuid().ToString('N')+'.json')
   try {
@@ -70,7 +81,7 @@ if($Stage -eq 'Azure'){
   $p=Get-Content -LiteralPath $Permissions -Raw | ConvertFrom-Json -AsHashtable
   if($p.tenantId -ne $c.identityTenantId -or $p.offlineFixture){throw 'Permission evidence must come from this recipient directory, not a fixture.'}
   if($c.runtime.oidcIssuer -match 'example|^$'){throw 'Use the actual AKS OIDC issuer.'}
-  $values=@{prefix=$c.prefix;hostname=$c.hostname;oidcIssuer=$c.runtime.oidcIssuer;ownerObjectIds=$c.ownerObjectIds;administratorObjectIds=$c.administratorObjectIds;viewerObjectIds=$c.viewerObjectIds;editorObjectIds=$c.editorObjectIds;collectionApis=$p.collectionApis;mcpClients=$c.mcpClients}
+  $values=@{prefix=$c.prefix;applicationName=$applicationName;hostname=$c.hostname;oidcIssuer=$c.runtime.oidcIssuer;ownerObjectIds=$c.ownerObjectIds;administratorObjectIds=$c.administratorObjectIds;viewerObjectIds=$c.viewerObjectIds;editorObjectIds=$c.editorObjectIds;collectionApis=$p.collectionApis;mcpClients=$c.mcpClients}
   $params=Join-Path $Build 'entra.parameters.json'; Write-Parameters $values $params
   $raw=& az deployment group create --name collector-entra --resource-group $c.resourceGroup --template-file (Join-Path $PackageRoot 'bicep/entra/main.bicep') --parameters "@$params" --query properties.outputs -o json
   if($LASTEXITCODE -ne 0){throw 'Entra deployment failed'}

@@ -1,7 +1,7 @@
 {
   "reviewDate": "2026-12-11",
   "kind": "documentation-source-review",
-  "repository": "datasite-it/app-catalog",
+  "repository": "private upstream repository",
   "reviewedCommit": "6f1fd5886714acfc8c6f4aa6b2ec5c432c9c4643",
   "recipientPackageCommit": "d1f51ca85c1ec8f03fecd06e7bf6249d768c6b45",
   "commitsAhead": 54,
@@ -16,67 +16,67 @@
     {
       "path": "software-asset-manager/docs/COLLECTOR-EDITOR.md",
       "blobSha": "f2b1d64db6882874fad5a7c259878690161b8731",
-      "url": "https://github.com/datasite-it/app-catalog/blob/6f1fd5886714acfc8c6f4aa6b2ec5c432c9c4643/software-asset-manager/docs/COLLECTOR-EDITOR.md"
+      "url": "software-asset-manager/docs/COLLECTOR-EDITOR.md"
     },
     {
       "path": "software-asset-manager/docs/CONNECTOR-REQUEST-PROFILES.md",
       "blobSha": "b4b40f5a1d192e4b5c725b0753992c82f145497e",
-      "url": "https://github.com/datasite-it/app-catalog/blob/6f1fd5886714acfc8c6f4aa6b2ec5c432c9c4643/software-asset-manager/docs/CONNECTOR-REQUEST-PROFILES.md"
+      "url": "software-asset-manager/docs/CONNECTOR-REQUEST-PROFILES.md"
     },
     {
       "path": "software-asset-manager/docs/DEFENDER-IDENTITY.md",
       "blobSha": "b71cb292b020af106e8da3135a6658e7ed722f7e",
-      "url": "https://github.com/datasite-it/app-catalog/blob/6f1fd5886714acfc8c6f4aa6b2ec5c432c9c4643/software-asset-manager/docs/DEFENDER-IDENTITY.md"
+      "url": "software-asset-manager/docs/DEFENDER-IDENTITY.md"
     },
     {
       "path": "software-asset-manager/docs/M365-SNAPSHOT-ARCHIVE.md",
       "blobSha": "04ccc1715f8940965ef600c5c80f5d6d425739e8",
-      "url": "https://github.com/datasite-it/app-catalog/blob/6f1fd5886714acfc8c6f4aa6b2ec5c432c9c4643/software-asset-manager/docs/M365-SNAPSHOT-ARCHIVE.md"
+      "url": "software-asset-manager/docs/M365-SNAPSHOT-ARCHIVE.md"
     },
     {
       "path": "software-asset-manager/docs/JAMF-COLLECTOR.md",
       "blobSha": "cd69593c834005a72f898eff4fb2494dada1338a",
-      "url": "https://github.com/datasite-it/app-catalog/blob/6f1fd5886714acfc8c6f4aa6b2ec5c432c9c4643/software-asset-manager/docs/JAMF-COLLECTOR.md"
+      "url": "software-asset-manager/docs/JAMF-COLLECTOR.md"
     },
     {
       "path": "software-asset-manager/docs/M365-ADOPTION-DASHBOARD.md",
       "blobSha": "3af015b4c3422473ac57beafa99129bc6e26b296",
-      "url": "https://github.com/datasite-it/app-catalog/blob/6f1fd5886714acfc8c6f4aa6b2ec5c432c9c4643/software-asset-manager/docs/M365-ADOPTION-DASHBOARD.md"
+      "url": "software-asset-manager/docs/M365-ADOPTION-DASHBOARD.md"
     },
     {
       "path": "software-asset-manager/src/mcp.rs",
       "blobSha": "b4c3c07d7857700114b735e417e5eb6ded772284",
-      "url": "https://github.com/datasite-it/app-catalog/blob/6f1fd5886714acfc8c6f4aa6b2ec5c432c9c4643/software-asset-manager/src/mcp.rs"
+      "url": "software-asset-manager/src/mcp.rs"
     },
     {
       "path": "software-asset-manager/src/mcp_platform.rs",
       "blobSha": "e8679b5eaf5c2d9cd3f2f0d17daf3be8b3737218",
-      "url": "https://github.com/datasite-it/app-catalog/blob/6f1fd5886714acfc8c6f4aa6b2ec5c432c9c4643/software-asset-manager/src/mcp_platform.rs"
+      "url": "software-asset-manager/src/mcp_platform.rs"
     },
     {
       "path": "software-asset-manager/src/delta.rs",
       "blobSha": "8e2c5f55be2ccc9b2886dd507264329bcbbdc200",
-      "url": "https://github.com/datasite-it/app-catalog/blob/6f1fd5886714acfc8c6f4aa6b2ec5c432c9c4643/software-asset-manager/src/delta.rs"
+      "url": "software-asset-manager/src/delta.rs"
     },
     {
       "path": "software-asset-manager/src/nightly_collection.rs",
       "blobSha": "986fc45579a2ddd747d446afbf0408e9e58ec79c",
-      "url": "https://github.com/datasite-it/app-catalog/blob/6f1fd5886714acfc8c6f4aa6b2ec5c432c9c4643/software-asset-manager/src/nightly_collection.rs"
+      "url": "software-asset-manager/src/nightly_collection.rs"
     },
     {
       "path": "software-asset-manager/src/job_configuration.rs",
       "blobSha": "7ef32e51a5ca232d9a2c6f07f3c13aff6e3e8cfa",
-      "url": "https://github.com/datasite-it/app-catalog/blob/6f1fd5886714acfc8c6f4aa6b2ec5c432c9c4643/software-asset-manager/src/job_configuration.rs"
+      "url": "software-asset-manager/src/job_configuration.rs"
     },
     {
       "path": "software-asset-manager/migrations/0082_collector_scopes.sql",
       "blobSha": "82908d770e7fddb5b4c793382e538a8819907abc",
-      "url": "https://github.com/datasite-it/app-catalog/blob/6f1fd5886714acfc8c6f4aa6b2ec5c432c9c4643/software-asset-manager/migrations/0082_collector_scopes.sql"
+      "url": "software-asset-manager/migrations/0082_collector_scopes.sql"
     },
     {
       "path": "software-asset-manager/k8s/overlays/prod/kustomization.yaml",
       "blobSha": "0efc84c649d5d25df3c786711397d8a75242008b",
-      "url": "https://github.com/datasite-it/app-catalog/blob/6f1fd5886714acfc8c6f4aa6b2ec5c432c9c4643/software-asset-manager/k8s/overlays/prod/kustomization.yaml"
+      "url": "software-asset-manager/k8s/overlays/prod/kustomization.yaml"
     }
   ],
   "notes": [

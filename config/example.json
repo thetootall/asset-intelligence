@@ -9,6 +9,8 @@
   "resourceGroup": "rg-collectorlab",
   "hostname": "collector.example.com",
   "rootDisplayName": "My organization",
+  "applicationName": "Collector",
+  "resourceNames": {},
   "kubernetesVersion": "REPLACE_WITH_SUPPORTED_VERSION",
   "operatorCidrs": [
     "203.0.113.10/32"

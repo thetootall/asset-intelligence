@@ -1,5 +1,5 @@
 {
-  "repository": "https://github.com/datasite-it/app-catalog.git",
+  "repository": "private upstream repository",
   "commit": "3bcb99904730ffc410b5954ddd6d01c308db07fc",
   "applicationPath": "software-asset-manager",
   "edition": "recipient-v1",

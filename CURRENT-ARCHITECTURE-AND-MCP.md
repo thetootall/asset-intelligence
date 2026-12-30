@@ -1,6 +1,6 @@
 # Current collector architecture and MCP capabilities
 
-Reviewed December 17, 2026 against [repository revision 3bcb999](https://github.com/datasite-it/app-catalog/commit/3bcb99904730ffc410b5954ddd6d01c308db07fc). This revision is 23 commits ahead of the December 11 v2 baseline.
+Reviewed December 17, 2026 against repository revision 3bcb999. This revision is 23 commits ahead of the December 11 v2 baseline.
 
 **Package v3 now bundles this reviewed source.** Its source lock, 388-file application manifest, templates and renderer are updated together. The database lineage remains recipient-v1. Prior v1/v2 validation remains historical; current local results are in [VALIDATION.md](VALIDATION.md). No deployment has occurred.
 
@@ -24,7 +24,7 @@ The UI's five Collection Service tabs and seven Administration tabs remain the m
 
 The current production overlay has two aliases. The web alias also supplies the migration Job; the collector Deployment supplies `DELTA_JOB_IMAGE` for newly launched workers. Default builds update only web/migration. An explicitly coordinated build uses `include_collector=true` and the exact reviewed `expected_sha` to update both. Existing Jobs retain their own image and saved configuration.
 
-At the reviewed GitOps revision, both aliases select tag `0.1.0-53c6169-b513` and digest `sha256:dbd5cc7a5d487648722269074acd4de79248e1afe9300681c56f28d657f76af7`. This is repository desired state, not a check of Argo, pods, database migrations or provider execution. [Overlay](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/k8s/overlays/prod/kustomization.yaml), [migration alias](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/k8s/overlays/prod/migration-image.yaml).
+At the reviewed GitOps revision, both aliases select tag `0.1.0-53c6169-b513` and digest `sha256:dbd5cc7a5d487648722269074acd4de79248e1afe9300681c56f28d657f76af7`. This is repository desired state, not a check of Argo, pods, database migrations or provider execution. Overlay (`software-asset-manager/k8s/overlays/prod/kustomization.yaml`), migration alias (`software-asset-manager/k8s/overlays/prod/migration-image.yaml`).
 
 ## Configuration is an executable, versioned contract
 
@@ -36,7 +36,7 @@ The new `api_calls` entries are executable recipes. They include provider, metho
 
 Supported changes include additional selected fields and bounded options, not arbitrary APIs or shell execution. Typed adapters constrain routes, methods, required fields, identity/time filters and pagination. Missing configured operations fail before sending. Provider origins, credential acquisition and uncredentialed report downloads remain controlled by the transport. Adding an upstream field does not automatically add a report column or backfill accepted records.
 
-New jobs atomically save `collection.runs.configuration`: schema version, effective/requested sources, M365 periods and full profile versions/recipes. Resume and follow-ups use that saved contract. Older jobs use explicit compatibility handling; current settings are not presented as their historical requests. Saving or previewing configuration neither queues collection nor resets evidence/checkpoints. [Editor](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/docs/COLLECTOR-EDITOR.md), [recipes](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/docs/CONNECTOR-REQUEST-PROFILES.md), [job contract](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/src/job_configuration.rs).
+New jobs atomically save `collection.runs.configuration`: schema version, effective/requested sources, M365 periods and full profile versions/recipes. Resume and follow-ups use that saved contract. Older jobs use explicit compatibility handling; current settings are not presented as their historical requests. Saving or previewing configuration neither queues collection nor resets evidence/checkpoints. Editor (`software-asset-manager/docs/COLLECTOR-EDITOR.md`), recipes (`software-asset-manager/docs/CONNECTOR-REQUEST-PROFILES.md`), job contract (`software-asset-manager/src/job_configuration.rs`).
 
 ### Scope and repeatability
 
@@ -44,7 +44,7 @@ New jobs atomically save `collection.runs.configuration`: schema version, effect
 - M365 supports D7, D30, D90 and D180. The saved default initially selects D7. An explicit job `m365_periods` overrides that job only; otherwise the current enqueue code freezes the saved M365 scope, including for nightly enqueue.
 - Defender event sources now support since_last_success, lookback and fixed UTC windows. Incremental bootstrap is 24 hours without compatible accepted coverage. Other snapshot sources retain their adapter-specific contracts; see the current optimization guide.
 
-**Correction to older source prose:** some M365 documentation and tool descriptions still say every future scheduled run remains D7. At this revision, scheduler collector.run commands can explicitly set m365_periods. Without an override, enqueue uses the saved scope. Keep that scope at D7 when the intended nightly policy is D7. An explicit one-off four-period capture does not itself change the saved scope. [Enqueue implementation](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/src/delta.rs), [nightly dispatcher](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/src/nightly_collection.rs).
+**Correction to older source prose:** some M365 documentation and tool descriptions still say every future scheduled run remains D7. At this revision, scheduler collector.run commands can explicitly set m365_periods. Without an override, enqueue uses the saved scope. Keep that scope at D7 when the intended nightly policy is D7. An explicit one-off four-period capture does not itself change the saved scope. Enqueue implementation (`software-asset-manager/src/delta.rs`), nightly dispatcher (`software-asset-manager/src/nightly_collection.rs`).
 
 ## Recovery preserves the owning run
 
@@ -52,7 +52,7 @@ Source claims, frozen prerequisite generations, staged-file hashes and per-parti
 
 A watchdog detects 30 minutes without completed API/database work or explicit progress; that is an inactivity limit, not a total job-runtime cap. Confirmed terminal exit 75, after the run lock is free, permits same-run recovery after five minutes, at most three times. Ordinary validation failures, OOM failures and exhausted recovery remain visible for operator review. Transient failures use this path only after their local retry budget. Failed owners with durable work continue to block competing writers. Deployment does not indiscriminately restart failed jobs.
 
-Prerequisite capture has an operation budget and bounded SQL statements. Endpoint publication now batches summary maintenance, skips equal summaries and preserves resumable interval/window progress. These changes do not authorize evidence deletion, a replacement baseline or arbitrary maintenance. [Job/recovery contract](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/docs/COLLECTION-JOBS.md), [watchdog](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/src/collector_watchdog.rs).
+Prerequisite capture has an operation budget and bounded SQL statements. Endpoint publication now batches summary maintenance, skips equal summaries and preserves resumable interval/window progress. These changes do not authorize evidence deletion, a replacement baseline or arbitrary maintenance. Job/recovery contract (`software-asset-manager/docs/COLLECTION-JOBS.md`), watchdog (`software-asset-manager/src/collector_watchdog.rs`).
 
 ## New and expanded evidence
 
@@ -72,13 +72,13 @@ Each report payload and capture receipt publishes atomically with provenance, st
 
 The archive retention policy keeps the 30 newest complete D7 jobs plus 51 older Sunday nightly jobs, with longer-period captures retained separately. Sunday identity comes from the durable America/Chicago schedule slot, not the actual UTC capture date. Protected incomplete work and other legacy evidence are not displaced. Eligible D7 expiry removes receipts and unreferenced payload/history copies with an audit event. This is a specific exception to a blanket “never purge anything” explanation of additive collection. Logical payload bytes, ingestion volume and physical database allocation are different measures.
 
-The M365 adoption dashboard reads selected indexed payload partitions. Its trend is bounded to 90 successful captures per period. Chart/theme changes and CSV/PDF output do not collect additional history. The `m365-adoption` JSON source supports approved themes and compatible chart types; it does not accept arbitrary SQL, scripts or remote CSS. [Archive](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/docs/M365-SNAPSHOT-ARCHIVE.md), [dashboard](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/docs/M365-ADOPTION-DASHBOARD.md).
+The M365 adoption dashboard reads selected indexed payload partitions. Its trend is bounded to 90 successful captures per period. Chart/theme changes and CSV/PDF output do not collect additional history. The `m365-adoption` JSON source supports approved themes and compatible chart types; it does not accept arbitrary SQL, scripts or remote CSS. Archive (`software-asset-manager/docs/M365-SNAPSHOT-ARCHIVE.md`), dashboard (`software-asset-manager/docs/M365-ADOPTION-DASHBOARD.md`).
 
 ### Identity evidence
 
 Both Defender identity sources use the existing Graph `ThreatHunting.Read.All` grant and require actual Defender for Identity table availability. Their planning horizon is at most 696 hours ending two hours before planning; new profiles default to since_last_success with a 24-hour bootstrap when no compatible accepted coverage exists. Lookback/fixed windows are explicit; intervals are at most one day before further splitting. Size-bound responses subdivide; independent counts and weighted totals must reconcile. Duplicate physical observations retain deterministic duplicate ordinals.
 
-Accepted identity data remains in the shared source store, with `source_identity_events` as its transactional compact reporting index. LDAP filters describe observed protocol/logon/port evidence, not packet counts, encryption assurance or complete DC coverage. The two-hour lag is not proof that late arrivals are complete. No automatic 48-hour replay is implied. [Identity contract](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/docs/DEFENDER-IDENTITY.md).
+Accepted identity data remains in the shared source store, with `source_identity_events` as its transactional compact reporting index. LDAP filters describe observed protocol/logon/port evidence, not packet counts, encryption assurance or complete DC coverage. The two-hour lag is not proof that late arrivals are complete. No automatic 48-hour replay is implied. Identity contract (`software-asset-manager/docs/DEFENDER-IDENTITY.md`).
 
 ### Jamf
 
@@ -88,7 +88,7 @@ Direct Pro uses its validated instance origin and `/api/` paths. Platform Gatewa
 
 Only an explicitly verified Entra-device-ID extension attribute can establish the supported Entra join. UDID, serial, device name and email are not automatic join keys. Per-device transactions and membership reconciliation preserve earlier evidence; confirmed absence under the same configuration can retire an association while retaining history.
 
-Validation is asynchronous: the web/MCP request saves a check; the dispatcher launches a credential-enabled worker; callers poll its ID and saved configuration version. A four-minute execution bound and five-minute missing-result cutoff apply to this setup probe, not to full inventory collection. Validation does not publish inventory. Readiness is a versioned policy result with unknown/not-applicable states, not a compliance or experience score. [Jamf contract](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/docs/JAMF-COLLECTOR.md).
+Validation is asynchronous: the web/MCP request saves a check; the dispatcher launches a credential-enabled worker; callers poll its ID and saved configuration version. A four-minute execution bound and five-minute missing-result cutoff apply to this setup probe, not to full inventory collection. Validation does not publish inventory. Readiness is a versioned policy result with unknown/not-applicable states, not a compliance or experience score. Jamf contract (`software-asset-manager/docs/JAMF-COLLECTOR.md`).
 
 ## MCP capability and authorization changes
 
@@ -111,7 +111,7 @@ The existing `collection_jobs`, `collection_job` and `collection_plan` are reads
 
 The scope remains `mcp.read`, but that name does not guarantee a read-only tool set. Discover the actual authorized tools and schemas. The prior handoff's blanket statement that collection execution and connector configuration were not exposed is corrected: queue/resume already existed, and source/configuration tools are now expanded. Some older static server descriptions still lag the adapter catalog.
 
-Native Entra authentication remains delegated-user based with audience, tenant, scope, approved-client, enabled-user and accepted-evidence checks. The recipient package now emits the group-claim/`MCP_*_GROUP_ID` wiring, documented in [the Analytics API handoff](MCP-Setup-Analytics-API.md). No new auth mode was inferred from the added tools. [Adapter catalog](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/src/mcp_platform.rs), [HTTP permission contracts](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/src/access.rs).
+Native Entra authentication remains delegated-user based with audience, tenant, scope, approved-client, enabled-user and accepted-evidence checks. The recipient package now emits the group-claim/`MCP_*_GROUP_ID` wiring, documented in [the Analytics API handoff](MCP-Setup-Analytics-API.md). No new auth mode was inferred from the added tools. Adapter catalog (`software-asset-manager/src/mcp_platform.rs`), HTTP permission contracts (`software-asset-manager/src/access.rs`).
 
 ## Recipient v3 implementation and acceptance
 

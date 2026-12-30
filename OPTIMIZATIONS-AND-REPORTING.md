@@ -1,6 +1,6 @@
 # Collector optimization and reporting — package v3
 
-Reviewed December 17, 2026 against [3bcb999](https://github.com/datasite-it/app-catalog/commit/3bcb99904730ffc410b5954ddd6d01c308db07fc), 23 commits after package v2. This is the source bundled in v3, with migrations through 0087. Local results are in [VALIDATION.md](VALIDATION.md); no recipient deployment or production performance measurement was performed.
+Reviewed December 17, 2026 against 3bcb999, 23 commits after package v2. This is the source bundled in v3, with migrations through 0087. Local results are in [VALIDATION.md](VALIDATION.md); no recipient deployment or production performance measurement was performed.
 
 ## What changed
 
@@ -84,4 +84,4 @@ Deploy the migration, web and collector/worker release together after recipient 
 
 The existing [engine illustration](collateral/EUX-5334-engine-exploded.png) remains useful for profiles → frozen jobs → calls → accepted evidence. Its original draft banner/counts are historical. Add Scheduler, bounded preparation and Group Activity to the walkthrough using this guide; the older SVG/PPTX/Word compilations have not been regenerated in this refresh.
 
-Source references: [stability](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/docs/COLLECTOR-STABILITY.md), [scheduler](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/docs/SCHEDULER-ADMINISTRATION.md), [Group Activity](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/docs/GROUP-ACTIVITY.md), [remaining generic-engine scope](https://github.com/datasite-it/app-catalog/blob/3bcb99904730ffc410b5954ddd6d01c308db07fc/software-asset-manager/docs/JSON-COLLECTOR-ACCEPTANCE.md).
+Source references: stability (`software-asset-manager/docs/COLLECTOR-STABILITY.md`), scheduler (`software-asset-manager/docs/SCHEDULER-ADMINISTRATION.md`), Group Activity (`software-asset-manager/docs/GROUP-ACTIVITY.md`), remaining generic-engine scope (`software-asset-manager/docs/JSON-COLLECTOR-ACCEPTANCE.md`).
